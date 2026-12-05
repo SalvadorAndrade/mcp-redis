@@ -22,7 +22,7 @@ An independent Model Context Protocol (MCP) server for Redis observability, memo
 
 ## Status
 
-MVP implementation. All 20 tools are implemented in code; build and integration checks will be reported with their actual status in `docs/operations/validation-status.md`. The target Redis image is 8.4.0 and the runtime is Node.js 24. No compatibility with other versions is claimed until verified.
+MVP implemented locally. All 20 tools compile and were registered over stdio; `get_server_info`, `get_largest_keys`, `get_cache_hit_ratio`, and `get_keyspace_stats` ran against Redis 8.12.0 on ARM64, and ACL denied SET/DEL. See `docs/operations/validation-status.md` for evidence and limits. No unverified Redis compatibility is claimed.
 
 ## Architecture
 
@@ -47,7 +47,7 @@ The server reuses one connection and registers 20 tools. `SCAN` is bounded by ke
 
 ## Quick Start
 
-Requires Node.js 24.x and an accessible Redis 8.4.0 instance. Package versions are pinned in `package-lock.json`.
+Requires Node.js 24.x and an accessible Redis 8.12.0 instance. Package versions are pinned in `package-lock.json`.
 
 ```sh
 cp .env.example .env
@@ -70,7 +70,7 @@ docker compose run --rm init
 docker compose --profile mcp run --rm mcp
 ```
 
-The MCP container connects over stdio. Clean up with `docker compose down`. No permanent infrastructure is created.
+The bootstrap runs once per Redis container and disables the administrator user when it finishes. To reset the demo, run `docker compose down` and repeat the steps. The MCP container connects over stdio. No permanent infrastructure is created.
 
 ### MCP client configuration
 
@@ -105,11 +105,13 @@ Example local configuration, replacing the path with your checkout:
 | `REDIS_TLS` | `false` | Enable TLS for the connection. |
 | `REDIS_CONNECT_TIMEOUT_MS` | `10000` | Connection timeout. |
 | `REDIS_OPERATION_TIMEOUT_MS` | `10000` | Per-command timeout. |
+| Concurrency | 4 active, queue 16 | Fixed MCP execution limit; queued calls expire. |
 | `REDIS_DEFAULT_LIMIT`, `REDIS_MAX_LIMIT` | `20`, `100` | Default and maximum result limits. |
 | `REDIS_SCAN_MAX_ITERATIONS` | `50` | Maximum `SCAN` iterations. |
 | `REDIS_SCAN_MAX_KEYS` | `1000` | Maximum keys examined. |
 | `REDIS_ANALYSIS_MAX_MS` | `5000` | Maximum sample traversal and analysis duration. |
 | `REDIS_EXPOSE_KEY_NAMES` | `false` | Allow key names/prefixes to be shown. |
+| `REDIS_EXPOSE_CLIENT_ADDRESSES` | `false` | Allow Redis client addresses/names to be shown. |
 | `REDIS_REDACT_SLOWLOG_ARGUMENTS` | `true` | Hide Slow Log command arguments. |
 | `REDIS_KEY_PATTERN` | `*` | `SCAN` scope pattern; not a substitute for ACL. |
 | `LOG_LEVEL` | `info` | Reserved process logging level. |
@@ -125,7 +127,7 @@ ACL SETUSER mcp_observer reset on >PASSWORD ~app:* \
   +latency|latest +latency|history +client|list
 ```
 
-Set `~app:*` to the authorized keyspace. Verify the user's effective ACL commands and key pattern in Redis. The `SCAN` pattern only scopes this application's analysis; ACL is the security boundary. Commands such as `INFO`, `CLIENT LIST`, `SLOWLOG GET`, and `LATENCY` can reveal instance-wide information even when key access is restricted. Slow Log can contain sensitive arguments and `CLIENT LIST` includes connection details; arguments are redacted and identifiers are hidden by default.
+Set `~app:*` to the authorized keyspace. Verify the user's effective ACL commands and key pattern in Redis. The `SCAN` pattern only scopes this application's analysis; ACL is the security boundary. Commands such as `INFO`, `DBSIZE`, `CLIENT LIST`, `SLOWLOG GET`, `LATENCY`, `ROLE`, and `INFO commandstats` can reveal instance-wide information even when key access is restricted. Slow Log can contain sensitive arguments and `CLIENT LIST` includes connection details; arguments are redacted and identifiers are hidden by default.
 
 The server does not use `KEYS`, write/delete, `CONFIG SET`, `ACL SETUSER` from MCP tools, `FLUSH*`, `SHUTDOWN`, `MONITOR`, `DEBUG`, arbitrary scripts, or `RESET` commands. Key values are never returned.
 

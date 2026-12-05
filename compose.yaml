@@ -1,16 +1,9 @@
 services:
   redis:
-    image: redis:8.4.0-alpine
-    command:
-      - redis-server
-      - --save
-      - ""
-      - --appendonly
-      - "no"
-      - --user
-      - "default off"
-      - --user
-      - "demo_admin on >demo_admin_change_me ~* +@all"
+    image: mcp-redis-demo-redis:8.12.0
+    build:
+      context: .
+      dockerfile: Dockerfile.redis
     ports:
       - "127.0.0.1:6379:6379"
     healthcheck:
@@ -51,12 +44,13 @@ services:
       REDIS_SCAN_MAX_KEYS: "1000"
       REDIS_ANALYSIS_MAX_MS: "5000"
       REDIS_EXPOSE_KEY_NAMES: "false"
+      REDIS_EXPOSE_CLIENT_ADDRESSES: "false"
       REDIS_REDACT_SLOWLOG_ARGUMENTS: "true"
       REDIS_KEY_PATTERN: "demo:*"
       LOG_LEVEL: info
     depends_on:
-      init:
-        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
     networks: [redis-demo]
     stdin_open: true
     tty: false

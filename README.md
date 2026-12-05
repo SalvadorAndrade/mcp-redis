@@ -22,7 +22,7 @@ Servidor independiente de Model Context Protocol (MCP) para observar Redis, diag
 
 ## Estado
 
-MVP en implementación. Las 20 herramientas están implementadas en código; la compilación y las comprobaciones de integración se reportarán con su estado real en `docs/operations/validation-status.md`. La imagen Redis objetivo es 8.4.0 y el runtime es Node.js 24. No se afirma compatibilidad con otras versiones hasta verificarlas.
+MVP implementado localmente. Las 20 herramientas compilan y se registraron por stdio; se ejecutaron `get_server_info`, `get_largest_keys`, `get_cache_hit_ratio` y `get_keyspace_stats` contra Redis 8.12.0 ARM64, y la ACL rechazó SET/DEL. Consulta el estado completo y los límites en `docs/operations/validation-status.md`. No se afirma compatibilidad con versiones Redis no verificadas.
 
 ## Arquitectura
 
@@ -47,7 +47,7 @@ El servidor abre una conexión reutilizable y registra 20 herramientas. `SCAN` u
 
 ## Quick Start
 
-Requiere Node.js 24.x y una instancia Redis 8.4.0 accesible. Las versiones de paquetes están fijadas en `package-lock.json`.
+Requiere Node.js 24.x y una instancia Redis 8.12.0 accesible. Las versiones de paquetes están fijadas en `package-lock.json`.
 
 ```sh
 cp .env.example .env
@@ -70,7 +70,7 @@ docker compose run --rm init
 docker compose --profile mcp run --rm mcp
 ```
 
-El contenedor MCP conecta por stdio. Para limpiar los contenedores: `docker compose down`. No se crea infraestructura permanente.
+El bootstrap puede ejecutarse una vez por contenedor Redis; deshabilita el usuario administrador al terminar. Para reiniciar la demo desde cero usa `docker compose down` y repite los pasos. El contenedor MCP conecta por stdio. No se crea infraestructura permanente.
 
 ### Configuración en un cliente MCP
 
@@ -105,11 +105,13 @@ Ejemplo de configuración local con `npx` sustituido por una ruta de checkout:
 | `REDIS_TLS` | `false` | Habilita TLS en la conexión. |
 | `REDIS_CONNECT_TIMEOUT_MS` | `10000` | Timeout de conexión. |
 | `REDIS_OPERATION_TIMEOUT_MS` | `10000` | Timeout por comando. |
+| Concurrencia | 4 activas, cola 16 | Límite fijo de ejecuciones MCP; las llamadas en cola vencen. |
 | `REDIS_DEFAULT_LIMIT`, `REDIS_MAX_LIMIT` | `20`, `100` | Límite de resultados predeterminado y máximo. |
 | `REDIS_SCAN_MAX_ITERATIONS` | `50` | Máximo de iteraciones `SCAN`. |
 | `REDIS_SCAN_MAX_KEYS` | `1000` | Máximo de claves examinadas. |
 | `REDIS_ANALYSIS_MAX_MS` | `5000` | Duración máxima del recorrido y análisis de muestra. |
 | `REDIS_EXPOSE_KEY_NAMES` | `false` | Permite mostrar nombres/prefijos de claves. |
+| `REDIS_EXPOSE_CLIENT_ADDRESSES` | `false` | Permite mostrar direcciones/nombres de clientes Redis. |
 | `REDIS_REDACT_SLOWLOG_ARGUMENTS` | `true` | Oculta argumentos de comandos del Slow Log. |
 | `REDIS_KEY_PATTERN` | `*` | Patrón de alcance para `SCAN`; no sustituye ACL. |
 | `LOG_LEVEL` | `info` | Nivel reservado para logging del proceso. |
@@ -125,7 +127,7 @@ ACL SETUSER mcp_observer reset on >CONTRASEÑA ~app:* \
   +latency|latest +latency|history +client|list
 ```
 
-Ajusta el patrón `~app:*` al espacio autorizado. Redis ACL debe confirmar los permisos y patrón efectivos del usuario. Un patrón de `SCAN` solo filtra el análisis de esta aplicación; el límite de seguridad es ACL. Comandos como `INFO`, `CLIENT LIST`, `SLOWLOG GET` y `LATENCY` pueden revelar datos de toda la instancia aunque el acceso a claves esté restringido. En particular, Slow Log puede contener argumentos sensibles y `CLIENT LIST` incluye datos de conexión; los argumentos se redactan y los identificadores se ocultan por defecto.
+Ajusta el patrón `~app:*` al espacio autorizado. Redis ACL debe confirmar los permisos y patrón efectivos del usuario. Un patrón de `SCAN` solo filtra el análisis de esta aplicación; el límite de seguridad es ACL. Comandos como `INFO`, `DBSIZE`, `CLIENT LIST`, `SLOWLOG GET`, `LATENCY`, `ROLE` y `INFO commandstats` pueden revelar datos de toda la instancia aunque el acceso a claves esté restringido. En particular, Slow Log puede contener argumentos sensibles y `CLIENT LIST` incluye datos de conexión; los argumentos se redactan y los identificadores se ocultan por defecto.
 
 No se usan `KEYS`, escritura, borrado, `CONFIG SET`, `ACL SETUSER` desde herramientas MCP, `FLUSH*`, `SHUTDOWN`, `MONITOR`, `DEBUG`, scripts arbitrarios ni comandos `RESET`. Nunca se devuelve el valor de una clave.
 

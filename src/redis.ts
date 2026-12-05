@@ -15,14 +15,14 @@ export const redis = createClient({
 });
 redis.on('error', (error) => console.error(`[redis] ${error.message}`));
 
-export async function command(args: string[]): Promise<unknown> {
+export async function command(args: string[], timeoutMs = config.REDIS_OPERATION_TIMEOUT_MS): Promise<unknown> {
   const work = redis.sendCommand(args);
   let timer: NodeJS.Timeout | undefined;
   try {
     return await Promise.race([
       work,
       new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('operation_timeout')), config.REDIS_OPERATION_TIMEOUT_MS);
+        timer = setTimeout(() => reject(new Error('operation_timeout')), Math.max(1, Math.min(timeoutMs, config.REDIS_OPERATION_TIMEOUT_MS)));
         timer.unref();
       })
     ]);

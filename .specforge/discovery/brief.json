@@ -41,7 +41,7 @@
   "budget": {"additional_usd": 0},
   "assumptions": [
     "The public SalvadorAndrade/mcp-redis repository is the canonical destination.",
-    "Redis 8.4.0 is the target demo image; actual compatibility claims depend on the local Docker validation."
+    "Redis 8.12.0 is the target demo image; actual compatibility claims depend on the local Docker validation."
   ],
   "open_questions": [],
   "decision_register": [

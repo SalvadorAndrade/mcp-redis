@@ -1,6 +1,6 @@
 # Sprint 001 — Implementation & Validation
 
-**Estado:** implementación local y validación básica en curso.  
+**Estado:** implementación local y validación básica completadas; revisión de readiness y publicación pendientes.
 **Rama:** `codex/sprint-001-mcp-implementation`.  
 **Objetivo:** completar las 20 herramientas, demo reproducible, documentación y evidencias del MVP.
 

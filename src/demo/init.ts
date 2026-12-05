@@ -20,7 +20,8 @@ try {
   await client.lPush('demo:queue:preview', ['sample-job-a', 'sample-job-b']);
   await client.sAdd('demo:feature-flags', ['search-v2', 'compact-view']);
   await client.sendCommand(['ACL', 'SETUSER', 'default', 'off']);
+  await client.sendCommand(['ACL', 'SETUSER', 'demo_admin', 'off']);
   console.error('[demo-init] synthetic demo keys and read-only ACL user initialized');
 } finally {
-  await client.quit();
+  client.destroy();
 }

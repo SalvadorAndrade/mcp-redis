@@ -1,17 +1,21 @@
 # Estado de validación
 
-Actualizado durante Sprint 001. Distingue implementación, registro MCP y ejecución real.
+Ejecución local Sprint 001. Distingue implementación, registro MCP y acciones ejecutadas.
 
-| Control | Estado | Evidencia |
+| Control | Estado | Evidencia observada |
 |---|---|---|
-| npm ci | Pendiente de runtime Node 24 | Host local Node 25. |
-| TypeScript strict build | Ejecutado | `npm run build` pasó localmente con Node 25; repetir con Node 24. |
-| 20 herramientas implementadas | Verificado en código | Catálogo en README y registro fijo en `src/index.ts`. |
-| 20 herramientas registradas por stdio | Pendiente | Requiere MCP client smoke. |
-| Redis 8.x en Docker ARM64 | Pendiente | Docker Engine disponible en linux/aarch64. |
-| Conexión dedicada, herramienta server info y muestras | Pendiente | Requiere demo viva. |
-| SET/DEL denegados | Pendiente | Requiere ACL demo viva. |
-| Docker Compose limpieza | Pendiente | Tras validación de demo. |
-| Sanitización pre-publicación | Pendiente | Ejecutar antes de cualquier push. |
+| Dependencias fijadas / `npm ci` | Pasó | `npm ci` local con Node 25 completó con advertencia de engine; `docker compose build mcp` ejecutó `npm ci` sin advertencias de runtime en Node 24.14.0. |
+| TypeScript strict build | Pasó | `npm run build` local y etapa builder Docker Node 24.14.0. |
+| `docker compose config --quiet` | Pasó | Compose resuelto sin errores. |
+| Redis demo | Pasó | Redis 8.12.0, imagen oficial derivada, `arm64 linux`, servicio saludable; puerto publicado solo en 127.0.0.1. |
+| Herramientas implementadas | 20 | Definiciones fijas con Zod y comandos reales en `src/index.ts`. |
+| Herramientas registradas por stdio | 20 | MCP Client descubrió 20 nombres únicos. |
+| Herramientas ejecutadas realmente | 4 | `get_server_info` (Redis 8.12.0 standalone), `get_largest_keys` (muestra 5 claves, nombres ocultos), `get_cache_hit_ratio` y `get_keyspace_stats` (5 claves sintéticas). |
+| ACL lectura dedicada | Pasó | `mcp_observer` se conectó; `SET demo:forbidden value` y `DEL demo:cache:catalog` respondieron `NOPERM`. |
+| Cuenta administrativa | Pasó | Bootstrap deshabilitó `demo_admin`; un intento posterior de autenticación falló con WRONGPASS/usuario deshabilitado. |
+| Auditoría npm | 0 vulnerabilidades | Resultado de `npm audit` después de actualizar el SDK MCP y fijar `@hono/node-server`. |
+| Limpieza temporal | Pasó | `docker compose down` detuvo y eliminó contenedores/red; no se retuvieron datos. |
+| Sanitización previa a publicación | Revisada localmente | `git diff --check`, patrones de secretos y rutas privadas, `.env` ignorado, email Git noreply personal; no se encontró contenido privado. Ningún push autorizado por los gates pendientes. |
+| Publicación de rama / PR | Bloqueada por readiness | G0 `READY`; G1 `NEEDS_REVIEW` por autenticidad de aprobación no verificada. No se publicó. |
 
-No se ejecutan benchmarks. Las limitaciones Redis pueden variar por ACL y configuración; el código devuelve una limitación estructurada para Slow Log, CLIENT LIST y LATENCY cuando el comando falla.
+No se corrieron benchmarks ni pruebas exhaustivas por herramienta. No se ejecutaron SET/DEL con privilegios administrativos ni contra instancias externas. Las cuatro herramientas MCP ejecutadas no representan la ejecución individual de las otras 16.
