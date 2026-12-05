@@ -1,0 +1,179 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007"
+  ],
+  "authorized_scope": [
+    "Implement and validate the 20 read-only MCP tools locally.",
+    "Build and validate the Redis 8.12.0 ARM64 demo and dedicated ACL behavior.",
+    "Maintain bilingual docs and SpecForge continuity artifacts."
+  ],
+  "blockers": [
+    {
+      "id": "G1-APPROVAL-DECLARATIONS",
+      "owner": "Independent architect/reviewer",
+      "recovery": "Resolve through documented SpecForge Core v0.1.0 review/authenticity mechanisms, then rerun G1 and G2; do not override gate status.",
+      "summary": "SpecForge G1 remains NEEDS_REVIEW because approval actor authenticity is not verified."
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/index.ts",
+      "summary": "Implemented and registered 20 bounded read-only MCP tool handlers."
+    },
+    {
+      "path": "src/config.ts",
+      "summary": "Validated configuration and fixed safety caps for results, time, keys, and iterations."
+    },
+    {
+      "path": "compose.yaml",
+      "summary": "Added loopback-only Redis 8.12.0 and stdio MCP demo services."
+    },
+    {
+      "path": "README.md",
+      "summary": "Added Spanish project documentation and validation results."
+    },
+    {
+      "path": "README.en.md",
+      "summary": "Added English project documentation and validation results."
+    }
+  ],
+  "checkpoint_id": "chk-6f0af6e5d5c1",
+  "constraints": [
+    "Additional budget USD 0.",
+    "No merge, release, or destructive operations against external Redis instances.",
+    "G1/G2 readiness cannot be inferred from owner authorization."
+  ],
+  "created_at": "2026-12-05T02:50:42Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/validation-status.md",
+      "result": "passed",
+      "summary": "Node 24.14.0 npm ci and strict TypeScript build succeeded in Docker; local build also succeeded."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/validation-status.md",
+      "result": "passed",
+      "summary": "Four MCP tools were executed over stdio against Redis 8.12.0 on ARM64; 20 were discovered."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/validation-status.md",
+      "result": "passed",
+      "summary": "Dedicated ACL rejected SET and DEL; demo administrator authentication was disabled after initialization."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "6b6e00e5be9ff2ea77d10d65a7321f697e54eee9",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Resolve the independent G1 approval review, re-evaluate G1/G2, then publish the sanitized branch and PR if gates allow.",
+  "non_persisted_information": [],
+  "objective": "Complete and record the local Redis observability MCP MVP and its bounded validation.",
+  "pending": [
+    {
+      "owner": "Implementer",
+      "phase": "Local handoff closure",
+      "summary": "Rerun final G0-G2 after the checkpoint is committed."
+    },
+    {
+      "owner": "Product Owner / implementer",
+      "phase": "Independent review",
+      "summary": "Publish the sanitized branch and open a review PR only after the required SpecForge gates permit publication."
+    },
+    {
+      "owner": "Product Owner",
+      "phase": "After PR review",
+      "summary": "Do not merge or create a release in this sprint."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "references": [
+    {
+      "path": ".specforge/discovery/brief.json",
+      "purpose": "MVP scope and constraints",
+      "sha256": "3eeaef2fc349b779b8bf4514329475c8eda3b2157cbcc7b41af1d0ff0dde45be"
+    },
+    {
+      "path": ".specforge/project-manifest.json",
+      "purpose": "Project and pinned stack",
+      "sha256": "748480cdd511c8532966c5b5977696a6181180c0e75224234c87f5468c946b02"
+    },
+    {
+      "path": ".specforge/acceptance-catalog.json",
+      "purpose": "Criterion references and linked acceptance evidence",
+      "sha256": "db77ef613b6add88146e46367f4fde61b804c858d8c3f3faa3394a6669ce4aca"
+    },
+    {
+      "path": ".specforge/readiness-evidence.json",
+      "purpose": "Digest-bound implementation and validation evidence",
+      "sha256": "3a862df0ee37b85812df7bd4bb957d47bac0479ac930dc9a0031fd3262569f78"
+    },
+    {
+      "path": "docs/planning/acceptance.md",
+      "purpose": "Seven MVP acceptance criteria",
+      "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-001-implementation.md",
+      "purpose": "Sprint scope and pending review",
+      "sha256": "487d8cf998d10fc6d54dae3e70749ade16614338f5b40849cd1b5325d95449ce"
+    },
+    {
+      "path": "docs/operations/validation-status.md",
+      "purpose": "Executed validation and limitations",
+      "sha256": "4c15e16457e10abc6cc502ae5f21de7f496b0a0838811f0b0f4ecd38de4dba1b"
+    },
+    {
+      "path": "docs/operations/dependency-review.md",
+      "purpose": "Pinned versions, vulnerabilities, and license review",
+      "sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6"
+    },
+    {
+      "path": "docs/architecture/permissions.md",
+      "purpose": "ACL scope and instance-wide metadata risks",
+      "sha256": "80757b0e3c9d51907cc227741ca39b66079ce1735e2c0a759d68f86156be96db"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Spanish usage and security documentation",
+      "sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616"
+    },
+    {
+      "path": "README.en.md",
+      "purpose": "English usage and security documentation",
+      "sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "mcp-redis-sprint-001"
+  },
+  "sprint": {
+    "id": "S001",
+    "task_id": "S001-02"
+  }
+}
