@@ -1,0 +1,70 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Support independent read-only review of the recorded G1/G2 results; no gate override or remote publication."
+  ],
+  "blockers": [
+    "G1 NEEDS_REVIEW: approval actor authenticity is unverified.",
+    "G2 BLOCKED: G1 remains under review, effective OS/platform permission is unverified, and restore reports the active G1 blocker."
+  ],
+  "completed": [
+    "Implemented and registered all 20 read-only MCP tools.",
+    "Built and ran the Node 24.14.0 MCP and Redis 8.12.0 demo images on ARM64.",
+    "Executed four representative MCP tools and verified ACL SET/DEL denials.",
+    "Created bilingual docs, license review, acceptance/evidence references, and local SpecForge checkpoint."
+  ],
+  "constraints": [
+    "This handoff is context only; it does not grant approval or publication rights.",
+    "No push or PR while gates block publication; no merge or release.",
+    "Additional spend USD 0."
+  ],
+  "created_at": "2026-12-05T02:54:12Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/validation-status.md",
+      "summary": "Docker ARM64 and stdio validation against Redis 8.12.0; 20 discovered, four invoked."
+    },
+    {
+      "reference": "docs/operations/readiness-status.md",
+      "summary": "SpecForge G0 READY, G1 NEEDS_REVIEW, G2 BLOCKED; publication stopped."
+    },
+    {
+      "reference": ".specforge/context/checkpoints/chk-19d141ecdcdd.json",
+      "summary": "Current checkpoint with verified document hashes and recorded blocker."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "e7ddfa6a26fb14a8caf7e71035fefd23f907ab89"
+  },
+  "handoff_id": "hof-c8e84aa06877",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "7298d23faaa1bf29f691165cce4b1f250110e45aa1a0dd24e87b8e47dbe1eb71"
+  },
+  "next_action": "Provide independent, verifiable review evidence compatible with SpecForge Core v0.1.0, then rerun G1/G2.",
+  "pending": [
+    "Independently review the approval authenticity/effective permission and current G1/G2 results.",
+    "Rerun gates after supported review evidence exists.",
+    "Publish sanitized branch and PR only if gates permit; stop before merge/release."
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-19d141ecdcdd",
+    "sha256": "cc7a99f162dcc8557fe01865e32f62bb0e35a8903e9ce15292437f97a003f387"
+  },
+  "task": "Read-only independent review of MCP Redis Sprint 001 G1/G2 evidence and publication readiness."
+}

@@ -4,17 +4,17 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-67f072140c0a` (schema 1.0).
-- Created (UTC): `2026-12-05T02:53:21Z`.
+- Checkpoint: `chk-19d141ecdcdd` (schema 1.0).
+- Created (UTC): `2026-12-05T02:54:04Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `0044f7543ad7d31c4165f1e5f067d535c4179e43`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `e7ddfa6a26fb14a8caf7e71035fefd23f907ab89`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `mcp-redis-sprint-001-closure`; role: `implementer`.
+- Session: `mcp-redis-sprint-001-review-handoff`; role: `implementer`.
 - Sprint/task: `S001` / `S001-02`.
 - Objective: Persist the completed local MVP, actual validation evidence, and the unresolved SpecForge publication gate.
 
@@ -23,6 +23,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - Implement and validate the 20 read-only MCP tools locally.
 - Maintain bilingual documentation, evidence, and SpecForge continuity artifacts.
 - Prepare a provider-neutral read-only handoff requesting independent review of G1/G2; do not grant or infer approval.
+- Support independent read-only review of the recorded G1/G2 results; no gate override or remote publication.
 - Decisions: DC-001, DC-002, DC-003.
 - Acceptance: AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007.
 
