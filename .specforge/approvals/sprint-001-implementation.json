@@ -1,0 +1,13 @@
+{
+  "schema_version":"1.0.0",
+  "approval_id":"approval-mcp-redis-sprint-001-implementation",
+  "declared_by":{"actor":"Salvador Martínez Andrade","role":"product_owner"},
+  "action":"scope.implementation_and_sanitized_branch_publication",
+  "scope":["project:mcp-redis-mvp-001","sprint:001","activity:implementation","activity:publish_sanitized_branch_and_pr"],
+  "destination":"SalvadorAndrade/mcp-redis",
+  "budget":{"currency":"USD","amount":0},
+  "source_reference":"docs/approvals/sprint-001-authorization.md",
+  "valid_from":"2026-12-04T00:00:00Z",
+  "authenticity":"not_verified",
+  "effective_permission":"not_verified"
+}

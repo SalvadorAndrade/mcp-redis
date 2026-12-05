@@ -1,0 +1,67 @@
+services:
+  redis:
+    image: redis:8.4.0-alpine
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --user
+      - "default off"
+      - --user
+      - "demo_admin on >demo_admin_change_me ~* +@all"
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --user mcp_observer -a demo_read_only_change_me ping | grep -q PONG"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    networks: [redis-demo]
+
+  init:
+    build: .
+    entrypoint: ["node", "dist/src/demo/init.js"]
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: demo_read_only_change_me
+      DEMO_ADMIN_PASSWORD: demo_admin_change_me
+    depends_on:
+      redis:
+        condition: service_started
+    networks: [redis-demo]
+    restart: "no"
+
+  mcp:
+    build: .
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_USERNAME: mcp_observer
+      REDIS_PASSWORD: demo_read_only_change_me
+      REDIS_DB: "0"
+      REDIS_TLS: "false"
+      REDIS_CONNECT_TIMEOUT_MS: "10000"
+      REDIS_OPERATION_TIMEOUT_MS: "10000"
+      REDIS_DEFAULT_LIMIT: "20"
+      REDIS_MAX_LIMIT: "100"
+      REDIS_SCAN_MAX_ITERATIONS: "50"
+      REDIS_SCAN_MAX_KEYS: "1000"
+      REDIS_ANALYSIS_MAX_MS: "5000"
+      REDIS_EXPOSE_KEY_NAMES: "false"
+      REDIS_REDACT_SLOWLOG_ARGUMENTS: "true"
+      REDIS_KEY_PATTERN: "demo:*"
+      LOG_LEVEL: info
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    networks: [redis-demo]
+    stdin_open: true
+    tty: false
+    profiles: ["mcp"]
+
+networks:
+  redis-demo:
+    driver: bridge

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360" role="img" aria-labelledby="title desc">
+  <title id="title">MCP Redis</title><desc id="desc">Independent read-only Redis observability MCP server</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#190b0c"/><stop offset="1" stop-color="#3b1115"/></linearGradient><linearGradient id="red" x1="0" x2="1"><stop stop-color="#ef4035"/><stop offset="1" stop-color="#a91e27"/></linearGradient></defs>
+  <rect width="1400" height="360" rx="30" fill="url(#bg)"/>
+  <g transform="translate(90 82)"><path d="M0 45 82 0l82 45-82 46z" fill="url(#red)"/><path d="M0 73l82 46 82-46v40l-82 46L0 113z" fill="#bf2830"/><path d="M0 124l82 46 82-46v40l-82 46L0 164z" fill="#8e1f27"/><circle cx="34" cy="57" r="7" fill="#ffd8d2"/><circle cx="82" cy="81" r="7" fill="#ffd8d2"/><circle cx="130" cy="57" r="7" fill="#ffd8d2"/></g>
+  <text x="300" y="150" fill="#fff5f2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="68" font-weight="750" letter-spacing="-2">MCP Redis</text>
+  <text x="304" y="210" fill="#f5a5a0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="500">OBSERVABILITY · MEMORY · LATENCY · CACHE DIAGNOSTICS</text>
+  <rect x="304" y="246" width="182" height="38" rx="19" fill="#55181d" stroke="#d94945"/><text x="395" y="271" text-anchor="middle" fill="#ffe8e4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">READ ONLY · STDIO</text>
+  <path d="M1020 0h380v360h-530z" fill="#6c1b24" opacity=".22"/><path d="M1090 62h210M1050 93h260M1015 124h295M980 155h330M945 186h365M910 217h400M875 248h435" stroke="#f04b45" stroke-width="2" opacity=".24"/>
+</svg>
