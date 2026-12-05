@@ -16,6 +16,6 @@ Ejecución local Sprint 001. Distingue implementación, registro MCP y acciones 
 | Auditoría npm | 0 vulnerabilidades | Resultado de `npm audit` después de actualizar el SDK MCP y fijar `@hono/node-server`. |
 | Limpieza temporal | Pasó | `docker compose down` detuvo y eliminó contenedores/red; no se retuvieron datos. |
 | Sanitización previa a publicación | Revisada localmente | `git diff --check`, patrones de secretos y rutas privadas, `.env` ignorado, email Git noreply personal; no se encontró contenido privado. Ningún push autorizado por los gates pendientes. |
-| Publicación de rama / PR | Bloqueada por readiness | G0 `READY`; G1 `NEEDS_REVIEW` por autenticidad de aprobación no verificada. No se publicó. |
+| Publicación de rama / PR | Bloqueada por readiness | G0 `READY`; G1 `NEEDS_REVIEW`; G2 `BLOCKED` por autenticidad/permisos sin verificar y Context Engine con blocker activo. No se publicó. |
 
 No se corrieron benchmarks ni pruebas exhaustivas por herramienta. No se ejecutaron SET/DEL con privilegios administrativos ni contra instancias externas. Las cuatro herramientas MCP ejecutadas no representan la ejecución individual de las otras 16.
