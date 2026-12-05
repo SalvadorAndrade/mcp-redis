@@ -1,0 +1,50 @@
+[
+  {
+    "path": "docs/operations/validation-status.md",
+    "purpose": "Executed validation results for build, stdio, Redis 8.12.0 and ACL denials.",
+    "sha256": "4c15e16457e10abc6cc502ae5f21de7f496b0a0838811f0b0f4ecd38de4dba1b",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  },
+  {
+    "path": "src/index.ts",
+    "purpose": "Registered tool handlers, schemas, fixed read-only command calls and bounded analyses.",
+    "sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  },
+  {
+    "path": "src/config.ts",
+    "purpose": "Validated operational limits and redaction policy defaults.",
+    "sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  },
+  {
+    "path": "compose.yaml",
+    "purpose": "Local Docker Compose network and Redis/MCP orchestration.",
+    "sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  },
+  {
+    "path": "docker/redis.conf",
+    "purpose": "Demo Redis ACL users and standalone configuration.",
+    "sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  },
+  {
+    "path": "docs/operations/dependency-review.md",
+    "purpose": "Pinned versions and license review.",
+    "sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  },
+  {
+    "path": "README.md",
+    "purpose": "Spanish product, security, setup, tool catalog and limitations.",
+    "sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  },
+  {
+    "path": "README.en.md",
+    "purpose": "English product, security, setup, tool catalog and limitations.",
+    "sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+    "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+  }
+]

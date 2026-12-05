@@ -4,7 +4,7 @@
   "declared_by":{"actor":"Salvador Martínez Andrade","role":"product_owner"},
   "action":"scope.local_implementation",
   "scope":["project:mcp-redis-mvp-001","sprint:001","activity:implementation"],
-  "destination":"SalvadorAndrade/mcp-redis",
+  "destination":"repository-root",
   "budget":{"currency":"USD","amount":0},
   "source_reference":"docs/approvals/sprint-001-authorization.md",
   "valid_from":"2026-12-04T00:00:00Z",

@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_revision": 1,
+  "project": {
+    "id": "mcp-redis-mvp-001",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "criteria": [
+    {
+      "id": "AC-001",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "All 20 fixed read-only MCP tools compile and are discoverable over stdio.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ]
+    },
+    {
+      "id": "AC-002",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Key scans use SCAN, remove duplicates, enforce iteration/key/time bounds, and report sample and truncation metadata.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ]
+    },
+    {
+      "id": "AC-003",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Tools are read-only, never return stored values, redact key/client metadata by default, and redact Slow Log arguments by default.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ]
+    },
+    {
+      "id": "AC-004",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Cache hit ratio uses hits divided by hits plus misses and is undefined when there are no accesses.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ]
+    },
+    {
+      "id": "AC-005",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Docker Compose starts Redis 8.12.0 on ARM64 with synthetic data and a dedicated read-only ACL user.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ]
+    },
+    {
+      "id": "AC-006",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Spanish and English documentation describe setup, security, configuration, validation, semantics, and limitations.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ]
+    },
+    {
+      "id": "AC-007",
+      "revision": 1,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "mandatory": true,
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ],
+      "applicability": "applicable",
+      "statement": "Required local npm, build, stdio discovery, Redis connection, representative tools, and ACL write denials are recorded with their actual status.",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ]
+    }
+  ]
+}
