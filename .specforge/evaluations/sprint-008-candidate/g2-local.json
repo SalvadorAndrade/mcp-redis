@@ -1,0 +1,1318 @@
+{
+  "acceptance_catalog": {
+    "catalog_project": {
+      "id": "mcp-redis-mvp-001",
+      "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+    },
+    "catalog_schema": "acceptance-catalog.schema.json@1.0.0",
+    "criteria": [
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/acceptance.md",
+            "purpose": "acceptance evidence for AC-001",
+            "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "status": "READY"
+          }
+        ],
+        "id": "AC-001",
+        "rationale": null,
+        "reason": "criterion identity and evidence references resolve; applicability and criterion satisfaction are not independently assessed by this evaluator",
+        "statement": "All 20 fixed read-only MCP tools compile and are discoverable over stdio.",
+        "status": "PASS"
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/acceptance.md",
+            "purpose": "acceptance evidence for AC-002",
+            "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "status": "READY"
+          }
+        ],
+        "id": "AC-002",
+        "rationale": null,
+        "reason": "criterion identity and evidence references resolve; applicability and criterion satisfaction are not independently assessed by this evaluator",
+        "statement": "Key scans use SCAN, remove duplicates, enforce iteration/key/time bounds, and report sample and truncation metadata.",
+        "status": "PASS"
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/acceptance.md",
+            "purpose": "acceptance evidence for AC-003",
+            "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "status": "READY"
+          }
+        ],
+        "id": "AC-003",
+        "rationale": null,
+        "reason": "criterion identity and evidence references resolve; applicability and criterion satisfaction are not independently assessed by this evaluator",
+        "statement": "Tools are read-only, never return stored values, redact key/client metadata by default, and redact Slow Log arguments by default.",
+        "status": "PASS"
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/acceptance.md",
+            "purpose": "acceptance evidence for AC-004",
+            "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "status": "READY"
+          }
+        ],
+        "id": "AC-004",
+        "rationale": null,
+        "reason": "criterion identity and evidence references resolve; applicability and criterion satisfaction are not independently assessed by this evaluator",
+        "statement": "Cache hit ratio uses hits divided by hits plus misses and is undefined when there are no accesses.",
+        "status": "PASS"
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/acceptance.md",
+            "purpose": "acceptance evidence for AC-005",
+            "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "status": "READY"
+          }
+        ],
+        "id": "AC-005",
+        "rationale": null,
+        "reason": "criterion identity and evidence references resolve; applicability and criterion satisfaction are not independently assessed by this evaluator",
+        "statement": "Docker Compose starts Redis 8.12.0 on ARM64 with synthetic data and a dedicated read-only ACL user.",
+        "status": "PASS"
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/acceptance.md",
+            "purpose": "acceptance evidence for AC-006",
+            "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "status": "READY"
+          }
+        ],
+        "id": "AC-006",
+        "rationale": null,
+        "reason": "criterion identity and evidence references resolve; applicability and criterion satisfaction are not independently assessed by this evaluator",
+        "statement": "Spanish and English documentation describe setup, security, configuration, validation, semantics, and limitations.",
+        "status": "PASS"
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/acceptance.md",
+            "purpose": "acceptance evidence for AC-007",
+            "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+            "status": "READY"
+          }
+        ],
+        "id": "AC-007",
+        "rationale": null,
+        "reason": "criterion identity and evidence references resolve; applicability and criterion satisfaction are not independently assessed by this evaluator",
+        "statement": "Required local npm, build, stdio discovery, Redis connection, representative tools, and ACL write denials are recorded with their actual status.",
+        "status": "PASS"
+      }
+    ],
+    "criteria_satisfaction": "not_assessed",
+    "status": "READY"
+  },
+  "activity": "implementation",
+  "authorization_granted": false,
+  "checks": [
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "G0"
+      ],
+      "gate": "G2",
+      "id": "G2-PREREQUISITE-G0",
+      "owner": "implementer",
+      "reason": "G0 result is READY",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "G1"
+      ],
+      "gate": "G2",
+      "id": "G2-PREREQUISITE-G1",
+      "owner": "implementer",
+      "reason": "G1 result is READY",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "Python runtime",
+        "readiness policy"
+      ],
+      "gate": "G2",
+      "id": "G2-RUNTIME",
+      "owner": "implementer",
+      "reason": "Python runtime is 3.12; effective policy requires 3.12+",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007"
+      ],
+      "gate": "G2",
+      "id": "G2-ACCEPTANCE-CRITERIA",
+      "owner": "implementer/architect",
+      "reason": "exact criterion IDs, project identity and digest-bound evidence resolve; applicability and criterion satisfaction are not independently assessed",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        ".specforge/approvals/sprint-008-local-implementation.json"
+      ],
+      "gate": "G2",
+      "id": "G2-SCOPE-AUTHORIZATION",
+      "owner": "architect/product_owner",
+      "reason": "explicit declarative authorization covers the canonical routine-local operation set; authenticity remains unverified",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "project-scoped filesystem permission observation"
+      ],
+      "gate": "G2",
+      "id": "G2-EFFECTIVE-PERMISSION",
+      "owner": "executor/host",
+      "reason": "read-only filesystem observation reports OBSERVED / allowed for the requested path",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "discovery.scope.mvp",
+        "discovery.scope.exclusions"
+      ],
+      "gate": "G2",
+      "id": "G2-AUTHORIZED-SCOPE",
+      "owner": "implementer",
+      "reason": "implementation scope and exclusions are explicitly recorded",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "manifest.stack"
+      ],
+      "gate": "G2",
+      "id": "G2-TECHNICAL-DECISIONS",
+      "owner": "implementer",
+      "reason": "an approved stack decision is recorded",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        ".specforge/context/current.json",
+        ".specforge/context/checkpoints/"
+      ],
+      "gate": "G2",
+      "id": "G2-CURRENT-CONTEXT",
+      "owner": "implementer",
+      "reason": "Context Engine restore reports READY",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        "docs/operations/validation-status.md",
+        "src/index.ts",
+        "src/config.ts",
+        "compose.yaml",
+        "docker/redis.conf",
+        "docs/operations/dependency-review.md",
+        "README.md",
+        "README.en.md"
+      ],
+      "gate": "G2",
+      "id": "G2-REFERENCED-EVIDENCE",
+      "owner": "implementer",
+      "reason": "reference audit reports READY",
+      "recovery": null,
+      "severity": "informational",
+      "status": "PASS"
+    }
+  ],
+  "declared_input_fingerprint": "397cc15f72db9b3137907569aab74c6c4f287df2a4b802482f86145d3863c8a6",
+  "effective_controls": {
+    "activity": "implementation",
+    "conditional_discovery_fields": [
+      "requirements.non_functional",
+      "budget.additional_usd"
+    ],
+    "minimum_python": [
+      3,
+      12
+    ],
+    "non_waivable_discovery_fields": [
+      "project.id",
+      "project.objective",
+      "project.type",
+      "project.risk_classification",
+      "requirements.functional",
+      "scope.mvp",
+      "scope.exclusions",
+      "constraints",
+      "success_criteria"
+    ],
+    "require_acceptance": true,
+    "require_authorization": true,
+    "require_context": true,
+    "require_deployment": false,
+    "require_evidence": true,
+    "require_stack": true,
+    "require_starter": false,
+    "required_acceptance_refs": [
+      "AC-001",
+      "AC-002",
+      "AC-003",
+      "AC-004",
+      "AC-005",
+      "AC-006",
+      "AC-007"
+    ],
+    "required_discovery_fields": [
+      "project.id",
+      "project.objective",
+      "project.type",
+      "project.risk_classification",
+      "requirements.functional",
+      "scope.mvp",
+      "scope.exclusions",
+      "constraints",
+      "success_criteria",
+      "requirements.non_functional",
+      "budget.additional_usd"
+    ],
+    "risk_classification": "high"
+  },
+  "effective_permissions": "not_checked",
+  "evaluated_at": "2026-12-07T05:31:13Z",
+  "evaluation_identity": {
+    "authorization_granted": false,
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "c73e1f902483f67f80bb7fc95b9a5335100a42c8",
+    "declared_input_fingerprint": "397cc15f72db9b3137907569aab74c6c4f287df2a4b802482f86145d3863c8a6",
+    "effective_evaluation_id": "fd0d8d76ac816eff2165a2b278f8346997f184ffa18eec5c54b66c113edd8247",
+    "evaluated_at": "2026-12-07T05:31:13Z",
+    "evaluation_id": "fd0d8d76ac816eff2165a2b278f8346997f184ffa18eec5c54b66c113edd8247",
+    "evaluation_status": "READY",
+    "evidence_observations": {
+      "acceptance_criteria": {
+        "criteria": [
+          {
+            "criterion_id": "AC-001",
+            "evidence": [
+              {
+                "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "path": "docs/planning/acceptance.md",
+                "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+                "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "validation_status": "READY"
+              }
+            ],
+            "status": "PASS"
+          },
+          {
+            "criterion_id": "AC-002",
+            "evidence": [
+              {
+                "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "path": "docs/planning/acceptance.md",
+                "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+                "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "validation_status": "READY"
+              }
+            ],
+            "status": "PASS"
+          },
+          {
+            "criterion_id": "AC-003",
+            "evidence": [
+              {
+                "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "path": "docs/planning/acceptance.md",
+                "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+                "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "validation_status": "READY"
+              }
+            ],
+            "status": "PASS"
+          },
+          {
+            "criterion_id": "AC-004",
+            "evidence": [
+              {
+                "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "path": "docs/planning/acceptance.md",
+                "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+                "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "validation_status": "READY"
+              }
+            ],
+            "status": "PASS"
+          },
+          {
+            "criterion_id": "AC-005",
+            "evidence": [
+              {
+                "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "path": "docs/planning/acceptance.md",
+                "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+                "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "validation_status": "READY"
+              }
+            ],
+            "status": "PASS"
+          },
+          {
+            "criterion_id": "AC-006",
+            "evidence": [
+              {
+                "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "path": "docs/planning/acceptance.md",
+                "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+                "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "validation_status": "READY"
+              }
+            ],
+            "status": "PASS"
+          },
+          {
+            "criterion_id": "AC-007",
+            "evidence": [
+              {
+                "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "path": "docs/planning/acceptance.md",
+                "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+                "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+                "validation_status": "READY"
+              }
+            ],
+            "status": "PASS"
+          }
+        ],
+        "status": "READY"
+      },
+      "context": {
+        "checkpoint_id": "chk-e33a01efe4ec",
+        "context_commit": "dce242b844126f773192a67b3f063f7b15d9c0ad",
+        "references": [
+          {
+            "declared_sha256": "62e104348f4bb7988cfc66534d31d04753a7de3fd796215406ab339d9eece44e",
+            "observed_sha256": "62e104348f4bb7988cfc66534d31d04753a7de3fd796215406ab339d9eece44e",
+            "path": ".specforge/manifest.json",
+            "purpose": "Candidate canonical manifest and source commit binding",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "ccaf45c967739d2b33e0a5f3fce1c7fe809849f64dc6e6dfd0a216ca846a140a",
+            "observed_sha256": "ccaf45c967739d2b33e0a5f3fce1c7fe809849f64dc6e6dfd0a216ca846a140a",
+            "path": ".specforge/project-manifest.json",
+            "purpose": "Legacy manifest retained with migrated stack approval reference",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "b2f9422bf995333c3727c2c1e2c30bfd45c9972c111c3ff058e6a82bf88a8113",
+            "observed_sha256": "b2f9422bf995333c3727c2c1e2c30bfd45c9972c111c3ff058e6a82bf88a8113",
+            "path": ".specforge/readiness-profile.json",
+            "purpose": "Local implementation profile and candidate authorization reference",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "7a1edecd58c04160f9f1fe2ccd4667ba02f7ed934b56c78d8da194744906d9ce",
+            "observed_sha256": "7a1edecd58c04160f9f1fe2ccd4667ba02f7ed934b56c78d8da194744906d9ce",
+            "path": ".specforge/readiness-profile-publish.json",
+            "purpose": "Exact branch publish readiness profile",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "7597f28617b3c41680d54ee6b7ffc3e8ddb49dbbc54b9ac590f094b748aecc3e",
+            "observed_sha256": "7597f28617b3c41680d54ee6b7ffc3e8ddb49dbbc54b9ac590f094b748aecc3e",
+            "path": ".specforge/approvals/sprint-001-implementation.json",
+            "purpose": "Historical Core v0.1.0 implementation declaration",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "7ed29d1b6b2d7247962dbac3b886a8657c00df2c685b852492ce45e85a6a192f",
+            "observed_sha256": "7ed29d1b6b2d7247962dbac3b886a8657c00df2c685b852492ce45e85a6a192f",
+            "path": ".specforge/approvals/sprint-001-stack.json",
+            "purpose": "Historical Core v0.1.0 stack declaration",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "ed448f5ce88ffd0f06c66d8192f4e6b8ce995a2fc71268e4020946d3a27daccb",
+            "observed_sha256": "ed448f5ce88ffd0f06c66d8192f4e6b8ce995a2fc71268e4020946d3a27daccb",
+            "path": ".specforge/approvals/sprint-008-local-implementation.json",
+            "purpose": "DC-046 scoped local implementation declaration",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "6417471308d2a18060d7cee2fb6c947bbd746f062f8896564c8a7592970739ed",
+            "observed_sha256": "6417471308d2a18060d7cee2fb6c947bbd746f062f8896564c8a7592970739ed",
+            "path": ".specforge/approvals/sprint-008-stack.json",
+            "purpose": "DC-046 opt-in stack decision declaration",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "1616f0b771bb6d1310f73f492ad5620a74af96f48cfa840eee6353ef5536d087",
+            "observed_sha256": "1616f0b771bb6d1310f73f492ad5620a74af96f48cfa840eee6353ef5536d087",
+            "path": ".specforge/approvals/sprint-008-publish-branch.json",
+            "purpose": "Exact authorized branch push declaration; authenticity remains unverified",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "107fd683fec544bb3837fe313f6690ad8d4bbfe3d1b22b5f7c7e45874ef72004",
+            "observed_sha256": "107fd683fec544bb3837fe313f6690ad8d4bbfe3d1b22b5f7c7e45874ef72004",
+            "path": ".specforge/permission-requests/sprint-008-local-implementation.json",
+            "purpose": "Read-only filesystem permission request",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "f0c4e830184a2665cd1fc1033da585db07f588f08c2a613e54cbd056f9f44687",
+            "observed_sha256": "f0c4e830184a2665cd1fc1033da585db07f588f08c2a613e54cbd056f9f44687",
+            "path": ".specforge/permission-requests/sprint-008-github-push.json",
+            "purpose": "Read-only GitHub push permission request",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "4d1ee154864a8c91e64286f61f41fd08193bc70c359c4af3bb471df2cfcefbb8",
+            "observed_sha256": "4d1ee154864a8c91e64286f61f41fd08193bc70c359c4af3bb471df2cfcefbb8",
+            "path": "docs/approvals/sprint-008-product-owner-authorization.md",
+            "purpose": "Traceable declarative record of the current PO authorization",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "aec73c0781af6427ff1bb7e660666ab044043b0fc63dcea28262b612e78998cf",
+            "observed_sha256": "aec73c0781af6427ff1bb7e660666ab044043b0fc63dcea28262b612e78998cf",
+            "path": "docs/operations/readiness-status.md",
+            "purpose": "Unmodified historical Core v0.1.0 readiness results",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+            "observed_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+            "path": "docs/operations/validation-status.md",
+            "purpose": "Previously executed functional validation evidence",
+            "validation_status": "MATCH"
+          },
+          {
+            "declared_sha256": "e60359b5499242488acca4e025abd1ad6933f24f8c8949fffcbfef0659876d6f",
+            "observed_sha256": "e60359b5499242488acca4e025abd1ad6933f24f8c8949fffcbfef0659876d6f",
+            "path": "docs/operations/external-publication-review-2026-12-04.md",
+            "purpose": "Supplementary external publication review retained unchanged",
+            "validation_status": "MATCH"
+          }
+        ],
+        "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git",
+        "status": "READY"
+      },
+      "declared_references": {
+        "commit": "c73e1f902483f67f80bb7fc95b9a5335100a42c8",
+        "references": [
+          {
+            "declared_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+            "observed_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+            "path": "docs/operations/validation-status.md",
+            "purpose": "Executed validation results for build, stdio, Redis 8.12.0 and ACL denials.",
+            "reason": null,
+            "source_commit": "e534bacd7b4c67050a5685642482d8e327aa4db8",
+            "source_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+            "validation_status": "READY"
+          },
+          {
+            "declared_sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+            "observed_sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+            "path": "src/index.ts",
+            "purpose": "Registered tool handlers, schemas, fixed read-only command calls and bounded analyses.",
+            "reason": null,
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+            "validation_status": "READY"
+          },
+          {
+            "declared_sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+            "observed_sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+            "path": "src/config.ts",
+            "purpose": "Validated operational limits and redaction policy defaults.",
+            "reason": null,
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+            "validation_status": "READY"
+          },
+          {
+            "declared_sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+            "observed_sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+            "path": "compose.yaml",
+            "purpose": "Local Docker Compose network and Redis/MCP orchestration.",
+            "reason": null,
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+            "validation_status": "READY"
+          },
+          {
+            "declared_sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+            "observed_sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+            "path": "docker/redis.conf",
+            "purpose": "Demo Redis ACL users and standalone configuration.",
+            "reason": null,
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+            "validation_status": "READY"
+          },
+          {
+            "declared_sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+            "observed_sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+            "path": "docs/operations/dependency-review.md",
+            "purpose": "Pinned versions and license review.",
+            "reason": null,
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+            "validation_status": "READY"
+          },
+          {
+            "declared_sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+            "observed_sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+            "path": "README.md",
+            "purpose": "Spanish product, security, setup, tool catalog and limitations.",
+            "reason": null,
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+            "validation_status": "READY"
+          },
+          {
+            "declared_sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+            "observed_sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+            "path": "README.en.md",
+            "purpose": "English product, security, setup, tool catalog and limitations.",
+            "reason": null,
+            "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+            "source_sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+            "validation_status": "READY"
+          }
+        ],
+        "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git",
+        "status": "READY"
+      },
+      "effective_permission": {
+        "adapter": "filesystem",
+        "authenticated_identity": "uid:501",
+        "effective_permission": "allowed",
+        "evidence_stage": "PRE_EXECUTION",
+        "fresh_until": "2026-12-07T05:31:44Z",
+        "general_permission": "filesystem access observed for current effective identity",
+        "limitations": [
+          "point-in-time effective access is observed without performing a write",
+          "mandatory access controls and subsequent races may change the result"
+        ],
+        "observed_at": "2026-12-07T05:31:14Z",
+        "operation": "implementation.write",
+        "operation_outcome": "NOT_ATTEMPTED",
+        "permission_granted": false,
+        "project_id": "mcp-redis-mvp-001",
+        "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git",
+        "resource": ".",
+        "schema_version": "1.1.0",
+        "source": [
+          "os.stat",
+          "os.access(effective_ids=True)"
+        ],
+        "status": "OBSERVED"
+      }
+    },
+    "evidence_references": [
+      {
+        "path": "docs/operations/validation-status.md",
+        "sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+        "source_commit": "e534bacd7b4c67050a5685642482d8e327aa4db8"
+      },
+      {
+        "path": "src/index.ts",
+        "sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "path": "src/config.ts",
+        "sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "path": "compose.yaml",
+        "sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "path": "docker/redis.conf",
+        "sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "path": "docs/operations/dependency-review.md",
+        "sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "path": "README.md",
+        "sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "path": "README.en.md",
+        "sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "criterion_id": "AC-001",
+        "path": "docs/planning/acceptance.md",
+        "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "criterion_id": "AC-002",
+        "path": "docs/planning/acceptance.md",
+        "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "criterion_id": "AC-003",
+        "path": "docs/planning/acceptance.md",
+        "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "criterion_id": "AC-004",
+        "path": "docs/planning/acceptance.md",
+        "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "criterion_id": "AC-005",
+        "path": "docs/planning/acceptance.md",
+        "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "criterion_id": "AC-006",
+        "path": "docs/planning/acceptance.md",
+        "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      },
+      {
+        "criterion_id": "AC-007",
+        "path": "docs/planning/acceptance.md",
+        "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+        "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+      }
+    ],
+    "gate": "G2",
+    "input_digests": {
+      "acceptance_catalog_sha256": "525ccad409a358960498efc2d39e6f968a501174e76b035b9b2d13af08676b69",
+      "discovery_brief_sha256": "1787feb8b2f31d013fd6ce78eab9315ae89a69bacf36cb4aed6e40f60e68d7de",
+      "evaluation_bundle_sha256": null,
+      "evidence_sha256": "5fe616778ba00364ed2932462fa9ae15d254360db2080da9a7a55c7c0832f336",
+      "project_manifest_sha256": "b8719592be51f3bcab6f02a2db3083c24172c502a0babe1962ae0fbe39f32050",
+      "readiness_profile_sha256": "f4e5c87ac85c177ce7aba7337eac75984d9200d25b8dbc71a37c5583eb490171"
+    },
+    "input_fingerprint": "397cc15f72db9b3137907569aab74c6c4f287df2a4b802482f86145d3863c8a6",
+    "input_paths": {
+      "acceptance_catalog": ".specforge/acceptance-catalog.json"
+    },
+    "policy": {
+      "controls": {
+        "conditional": {
+          "deployment": {
+            "applies_when": [
+              "deploy"
+            ],
+            "required": false
+          },
+          "effective_platform_permission_review": {
+            "applies_when": [
+              "deploy",
+              "merge",
+              "publish"
+            ],
+            "required": false
+          },
+          "high_critical_risk": {
+            "applies_when": [
+              "high",
+              "critical"
+            ],
+            "context_and_evidence_required": true
+          },
+          "scope_authorization": {
+            "applies_when": [
+              "deploy",
+              "implementation",
+              "initialize",
+              "merge",
+              "publish"
+            ],
+            "required": true
+          },
+          "starter": {
+            "applies_when": [
+              "initialize"
+            ],
+            "required": false
+          }
+        },
+        "minimum_mandatory": {
+          "non_waivable_discovery_fields": [
+            "project.id",
+            "project.objective",
+            "project.type",
+            "project.risk_classification",
+            "requirements.functional",
+            "scope.mvp",
+            "scope.exclusions",
+            "constraints",
+            "success_criteria"
+          ],
+          "require_acceptance": true,
+          "require_authorization": true,
+          "require_context": true,
+          "require_deployment": false,
+          "require_evidence": true,
+          "require_stack": true,
+          "require_starter": false,
+          "required_discovery_fields": [
+            "project.id",
+            "project.objective",
+            "project.type",
+            "project.risk_classification",
+            "requirements.functional",
+            "scope.mvp",
+            "scope.exclusions",
+            "constraints",
+            "success_criteria"
+          ]
+        },
+        "not_applicable": [
+          "deployment",
+          "starter"
+        ],
+        "profile_additions": {
+          "require_context": false,
+          "require_evidence": false,
+          "require_stack": false,
+          "required_acceptance_refs": [
+            "AC-001",
+            "AC-002",
+            "AC-003",
+            "AC-004",
+            "AC-005",
+            "AC-006",
+            "AC-007"
+          ],
+          "required_discovery_fields": [
+            "requirements.non_functional",
+            "budget.additional_usd"
+          ]
+        }
+      },
+      "id": "specforge-core-readiness-minimums",
+      "version": "1.0.0"
+    },
+    "project_id": "mcp-redis-mvp-001",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git",
+    "validity": "point_in_time_only; re-evaluate after any relevant input, evidence, policy, or context change"
+  },
+  "evidence_observations": {
+    "acceptance_criteria": {
+      "criteria": [
+        {
+          "criterion_id": "AC-001",
+          "evidence": [
+            {
+              "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "path": "docs/planning/acceptance.md",
+              "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+              "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "validation_status": "READY"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "criterion_id": "AC-002",
+          "evidence": [
+            {
+              "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "path": "docs/planning/acceptance.md",
+              "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+              "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "validation_status": "READY"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "criterion_id": "AC-003",
+          "evidence": [
+            {
+              "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "path": "docs/planning/acceptance.md",
+              "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+              "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "validation_status": "READY"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "criterion_id": "AC-004",
+          "evidence": [
+            {
+              "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "path": "docs/planning/acceptance.md",
+              "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+              "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "validation_status": "READY"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "criterion_id": "AC-005",
+          "evidence": [
+            {
+              "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "path": "docs/planning/acceptance.md",
+              "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+              "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "validation_status": "READY"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "criterion_id": "AC-006",
+          "evidence": [
+            {
+              "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "path": "docs/planning/acceptance.md",
+              "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+              "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "validation_status": "READY"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "criterion_id": "AC-007",
+          "evidence": [
+            {
+              "declared_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "observed_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "path": "docs/planning/acceptance.md",
+              "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+              "source_sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+              "validation_status": "READY"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "READY"
+    },
+    "context": {
+      "checkpoint_id": "chk-e33a01efe4ec",
+      "context_commit": "dce242b844126f773192a67b3f063f7b15d9c0ad",
+      "references": [
+        {
+          "declared_sha256": "62e104348f4bb7988cfc66534d31d04753a7de3fd796215406ab339d9eece44e",
+          "observed_sha256": "62e104348f4bb7988cfc66534d31d04753a7de3fd796215406ab339d9eece44e",
+          "path": ".specforge/manifest.json",
+          "purpose": "Candidate canonical manifest and source commit binding",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "ccaf45c967739d2b33e0a5f3fce1c7fe809849f64dc6e6dfd0a216ca846a140a",
+          "observed_sha256": "ccaf45c967739d2b33e0a5f3fce1c7fe809849f64dc6e6dfd0a216ca846a140a",
+          "path": ".specforge/project-manifest.json",
+          "purpose": "Legacy manifest retained with migrated stack approval reference",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "b2f9422bf995333c3727c2c1e2c30bfd45c9972c111c3ff058e6a82bf88a8113",
+          "observed_sha256": "b2f9422bf995333c3727c2c1e2c30bfd45c9972c111c3ff058e6a82bf88a8113",
+          "path": ".specforge/readiness-profile.json",
+          "purpose": "Local implementation profile and candidate authorization reference",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "7a1edecd58c04160f9f1fe2ccd4667ba02f7ed934b56c78d8da194744906d9ce",
+          "observed_sha256": "7a1edecd58c04160f9f1fe2ccd4667ba02f7ed934b56c78d8da194744906d9ce",
+          "path": ".specforge/readiness-profile-publish.json",
+          "purpose": "Exact branch publish readiness profile",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "7597f28617b3c41680d54ee6b7ffc3e8ddb49dbbc54b9ac590f094b748aecc3e",
+          "observed_sha256": "7597f28617b3c41680d54ee6b7ffc3e8ddb49dbbc54b9ac590f094b748aecc3e",
+          "path": ".specforge/approvals/sprint-001-implementation.json",
+          "purpose": "Historical Core v0.1.0 implementation declaration",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "7ed29d1b6b2d7247962dbac3b886a8657c00df2c685b852492ce45e85a6a192f",
+          "observed_sha256": "7ed29d1b6b2d7247962dbac3b886a8657c00df2c685b852492ce45e85a6a192f",
+          "path": ".specforge/approvals/sprint-001-stack.json",
+          "purpose": "Historical Core v0.1.0 stack declaration",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "ed448f5ce88ffd0f06c66d8192f4e6b8ce995a2fc71268e4020946d3a27daccb",
+          "observed_sha256": "ed448f5ce88ffd0f06c66d8192f4e6b8ce995a2fc71268e4020946d3a27daccb",
+          "path": ".specforge/approvals/sprint-008-local-implementation.json",
+          "purpose": "DC-046 scoped local implementation declaration",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "6417471308d2a18060d7cee2fb6c947bbd746f062f8896564c8a7592970739ed",
+          "observed_sha256": "6417471308d2a18060d7cee2fb6c947bbd746f062f8896564c8a7592970739ed",
+          "path": ".specforge/approvals/sprint-008-stack.json",
+          "purpose": "DC-046 opt-in stack decision declaration",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "1616f0b771bb6d1310f73f492ad5620a74af96f48cfa840eee6353ef5536d087",
+          "observed_sha256": "1616f0b771bb6d1310f73f492ad5620a74af96f48cfa840eee6353ef5536d087",
+          "path": ".specforge/approvals/sprint-008-publish-branch.json",
+          "purpose": "Exact authorized branch push declaration; authenticity remains unverified",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "107fd683fec544bb3837fe313f6690ad8d4bbfe3d1b22b5f7c7e45874ef72004",
+          "observed_sha256": "107fd683fec544bb3837fe313f6690ad8d4bbfe3d1b22b5f7c7e45874ef72004",
+          "path": ".specforge/permission-requests/sprint-008-local-implementation.json",
+          "purpose": "Read-only filesystem permission request",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "f0c4e830184a2665cd1fc1033da585db07f588f08c2a613e54cbd056f9f44687",
+          "observed_sha256": "f0c4e830184a2665cd1fc1033da585db07f588f08c2a613e54cbd056f9f44687",
+          "path": ".specforge/permission-requests/sprint-008-github-push.json",
+          "purpose": "Read-only GitHub push permission request",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "4d1ee154864a8c91e64286f61f41fd08193bc70c359c4af3bb471df2cfcefbb8",
+          "observed_sha256": "4d1ee154864a8c91e64286f61f41fd08193bc70c359c4af3bb471df2cfcefbb8",
+          "path": "docs/approvals/sprint-008-product-owner-authorization.md",
+          "purpose": "Traceable declarative record of the current PO authorization",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "aec73c0781af6427ff1bb7e660666ab044043b0fc63dcea28262b612e78998cf",
+          "observed_sha256": "aec73c0781af6427ff1bb7e660666ab044043b0fc63dcea28262b612e78998cf",
+          "path": "docs/operations/readiness-status.md",
+          "purpose": "Unmodified historical Core v0.1.0 readiness results",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+          "observed_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+          "path": "docs/operations/validation-status.md",
+          "purpose": "Previously executed functional validation evidence",
+          "validation_status": "MATCH"
+        },
+        {
+          "declared_sha256": "e60359b5499242488acca4e025abd1ad6933f24f8c8949fffcbfef0659876d6f",
+          "observed_sha256": "e60359b5499242488acca4e025abd1ad6933f24f8c8949fffcbfef0659876d6f",
+          "path": "docs/operations/external-publication-review-2026-12-04.md",
+          "purpose": "Supplementary external publication review retained unchanged",
+          "validation_status": "MATCH"
+        }
+      ],
+      "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git",
+      "status": "READY"
+    },
+    "declared_references": {
+      "commit": "c73e1f902483f67f80bb7fc95b9a5335100a42c8",
+      "references": [
+        {
+          "declared_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+          "observed_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+          "path": "docs/operations/validation-status.md",
+          "purpose": "Executed validation results for build, stdio, Redis 8.12.0 and ACL denials.",
+          "reason": null,
+          "source_commit": "e534bacd7b4c67050a5685642482d8e327aa4db8",
+          "source_sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a",
+          "validation_status": "READY"
+        },
+        {
+          "declared_sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+          "observed_sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+          "path": "src/index.ts",
+          "purpose": "Registered tool handlers, schemas, fixed read-only command calls and bounded analyses.",
+          "reason": null,
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+          "source_sha256": "7650e49f38940176bde16b9df9e1f6727bb0933f1f855ba2e3e3bc8db62563f6",
+          "validation_status": "READY"
+        },
+        {
+          "declared_sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+          "observed_sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+          "path": "src/config.ts",
+          "purpose": "Validated operational limits and redaction policy defaults.",
+          "reason": null,
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+          "source_sha256": "0ba1af44ea06f7da98c6f164c98c29db5e8e0f87dfabf2c8aa949fea54ed72c1",
+          "validation_status": "READY"
+        },
+        {
+          "declared_sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+          "observed_sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+          "path": "compose.yaml",
+          "purpose": "Local Docker Compose network and Redis/MCP orchestration.",
+          "reason": null,
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+          "source_sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+          "validation_status": "READY"
+        },
+        {
+          "declared_sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+          "observed_sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+          "path": "docker/redis.conf",
+          "purpose": "Demo Redis ACL users and standalone configuration.",
+          "reason": null,
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+          "source_sha256": "09f415d4609ddd8dba0f14fcf19462ce7c645da68f39bf22d0c1357043df1b1c",
+          "validation_status": "READY"
+        },
+        {
+          "declared_sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+          "observed_sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+          "path": "docs/operations/dependency-review.md",
+          "purpose": "Pinned versions and license review.",
+          "reason": null,
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+          "source_sha256": "4513a1ed33fea006ece3d4fc7e854606c4de35b82983e47399b407f3253b98a6",
+          "validation_status": "READY"
+        },
+        {
+          "declared_sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+          "observed_sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+          "path": "README.md",
+          "purpose": "Spanish product, security, setup, tool catalog and limitations.",
+          "reason": null,
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+          "source_sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616",
+          "validation_status": "READY"
+        },
+        {
+          "declared_sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+          "observed_sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+          "path": "README.en.md",
+          "purpose": "English product, security, setup, tool catalog and limitations.",
+          "reason": null,
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200",
+          "source_sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba",
+          "validation_status": "READY"
+        }
+      ],
+      "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git",
+      "status": "READY"
+    },
+    "effective_permission": {
+      "adapter": "filesystem",
+      "authenticated_identity": "uid:501",
+      "effective_permission": "allowed",
+      "evidence_stage": "PRE_EXECUTION",
+      "fresh_until": "2026-12-07T05:31:44Z",
+      "general_permission": "filesystem access observed for current effective identity",
+      "limitations": [
+        "point-in-time effective access is observed without performing a write",
+        "mandatory access controls and subsequent races may change the result"
+      ],
+      "observed_at": "2026-12-07T05:31:14Z",
+      "operation": "implementation.write",
+      "operation_outcome": "NOT_ATTEMPTED",
+      "permission_granted": false,
+      "project_id": "mcp-redis-mvp-001",
+      "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git",
+      "resource": ".",
+      "schema_version": "1.1.0",
+      "source": [
+        "os.stat",
+        "os.access(effective_ids=True)"
+      ],
+      "status": "OBSERVED"
+    }
+  },
+  "gate": "G2",
+  "input_fingerprint": "397cc15f72db9b3137907569aab74c6c4f287df2a4b802482f86145d3863c8a6",
+  "policy": {
+    "controls": {
+      "conditional": {
+        "deployment": {
+          "applies_when": [
+            "deploy"
+          ],
+          "required": false
+        },
+        "effective_platform_permission_review": {
+          "applies_when": [
+            "deploy",
+            "merge",
+            "publish"
+          ],
+          "required": false
+        },
+        "high_critical_risk": {
+          "applies_when": [
+            "high",
+            "critical"
+          ],
+          "context_and_evidence_required": true
+        },
+        "scope_authorization": {
+          "applies_when": [
+            "deploy",
+            "implementation",
+            "initialize",
+            "merge",
+            "publish"
+          ],
+          "required": true
+        },
+        "starter": {
+          "applies_when": [
+            "initialize"
+          ],
+          "required": false
+        }
+      },
+      "minimum_mandatory": {
+        "non_waivable_discovery_fields": [
+          "project.id",
+          "project.objective",
+          "project.type",
+          "project.risk_classification",
+          "requirements.functional",
+          "scope.mvp",
+          "scope.exclusions",
+          "constraints",
+          "success_criteria"
+        ],
+        "require_acceptance": true,
+        "require_authorization": true,
+        "require_context": true,
+        "require_deployment": false,
+        "require_evidence": true,
+        "require_stack": true,
+        "require_starter": false,
+        "required_discovery_fields": [
+          "project.id",
+          "project.objective",
+          "project.type",
+          "project.risk_classification",
+          "requirements.functional",
+          "scope.mvp",
+          "scope.exclusions",
+          "constraints",
+          "success_criteria"
+        ]
+      },
+      "not_applicable": [
+        "deployment",
+        "starter"
+      ],
+      "profile_additions": {
+        "require_context": false,
+        "require_evidence": false,
+        "require_stack": false,
+        "required_acceptance_refs": [
+          "AC-001",
+          "AC-002",
+          "AC-003",
+          "AC-004",
+          "AC-005",
+          "AC-006",
+          "AC-007"
+        ],
+        "required_discovery_fields": [
+          "requirements.non_functional",
+          "budget.additional_usd"
+        ]
+      }
+    },
+    "id": "specforge-core-readiness-minimums",
+    "version": "1.0.0"
+  },
+  "prerequisites": {
+    "G0": "READY",
+    "G1": "READY"
+  },
+  "profile_id": "mcp-redis-mvp-implementation",
+  "status": "READY"
+}
