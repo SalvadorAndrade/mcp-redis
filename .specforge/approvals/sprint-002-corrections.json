@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "approval-mcp-redis-sprint-002-corrections",
+  "declared_by": {"actor": "Salvador Martínez Andrade", "role": "product_owner"},
+  "action": "sprint.approve",
+  "scope": ["project:mcp-redis-mvp-001", "sprint:S002"],
+  "destination": "repository-root",
+  "budget": {"currency": "USD", "amount": 0},
+  "source_reference": "docs/approvals/sprint-002-corrections-authorization.md",
+  "valid_from": "2026-12-07T07:47:53Z",
+  "authenticity": "not_verified",
+  "effective_permission": "not_verified"
+}

@@ -4,7 +4,7 @@ Fecha: 2026-12-07 UTC
 Rama: `codex/sprint-001-mcp-implementation`  
 HEAD revisado: `ac376a046f84e63fa6aad58d6f3b3bbd307023fc`  
 SpecForge examinado: candidato Sprint 008, commit `c2cb5fe63118ba3288159cb62acf6571e6b9a23d`  
-Alcance: investigación y preparación documental; no se modificó código MCP ni SpecForge, no se ejecutaron pruebas, y no se registraron decisiones de aceptación.
+Alcance del corte inicial: investigación y preparación documental. Adenda del 2026-12-07: se corrigieron DEF-REDIS-001/002 y se ejecutaron regresiones y una sesión MCP/Redis consolidada bajo autorización PO; no se modificó SpecForge ni se registraron decisiones independientes de aceptación.
 
 ## Hallazgos sobre registros S001
 
@@ -59,6 +59,8 @@ Las dos correcciones están ejecutadas y tienen evidencia nueva, pero no se decl
 La [`matriz AC-001..AC-007`](acceptance-matrix.md) conserva el dictamen preliminar comunicado por el Product Owner y distingue evidencia nueva `execution_recorded` de validaciones anteriores `reported`. En esta sesión se compilaron los cambios, pasaron 11 regresiones, se descubrieron 20 herramientas por stdio y se ejecutaron la salud, información del servidor, tres herramientas de muestreo, un acceso a clave fuera del patrón ACL y una denegación de escritura. No hay reviews canónicas ni aceptación final por criterio en el estado actual.
 
 Para la revisión del MVP existente se registrará una planificación nueva con fecha actual (`S002`), tareas que referencian los artefactos históricos y esta evidencia nueva, y una tarea de aceptación asignada explícitamente a `independent-reviewer` con rol `architect`. Esa identidad ya figura como destinatario arquitecto del handoff anterior. La asignación no representa una review ni una decisión previa; el arquitecto aún debe revisar y registrar decisiones reales. Solo se crearán transiciones para eventos que ocurran desde la fecha real de registro.
+
+La autorización vigente queda registrada en [`sprint-002-corrections-authorization.md`](../approvals/sprint-002-corrections-authorization.md). El registro de sprint/evidencia usa fecha de registro real, apunta a los commits posteriores a la implementación y mantiene `authenticity=not_verified`. El trabajo actual de corrección/validación no crea eventos retrospectivos de Sprint 001.
 
 ## Propuesta única de primera publicación oficial v0.1.0
 
