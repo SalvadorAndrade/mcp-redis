@@ -4,61 +4,65 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-f67d9ea7a515` (schema 1.0).
-- Created (UTC): `2026-12-05T02:55:44Z`.
+- Checkpoint: `chk-e33a01efe4ec` (schema 1.0).
+- Created (UTC): `2026-12-07T05:29:48Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `eda20fd88846345a4836e65f17525f651018e63f`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `dce242b844126f773192a67b3f063f7b15d9c0ad`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `mcp-redis-sprint-001-review-handoff`; role: `implementer`.
+- Session: `mcp-redis-specforge-008-empirical`; role: `implementer`.
 - Sprint/task: `S001` / `S001-02`.
-- Objective: Persist the completed local MVP, actual validation evidence, and the unresolved SpecForge publication gate.
+- Objective: Migrate MCP Redis readiness records to the authorized SpecForge candidate and determine empirical G0/G1/G2 and branch-publication disposition.
 
 ## Authorized scope and references
 
-- Implement and validate the 20 read-only MCP tools locally.
-- Maintain bilingual documentation, evidence, and SpecForge continuity artifacts.
-- Prepare a provider-neutral read-only handoff requesting independent review of G1/G2; do not grant or infer approval.
-- Support independent read-only review of the recorded G1/G2 results; no gate override or remote publication.
-- Decisions: DC-001, DC-002, DC-003.
+- Recover and verify MCP Redis CACCP context.
+- Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.
+- Migrate approval declarations and evaluate readiness without changing functional MCP code.
+- Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT.
+- Decisions: DC-001, DC-002, DC-003, DC-046.
 - Acceptance: AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007.
 
 ## Evidence
 
-- [passed/command] Node 24.14.0 npm ci and strict TypeScript build succeeded; final Docker images built for ARM64. (`docs/operations/validation-status.md`)
-- [passed/test] MCP client discovered 20 tools and four tools returned real observations from Redis 8.12.0. (`docs/operations/validation-status.md`)
-- [passed/test] Dedicated ACL denied SET/DEL and the demo administrator could no longer authenticate after initialization. (`docs/operations/validation-status.md`)
-- [informational/artifact] SpecForge reports G0 READY, G1 NEEDS_REVIEW, and G2 BLOCKED without a readiness grant. (`docs/operations/readiness-status.md`)
+- [passed/command] Candidate manifest validated; DC-046 stack declaration is policy-eligible while authenticity and permission remain unverified. (`.specforge/manifest.json`)
+- [passed/command] Candidate filesystem adapter observed effective local implementation.write access as allowed for uid 501. (`.specforge/permission-requests/sprint-008-local-implementation.json`)
+- [failed/command] Candidate GitHub adapter returned UNKNOWN because gh is not protected by an OS-owned, non-writable installation. (`.specforge/permission-requests/sprint-008-github-push.json`)
+- [informational/artifact] Existing functional validation is reused; no functional tests were repeated. (`docs/operations/validation-status.md`)
 
 ## Changes and unpersisted information
 
-- `src/index.ts` — 20 registered and bounded read-only MCP tools.
-- `src/config.ts` — Validated settings and hard safety caps.
-- `compose.yaml` — Local Redis 8.12.0 and stdio MCP demo orchestration.
-- `docs/operations/validation-status.md` — Observed npm, build, MCP, Redis, ACL, and cleanup outcomes.
-- `docs/operations/readiness-status.md` — SpecForge gate results and publication disposition.
+- `.specforge/manifest.json` — Created candidate canonical manifest bound to the exact SpecForge source commit.
+- `.specforge/project-manifest.json` — Updated stack approval reference; original stack selection remains unchanged.
+- `.specforge/readiness-profile.json` — Pointed local implementation scope to the new DC-046 declaration.
+- `.specforge/approvals/sprint-008-local-implementation.json` — Added scope-limited consolidated local declaration with authenticity and permission not verified.
+- `.specforge/approvals/sprint-008-stack.json` — Added policy-opted declaration preserving the original stack decision.
+- `.specforge/approvals/sprint-008-publish-branch.json` — Recorded exact authorized development-branch push scope without claiming verified permission.
+- `docs/operations/external-publication-review-2026-12-04.md` — Incorporated the prior supplementary review unchanged to resolve its untracked status.
 
 ## Blockers and pending work
 
-- G1-APPROVAL-DECLARATIONS — G1 is NEEDS_REVIEW because approval actor authenticity and effective platform permission remain unverified; G2 is BLOCKED. (owner: Independent architect/reviewer; recovery: Provide authentic, effective-permission review evidence accepted by documented Core v0.1.0 mechanisms and rerun G1/G2; never override their outputs.)
-- Obtain an independent, verifiable review of the approval declaration and G1/G2 evidence. (owner: Independent architect/reviewer; phase: Before remote publication)
-- Rerun G1 and G2 after the independent review; publish only if the gates permit it. (owner: Implementer; phase: After review)
-- Do not merge or create a release in this sprint. (owner: Product Owner; phase: After PR review)
+- No active implementation blockers recorded.
+- Run G0/G1/G2 with the isolated candidate and persist their actual outputs. (owner: Implementer; phase: Current candidate evaluation)
+- Candidate GitHub adapter cannot establish authenticated identity or repository role because gh is not in a protected OS-owned installation; do not push unless the canonical report permits AUTHORIZED_TO_ATTEMPT. (owner: Host/platform; phase: Before branch publication)
+- Create a Draft PR only if GitHub exposes a valid base branch; the remote currently has no refs. (owner: Product Owner / implementer; phase: After branch publication only)
 
 ## Constraints
 
 - Additional budget USD 0.
-- No remote push or PR while G1/G2 block publication.
-- No merge, release, or destructive operation against external Redis.
-- Do not represent a declaration or handoff as verified approval.
+- No functional MCP code changes and no repeated successful functional tests.
+- No signatures; authenticity and effective permission remain explicitly unverified unless independently observed by the candidate.
+- No force push, merge, release, production, destructive action, or other repository operation.
+- Do not create a branch base on the empty remote.
+- Historical SpecForge v0.1.0 readiness outcomes remain unchanged.
 
 ## Next action
 
-Obtain independent SpecForge G1 review evidence, reevaluate G1/G2, and publish the sanitized branch only if the gates allow it.
+Evaluate G0, G1 and G2 read-only using the exact SpecForge candidate commit; attempt the authorized branch push only if the resulting G2 operation status is AUTHORIZED_TO_ATTEMPT.
 
 ## Integrity and recovery
 
