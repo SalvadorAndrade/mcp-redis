@@ -9,9 +9,9 @@
 
 | Tarea | Estado registrado | Asignación / evidencia |
 |---|---|---|
-| `TASK-REDIS-001` — truncamiento SCAN | Implementada y validada | `codex-implementer`; `TEST-REDIS-SCAN`; `EVD-REDIS-SCAN-001` |
-| `TASK-REDIS-002` — sanitización Redis/stderr | Implementada y validada | `codex-implementer`; `TEST-REDIS-SAFE-ERROR`; `EVD-REDIS-SANITIZATION-001` |
-| `TASK-REDIS-003` — validación consolidada | Ejecutada | `codex-implementer`; `TEST-REDIS-CONSOLIDATED`; `EVD-REDIS-CONSOLIDATED-001` |
+| `TASK-REDIS-001` — truncamiento SCAN | Implementada y validada | `codex-implementer`; `TEST-REDIS-SCAN`; `EVD-REDIS-SCAN-001-r2` |
+| `TASK-REDIS-002` — sanitización Redis/stderr | Implementada y validada | `codex-implementer`; `TEST-REDIS-SAFE-ERROR`; `EVD-REDIS-SANITIZATION-001-r2` |
+| `TASK-REDIS-003` — validación consolidada | Ejecutada | `codex-implementer`; `TEST-REDIS-CONSOLIDATED`; `EVD-REDIS-CONSOLIDATED-001-r2` |
 | `TASK-REDIS-004` — revisión actual y decisiones AC-001..AC-007 | Pendiente | Revisor designado: `independent-reviewer`, rol `architect`; no existe review ni aceptación todavía |
 
 El trabajo previo de Sprint 001 sigue representado solo por sus artefactos y commits históricos. No se añadieron transiciones retrospectivas. Las autorizaciones y decisiones conservan `authenticity=not_verified`; no se creó firma.

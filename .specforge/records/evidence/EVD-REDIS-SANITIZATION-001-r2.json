@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "identity": "codex-implementer",
+    "role": "implementer"
+  },
+  "artifacts": [
+    {
+      "path": "tests/safe-errors.test.ts",
+      "purpose": "synthetic sensitive error cases",
+      "sha256": "07b0c1e0a26ca24c7977f8ef8f2eecb913be0b55dd210d4388de6a60275dc89c",
+      "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+    },
+    {
+      "path": ".specforge/evidence/focused-regressions-2026-12-07.log",
+      "purpose": "Vitest execution result",
+      "sha256": "a650e0ced3e9b4885e9c0510ac9efb897194ca625bbbc7579bf14efae7d15b3e",
+      "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+    },
+    {
+      "path": ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+      "purpose": "safe MCP error and captured stderr",
+      "sha256": "743b6c02e85fa70a38f66e759e1270b820dd4074609089b825a268d5aa1b509d",
+      "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "AC-003",
+      "revision": 1
+    }
+  ],
+  "evidence_class": "execution_recorded",
+  "id": "EVD-REDIS-SANITIZATION-001",
+  "limitations": [
+    "Executed by the implementer; independent architect review and criterion decisions remain pending.",
+    "Revision 2 binds the log artifacts at commit 49be9d9 after the earlier commit excluded *.log paths."
+  ],
+  "outcome": "passed",
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recorded_at": "2026-12-07T07:54:55Z",
+  "requirement_refs": [
+    {
+      "id": "REQ-REDIS-002",
+      "revision": 1
+    }
+  ],
+  "revision": 2,
+  "schema_version": "1.0.0",
+  "source_commit": "49be9d923c043e5f87273960337f7fbf94332924",
+  "specification_refs": [
+    {
+      "id": "SPEC-REDIS-002",
+      "revision": 1
+    }
+  ],
+  "task_ref": {
+    "id": "TASK-REDIS-002",
+    "revision": 1
+  },
+  "test_refs": [
+    {
+      "id": "TEST-REDIS-SAFE-ERROR",
+      "revision": 1
+    }
+  ],
+  "tool": "Codex local validation session",
+  "tool_version": "SpecForge candidate c2cb5fe; Vitest 5.1.2",
+  "validation_method": "security"
+}

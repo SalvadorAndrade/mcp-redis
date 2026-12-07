@@ -1,0 +1,98 @@
+{
+  "actor": {
+    "identity": "codex-implementer",
+    "role": "implementer"
+  },
+  "artifacts": [
+    {
+      "path": ".specforge/evidence/typescript-build-2026-12-07.log",
+      "purpose": "strict TypeScript build",
+      "sha256": "90f4743a01045626d3879f24274008bf159c90c9c93a940db0ccd7cba18ad585",
+      "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+    },
+    {
+      "path": ".specforge/evidence/focused-regressions-2026-12-07.log",
+      "purpose": "focused regression suite",
+      "sha256": "a650e0ced3e9b4885e9c0510ac9efb897194ca625bbbc7579bf14efae7d15b3e",
+      "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+    },
+    {
+      "path": ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+      "purpose": "MCP stdio and live Redis session",
+      "sha256": "743b6c02e85fa70a38f66e759e1270b820dd4074609089b825a268d5aa1b509d",
+      "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+    },
+    {
+      "path": ".specforge/evidence/docker-acceptance-session-2026-12-07.json",
+      "purpose": "Docker ARM64 demo and ACL bootstrap",
+      "sha256": "91bb1d54271ecc79a17a230bae5553761aa284d75e7937d4fd9229cd234bd1cd",
+      "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "AC-001",
+      "revision": 1
+    },
+    {
+      "id": "AC-002",
+      "revision": 1
+    },
+    {
+      "id": "AC-003",
+      "revision": 1
+    },
+    {
+      "id": "AC-007",
+      "revision": 1
+    }
+  ],
+  "evidence_class": "execution_recorded",
+  "id": "EVD-REDIS-CONSOLIDATED-001",
+  "limitations": [
+    "Executed by the implementer; independent architect review and criterion decisions remain pending.",
+    "Revision 2 binds the log artifacts at commit 49be9d9 after the earlier commit excluded *.log paths."
+  ],
+  "outcome": "passed",
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recorded_at": "2026-12-07T07:54:55Z",
+  "requirement_refs": [
+    {
+      "id": "REQ-REDIS-001",
+      "revision": 1
+    },
+    {
+      "id": "REQ-REDIS-002",
+      "revision": 1
+    }
+  ],
+  "revision": 2,
+  "schema_version": "1.0.0",
+  "source_commit": "49be9d923c043e5f87273960337f7fbf94332924",
+  "specification_refs": [
+    {
+      "id": "SPEC-REDIS-001",
+      "revision": 1
+    },
+    {
+      "id": "SPEC-REDIS-002",
+      "revision": 1
+    }
+  ],
+  "task_ref": {
+    "id": "TASK-REDIS-003",
+    "revision": 1
+  },
+  "test_refs": [
+    {
+      "id": "TEST-REDIS-CONSOLIDATED",
+      "revision": 1
+    }
+  ],
+  "tool": "Codex local validation session",
+  "tool_version": "SpecForge candidate c2cb5fe; Vitest 5.1.2",
+  "validation_method": "integration"
+}

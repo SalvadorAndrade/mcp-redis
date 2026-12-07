@@ -62,6 +62,10 @@ Para la revisión del MVP existente se registrará una planificación nueva con 
 
 La autorización vigente queda registrada en [`sprint-002-corrections-authorization.md`](../approvals/sprint-002-corrections-authorization.md). El registro de sprint/evidencia usa fecha de registro real, apunta a los commits posteriores a la implementación y mantiene `authenticity=not_verified`. El trabajo actual de corrección/validación no crea eventos retrospectivos de Sprint 001.
 
+La primera validación de registros detectó además que los logs `.log` estaban excluidos por la regla global `*.log`. Se preservaron los logs originales, se añadieron explícitamente a Git en `49be9d923c043e5f87273960337f7fbf94332924`, y se anexaron revisiones r2 de evidencia/catálogo con referencias actuales verificadas. Las revisiones r1 permanecen intactas como historial y no se usan como evidencia actual.
+
+La divergencia del identificador activo se resolvió para la configuración candidata alineando `.specforge/manifest.json` y el catálogo al nombre de paquete `mcp-redis`, requerido por RecordStore; el manifiesto legacy `.specforge/project-manifest.json` y las declaraciones/artefactos previos continúan intactos. La aprobación declarativa vigente del stack valida sin afirmar autenticidad ni permiso efectivo.
+
 ## Propuesta única de primera publicación oficial v0.1.0
 
 El remoto actualmente contiene únicamente `codex/sprint-001-mcp-implementation`, y esa rama sigue como predeterminada; `main` no existe. No hay tag `v0.1.0` ni release de GitHub. `package.json` declara `version: 0.1.0` y `private: true`.

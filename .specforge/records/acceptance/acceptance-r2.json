@@ -1,0 +1,233 @@
+{
+  "catalog_revision": 2,
+  "criteria": [
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "src/index.ts",
+          "sha256": "a43bdba721517d0599e8cfed01671e390ccd2f5f340d2be068a26bf0a5eff351",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+          "sha256": "743b6c02e85fa70a38f66e759e1270b820dd4074609089b825a268d5aa1b509d",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        }
+      ],
+      "id": "AC-001",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "revision": 1,
+      "statement": "All 20 fixed read-only MCP tools compile and are discoverable over stdio.",
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "tests/sampling.test.ts",
+          "sha256": "d32ee03b62a668fc7844e77bf6067f86bd91e9634ca8a8fbe51263ad48871463",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/focused-regressions-2026-12-07.log",
+          "sha256": "a650e0ced3e9b4885e9c0510ac9efb897194ca625bbbc7579bf14efae7d15b3e",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+          "sha256": "743b6c02e85fa70a38f66e759e1270b820dd4074609089b825a268d5aa1b509d",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        }
+      ],
+      "id": "AC-002",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "revision": 1,
+      "statement": "Key scans use SCAN, remove duplicates, enforce iteration/key/time bounds, and report sample and truncation metadata.",
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "src/safe-errors.ts",
+          "sha256": "ee472fc6a9123c8d9b4a8cd3a32b1b672695e18bf36affcd8b111646cb6a2506",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": "tests/safe-errors.test.ts",
+          "sha256": "07b0c1e0a26ca24c7977f8ef8f2eecb913be0b55dd210d4388de6a60275dc89c",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+          "sha256": "743b6c02e85fa70a38f66e759e1270b820dd4074609089b825a268d5aa1b509d",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        }
+      ],
+      "id": "AC-003",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "revision": 1,
+      "statement": "Tools are read-only, never return stored values, redact key/client metadata by default, and redact Slow Log arguments by default.",
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/acceptance.md",
+          "sha256": "f56b27bdfdd4f4775f86c6c52a519520400a07da09f6cf4e3c884d3ef8eaa0de",
+          "source_commit": "895aa1d89194fb262b290a45f02c2c25641c5200"
+        }
+      ],
+      "id": "AC-004",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "revision": 1,
+      "statement": "Cache hit ratio uses hits divided by hits plus misses and is undefined when there are no accesses.",
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "compose.yaml",
+          "sha256": "1230aeefbffa04975837cc26dde1d2f529b81531b23f07bf7756c02b9eab73a8",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/docker-acceptance-session-2026-12-07.json",
+          "sha256": "91bb1d54271ecc79a17a230bae5553761aa284d75e7937d4fd9229cd234bd1cd",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        }
+      ],
+      "id": "AC-005",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "revision": 1,
+      "statement": "Docker Compose starts Redis 8.12.0 on ARM64 with synthetic data and a dedicated read-only ACL user.",
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "README.md",
+          "sha256": "7528701b0edc1dfad9c157046928d80527f212aa742fd82b957ea8016d3d55a5",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": "README.en.md",
+          "sha256": "ae4f92ff154940bc6665746f11a009c07427b6bc706b93136dad26bdf0b4a4fa",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": "docs/architecture/permissions.md",
+          "sha256": "80757b0e3c9d51907cc227741ca39b66079ce1735e2c0a759d68f86156be96db",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        }
+      ],
+      "id": "AC-006",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "revision": 1,
+      "statement": "Spanish and English documentation describe setup, security, configuration, validation, semantics, and limitations.",
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": ".specforge/evidence/typescript-build-2026-12-07.log",
+          "sha256": "90f4743a01045626d3879f24274008bf159c90c9c93a940db0ccd7cba18ad585",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/focused-regressions-2026-12-07.log",
+          "sha256": "a650e0ced3e9b4885e9c0510ac9efb897194ca625bbbc7579bf14efae7d15b3e",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+          "sha256": "743b6c02e85fa70a38f66e759e1270b820dd4074609089b825a268d5aa1b509d",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        },
+        {
+          "path": ".specforge/evidence/docker-acceptance-session-2026-12-07.json",
+          "sha256": "91bb1d54271ecc79a17a230bae5553761aa284d75e7937d4fd9229cd234bd1cd",
+          "source_commit": "49be9d923c043e5f87273960337f7fbf94332924"
+        }
+      ],
+      "id": "AC-007",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "MCP-REDIS-MVP-001"
+      },
+      "revision": 1,
+      "statement": "Required local npm, build, stdio discovery, Redis connection, representative tools, and ACL write denials are recorded with their actual status.",
+      "validation_methods": [
+        "automated",
+        "integration",
+        "security",
+        "documentary"
+      ]
+    }
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "schema_version": "1.0.0"
+}

@@ -14,6 +14,8 @@ Esta matriz enlaza AC-001..AC-007 con evidencia existente. **Evidencia disponibl
 
 ## Decisión y límites
 
-- No se encontró en este repositorio un registro formal de review independiente que marque AC-001..AC-007 como aceptados. La matriz prepara las referencias para esa decisión sin generarla.
+- La planificación actual está en `.specforge/records/sprints/S002-r1.json`; requisitos/especificaciones en `.specforge/records/specifications/specifications-r1.json`; catálogo actual en `.specforge/records/acceptance/acceptance-r2.json`; pruebas y evidencias están versionadas bajo `.specforge/records/tests/` y `.specforge/records/evidence/`.
+- Las revisiones de evidencia r2 se validan como `VALID` y `execution_recorded`; eso valida procedencia y forma, no el cumplimiento del criterio ni aceptación.
+- La tarea `TASK-REDIS-004` designa `independent-reviewer` como revisor arquitecto para AC-001..AC-007. No se creó ningún registro de review, transición de aceptación ni decisión en nombre de esa persona.
 - `CA-008-08` tiene una valoración empírica favorable comunicada por el Product Owner; no se convierte aquí en una aceptación canónica.
 - Pruebas Redis/ACL se conservaron como reportadas por Codex. “20 implementadas y registradas” no significa “20 ejecutadas individualmente”.
