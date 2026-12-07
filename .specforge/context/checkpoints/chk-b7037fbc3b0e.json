@@ -1,0 +1,304 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007"
+  ],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT.",
+    "Prepare AC-001..AC-007 evidence matrix, bilingual documentation, changelog/release notes, closure plan, and publish preparation artifacts only to the existing development branch through DC-046."
+  ],
+  "blockers": [
+    {
+      "id": "CANONICAL-S001-HISTORY",
+      "owner": "Product Owner / SpecForge maintainer",
+      "recovery": "Use current-time canonical planning and evidence records for a review of the existing implementation, then append only actual present-time transitions.",
+      "summary": "No canonical S001 plan/sprint/transition records or official legacy importer exist in the inspected repository and candidate CLI; do not reconstruct past transitions."
+    },
+    {
+      "id": "AC-002-AC-003-OBSERVATIONS",
+      "owner": "Product Owner / implementer",
+      "recovery": "Obtain a focused implementation decision and authorized corrective work, then validate affected behavior.",
+      "summary": "Static review found exact-cap SCAN truncation flag edge and local errors truncated without redaction; AC-002/003 remain unresolved."
+    },
+    {
+      "id": "CANONICAL-INDEPENDENT-REVIEWS",
+      "owner": "Independent architect/reviewer",
+      "recovery": "Attach exact existing primary evidence and obtain actual designated reviewer decisions without upgrading reported evidence by assertion.",
+      "summary": "AC-001..AC-007 and CA-008-08 have no canonical independent review/acceptance records; functional executions remain reported."
+    },
+    {
+      "id": "RELEASE-OPERATIONS-NOT-AUTHORIZED",
+      "owner": "Product Owner",
+      "recovery": "After canonical acceptance and readiness, obtain the required explicit authorization and execute the single documented release sequence.",
+      "summary": "main creation/default-branch change, tag and GitHub Release remain expressly deferred."
+    }
+  ],
+  "changes": [
+    {
+      "path": ".specforge/manifest.json",
+      "summary": "Added candidate canonical manifest and publish readiness reference bound to the authorized source commit."
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-local-implementation.json",
+      "summary": "Added DC-046 local implementation declaration; originals preserved."
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-stack.json",
+      "summary": "Added eligible declarative stack approval; authenticity remains unverified."
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-publish-branch.json",
+      "summary": "Recorded exact branch-push scope without generating signatures."
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g0.json",
+      "summary": "Persisted G0, G1, local G2 and publish G2 candidate JSON reports."
+    },
+    {
+      "path": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "summary": "Recorded prior-vs-candidate readiness, CA-008-08 evidence and blocked publication outcome."
+    },
+    {
+      "path": "docs/operations/external-publication-review-2026-12-04.md",
+      "summary": "Incorporated unchanged from the previously untracked supplemental evidence."
+    },
+    {
+      "path": "docs/operations/github-cli-trust-unblock-2026-12-07.md",
+      "summary": "Recorded verified root-owned official gh v2.87.3 install, trusted identity/role observation and actual exact-branch push."
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-publish-trusted-gh.json",
+      "summary": "Fresh candidate G2 publication evaluation; identity SalvadorAndrade, observed admin role, operation authorization PASS and AUTHORIZED_TO_ATTEMPT."
+    },
+    {
+      "path": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "summary": "Appended the trust-unblock and publication outcome to CA-008-08 comparative evidence."
+    },
+    {
+      "path": "docs/operations/acceptance-matrix.md",
+      "summary": "Mapped AC-001..AC-007 to exact current code and recorded evidence without assigning acceptance decisions."
+    },
+    {
+      "path": "docs/operations/closure-preparation.md",
+      "summary": "Recorded DEF-001 transition limitations, README/license/repository review and a future safe main/release sequence."
+    },
+    {
+      "path": "CHANGELOG.md",
+      "summary": "Prepared unreleased v0.1.0 changelog; npm publication explicitly excluded."
+    },
+    {
+      "path": "docs/releases/v0.1.0.md",
+      "summary": "Prepared draft release notes with actual validation scope and known limitations."
+    },
+    {
+      "path": "README.md",
+      "summary": "Added Promise.race cancellation limitation and links to draft changelog/release notes."
+    },
+    {
+      "path": "README.en.md",
+      "summary": "Added Promise.race cancellation limitation and links to draft changelog/release notes."
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "summary": "Documented that command timeout bounds waiting but does not cancel the underlying Redis command."
+    },
+    {
+      "path": "docs/operations/validation-status.md",
+      "summary": "Reconciled publication status to the verified remote development-branch outcome; preserved prior functional results."
+    },
+    {
+      "path": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "summary": "Recorded the externally reported favorable CA-008-08 assessment without a formal acceptance decision."
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-release-prep.json",
+      "summary": "Fresh DC-046 scoped G2 evaluation; development attempt authorized while global G2 retains the permission review blocker."
+    },
+    {
+      "path": "docs/operations/canonical-acceptance-reconciliation.md",
+      "summary": "Recorded the missing canonical Sprint 001 history, SpecForge legacy-import limitation, current acceptance observations, DEF-001 scope, and single future v0.1.0 closure proposal."
+    },
+    {
+      "path": "docs/operations/acceptance-matrix.md",
+      "summary": "Clarified AC-002 exact-cap truncation edge, AC-003 error-redaction observation, and reported status of functional validations."
+    },
+    {
+      "path": "docs/operations/closure-preparation.md",
+      "summary": "Aligned closure preparation with current DEF-001 findings and linked the canonical reconciliation report."
+    }
+  ],
+  "checkpoint_id": "chk-b7037fbc3b0e",
+  "constraints": [
+    "Additional budget USD 0.",
+    "No functional MCP code changes or repeated functional tests.",
+    "No SpecForge changes, fabricated reviews, acceptance decisions or forced/rewritten transitions.",
+    "No merge, creation of main, default-branch change, tags, GitHub Release, npm publish or production operation.",
+    "The 20-tools count and four individual Redis invocations remain distinct; functional validation results are retained as reported by Codex.",
+    "No signature/authenticity or effective-permission claim beyond observed evidence."
+  ],
+  "created_at": "2026-12-07T07:29:25Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-046"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g0.json",
+      "result": "passed",
+      "summary": "Candidate G0 READY; authorization_granted remains false."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g1-publish.json",
+      "result": "passed",
+      "summary": "Candidate G1 READY under explicit DC-046 declaration; authenticity remains not_verified."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-local.json",
+      "result": "passed",
+      "summary": "Candidate G2 local implementation READY with filesystem permission observed allowed; authorization_granted remains false."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/validation-status.md",
+      "result": "informational",
+      "summary": "Original MCP, Redis, Docker ARM64 and ACL validation reused without rerun."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-publish.json",
+      "result": "failed",
+      "summary": "Preserved original candidate evaluation before protected GitHub CLI installation."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-publish-trusted-gh.json",
+      "result": "informational",
+      "summary": "Fresh G2 publication evaluation observed SalvadorAndrade/admin; operation authorization PASS; development attempt AUTHORIZED_TO_ATTEMPT; effective permission remains NEEDS_REVIEW."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/github-cli-trust-unblock-2026-12-07.md",
+      "result": "passed",
+      "summary": "Official archive digest verified, protected executable recognized, and remote exact branch HEAD verified."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/acceptance-matrix.md",
+      "result": "informational",
+      "summary": "AC-001..AC-007 evidence mapped; decisions remain unrecorded."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/closure-preparation.md",
+      "result": "informational",
+      "summary": "Release strategy, DEF-001 limitation and repository/documentation review recorded; no finalization operation performed."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-release-prep.json",
+      "result": "informational",
+      "summary": "Exact existing branch attempt AUTHORIZED_TO_ATTEMPT; G2-EFFECTIVE-PERMISSION remains NEEDS_REVIEW and overall G2 remains BLOCKED."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/canonical-acceptance-reconciliation.md",
+      "result": "informational",
+      "summary": "Research-backed route to canonical acceptance; no reviews or historical transitions fabricated."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/acceptance-matrix.md",
+      "result": "informational",
+      "summary": "AC-001..AC-007 evidence map updated with unresolved static observations and reported validation class."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "92623d6c6209aef82209166cd80b4dd9fa6a1fa0",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Resolve AC-002/AC-003 observations through authorized focused work, gather already-existing primary evidence, then obtain real independent canonical reviews; do not reconstruct historical S001 transitions. Consider main/default-branch/tag/release only after acceptance and separate authorization.",
+  "non_persisted_information": [],
+  "objective": "Reconcile MCP Redis acceptance evidence and prepare the legitimate first-release path without fabricating history or making acceptance decisions.",
+  "pending": [
+    {
+      "owner": "Product Owner / implementer",
+      "phase": "AC-002/AC-003 disposition",
+      "summary": "Decide and resolve the exact-cap SCAN truncation flag edge and local error-message redaction observation."
+    },
+    {
+      "owner": "Independent reviewers / Product Owner",
+      "phase": "AC-001..AC-007 final acceptance",
+      "summary": "Use exact evidence references and record actual criterion-specific canonical decisions; reported validation cannot be relabeled as independently verified."
+    },
+    {
+      "owner": "Independent architect",
+      "phase": "CA-008-08",
+      "summary": "Review favorable comparative evidence and record the independent decision."
+    },
+    {
+      "owner": "Product Owner / SpecForge maintainer",
+      "phase": "S001 reconciliation",
+      "summary": "Use a present-time canonical plan/evidence/review path; do not backfill unobserved historical transitions."
+    },
+    {
+      "owner": "Product Owner",
+      "phase": "First v0.1.0 release",
+      "summary": "After acceptance, explicitly authorize the proposed main/default-branch and tag/Release sequence."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "references": [
+    {
+      "path": "docs/operations/canonical-acceptance-reconciliation.md",
+      "purpose": "Canonical acceptance reconciliation, SpecForge import findings, AC-002/003 observations and proposed v0.1.0 closure",
+      "sha256": "803a589c1b99d7514589dfaf12414c40dc2236192285e9ea1c3a7942d4d4aefc"
+    },
+    {
+      "path": "docs/operations/acceptance-matrix.md",
+      "purpose": "Current AC-001..AC-007 evidence mapping and status",
+      "sha256": "794e40a1fde0492fe34164f056b3a18c98989be02aa3e46862c408b8278f9313"
+    },
+    {
+      "path": "docs/operations/closure-preparation.md",
+      "purpose": "Release preparation and DEF-001 summary",
+      "sha256": "2d1e63ec90a06aae55403f752fe53a32abba46e85a00caec9c35b9e502fc1439"
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-release-prep.json",
+      "purpose": "Existing scoped branch publication readiness evidence",
+      "sha256": "201d47fd5750f62aa2c868a8697ae0018f8bdd1d8c87b15ff6173761b0aab9bb"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "mcp-redis-specforge-008-empirical"
+  },
+  "sprint": {
+    "id": "S001",
+    "task_id": "S001-02"
+  }
+}

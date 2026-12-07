@@ -1,0 +1,84 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT."
+  ],
+  "blockers": [
+    "No canonical S001 history or legacy importer; never backfill inferred transitions.",
+    "AC-002/AC-003 have unresolved static observations.",
+    "Independent canonical reviews/decisions for AC-001..AC-007 and CA-008-08 remain absent; validations stay reported.",
+    "main/default-branch change, v0.1.0 tag and GitHub Release remain deferred pending acceptance and separate authorization."
+  ],
+  "completed": [
+    "Pulled codex/sprint-001-mcp-implementation with --ff-only; already up to date before documentation commit.",
+    "Inspected repository paths and local history: no canonical Sprint 001 plans/events were found; Markdown plans and approval declarations remain the historical sources.",
+    "Inspected SpecForge candidate CLI and validators: no legacy history importer; record append and transition preview/apply require canonical current-state inputs.",
+    "Recorded AC-002 exact-cap truncation observation and AC-003 potential unredacted local error text; no functional code changed and no tests repeated.",
+    "Clarified DEF-001 does not explain missing records or affect an existing MCP Redis transition.",
+    "Persisted the evidence matrix, reconciliation report, checkpoint chk-b7037fbc3b0e, and documentation commit 92623d6c6209aef82209166cd80b4dd9fa6a1fa0."
+  ],
+  "constraints": [
+    "Do not change SpecForge or MCP functional code; do not repeat successful functional tests.",
+    "No merge, release, production, force push, destructive action, branch-base creation or other repository target.",
+    "No signature/authenticity claim; CA-008-08 remains for independent architectural decision.",
+    "Budget remains USD 0."
+  ],
+  "created_at": "2026-12-07T07:29:42Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/canonical-acceptance-reconciliation.md",
+      "summary": "Detailed findings, legitimate acceptance path, DEF-001 scope, observations and one release proposal."
+    },
+    {
+      "reference": "docs/operations/acceptance-matrix.md",
+      "summary": "AC evidence links and unresolved statuses; no formal decisions assigned."
+    },
+    {
+      "reference": "docs/operations/closure-preparation.md",
+      "summary": "Prior closeout notes aligned with reconciliation."
+    },
+    {
+      "reference": ".specforge/context/checkpoints/chk-b7037fbc3b0e.json",
+      "summary": "Context Engine checkpoint captured clean HEAD 92623d6."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "92623d6c6209aef82209166cd80b4dd9fa6a1fa0"
+  },
+  "handoff_id": "hof-6e302cb589ff",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "4c74d6c83a283f20fa5c1462846aa03b0af0b707ba086477ba8e9f51e52496db"
+  },
+  "next_action": "Product Owner and implementer decide whether to authorize focused resolution of AC-002/AC-003; locate any existing primary validation logs and obtain real independent canonical reviews. Only after acceptance, follow the documented single sequence for main/default branch, annotated v0.1.0 tag and GitHub Release under separate authorization.",
+  "pending": [
+    "Resolve/dispose AC-002 and AC-003 observations through authorized focused work.",
+    "Obtain actual independent criterion reviews; preserve reported evidence classification.",
+    "Obtain independent architectural decision for CA-008-08.",
+    "Prepare only present-time canonical S001 review records; do not recreate historical events.",
+    "Defer main/default branch/tag/Release until acceptance and explicit authorization."
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-b7037fbc3b0e",
+    "sha256": "20418071e682a998c3a0ffe978e4c4c68c11c3bbd41647755b8d63deb484179b"
+  },
+  "task": "Review MCP Redis canonical acceptance reconciliation and proposed first v0.1.0 release path; do not fabricate acceptance or historical transitions."
+}
