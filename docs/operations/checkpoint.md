@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-c1231a00aa6d` (schema 1.0).
-- Created (UTC): `2026-12-07T08:00:47Z`.
+- Checkpoint: `chk-102b4b06e2ae` (schema 1.0).
+- Created (UTC): `2026-12-07T08:07:40Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `6600abb5db0ca1c377f7b6ba1603f39c51666fdc`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `cda480f86e3502e7a3c07b95fb075cec166451ee`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `mcp-redis-specforge-008-empirical`; role: `implementer`.
 - Sprint/task: `S002` / `unspecified`.
-- Objective: Finish the authorized MCP Redis defects, preserve actual validation evidence, and prepare the current MVP for independent criterion review without accepting criteria or releasing v0.1.0.
+- Objective: Complete the two authorized Redis defects, preserve validated implementation evidence and hand off the candidate MVP for independent acceptance review; no acceptance or release is asserted.
 
 ## Authorized scope and references
 
@@ -50,6 +50,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/command] SpecForge evidence validator returned VALID, execution_recorded. (`.specforge/records/evidence/EVD-REDIS-SCAN-001-r2.json`)
 - [passed/command] SpecForge evidence validator returned VALID, execution_recorded. (`.specforge/records/evidence/EVD-REDIS-SANITIZATION-001-r2.json`)
 - [passed/command] SpecForge evidence validator returned VALID, execution_recorded. (`.specforge/records/evidence/EVD-REDIS-CONSOLIDATED-001-r2.json`)
+- [informational/command] G2 global BLOCKED: effective permission NEEDS_REVIEW and current-context check FAIL; exact branch operation AUTHORIZED_TO_ATTEMPT. (`.specforge/evaluations/sprint-008-candidate/g2-sprint-002-final-corrections.json`)
+- [passed/artifact] GitHub accepted push; git ls-remote and GitHub branch API returned 759947425a2bd7272f5e6a05112f1cbf973b4db0. (`.specforge/evidence/github-branch-publication-2026-12-07.json`)
 
 ## Changes and unpersisted information
 
@@ -89,13 +91,18 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `.specforge/records/evidence/EVD-REDIS-SCAN-001-r2.json` — Validated execution-recorded evidence for DEF-REDIS-001.
 - `.specforge/records/evidence/EVD-REDIS-SANITIZATION-001-r2.json` — Validated execution-recorded evidence for DEF-REDIS-002.
 - `.specforge/records/evidence/EVD-REDIS-CONSOLIDATED-001-r2.json` — Validated execution-recorded evidence for build, regressions, MCP, Redis and ACL session.
+- `src/sampling.ts` — DEF-REDIS-001 fixed and covered by exact-cap, cursor, duplicate, and configured-bound regression cases.
+- `src/safe-errors.ts` — DEF-REDIS-002 returns stable safe messages/categories and avoids sensitive driver detail in stderr.
+- `.specforge/evaluations/sprint-008-candidate/g2-sprint-002-final-corrections.json` — Current G2 result: global BLOCKED; scoped existing-branch operation AUTHORIZED_TO_ATTEMPT.
+- `.specforge/evidence/github-branch-publication-2026-12-07.json` — Observed successful push and verified remote SHA for the authorized branch.
+- `docs/operations/sprint-002-publication.md` — Records actual publication outcome and unresolved readiness limitations.
 
 ## Blockers and pending work
 
 - INDEPENDENT-ACCEPTANCE-REVIEW — No canonical independent review or actual criterion-specific decision exists for AC-001..AC-007. TASK-REDIS-004 designates independent-reviewer as architect. (owner: independent-reviewer / Product Owner; recovery: Architect reviews exact evidence and records actual decisions; Product Owner records any required decision separately.)
 - CA-008-08-ARCHITECT-DISPOSITION — Favorable empirical assessment remains reported and has no canonical independent disposition. (owner: independent-reviewer; recovery: Architect reviews the comparative evidence and records an actual decision.)
 - S001-HISTORY-ABSENT — No canonical S001 plan/events existed in repository/history; no official legacy importer. This does not establish that SpecForge DEF-001 caused the absence. (owner: Product Owner / SpecForge maintainer; recovery: Retain S001 as source history and record only present-time S002 events; do not backfill S001 transitions.)
-- G2-EFFECTIVE-PERMISSION — GitHub token effective write permission remains unverified; exact branch attempt requires fresh scoped G2 disposition. (owner: platform / independent reviewer; recovery: Record the exact operation observation and provider result; retain NEEDS_REVIEW if permission cannot be verified.)
+- G2-EFFECTIVE-PERMISSION — GitHub reports SalvadorAndrade repository role admin and push role, but token-level effective write permission remains unknown (NEEDS_REVIEW). The separately scoped branch operation was AUTHORIZED_TO_ATTEMPT and GitHub accepted the push. (owner: platform / independent reviewer; recovery: Retain NEEDS_REVIEW unless token-level write permission is independently evidenced; GitHub is authoritative for the completed operation.)
 - RELEASE-OPERATIONS-DEFERRED — main creation/default-branch change, v0.1.0 tag and GitHub Release are prohibited by current request. (owner: Product Owner; recovery: Defer until independent acceptance and explicit release authorization.)
 - Review current implementation and exact evidence; record real criterion decisions. (owner: independent-reviewer; phase: TASK-REDIS-004 / AC-001..AC-007)
 - Record an independent architectural disposition of the empirical evidence. (owner: independent-reviewer; phase: CA-008-08)
@@ -112,7 +119,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Re-evaluate only G2 publication using the new Sprint 002 profile and exact development branch request. If DC-046 returns AUTHORIZED_TO_ATTEMPT, push this branch and verify remote HEAD. Then hand off TASK-REDIS-004 to independent-reviewer. Do not merge, tag or release.
+Independent architect reviews TASK-REDIS-004 against the published branch and exact evidence, then records actual AC-001..AC-007 and CA-008-08 decisions. Preserve unresolved G2 token-level permission status. Do not merge, create main, tag or release without separate authorization.
 
 ## Integrity and recovery
 

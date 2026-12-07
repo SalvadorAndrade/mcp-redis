@@ -1,0 +1,95 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT."
+  ],
+  "blockers": [
+    "G2-EFFECTIVE-PERMISSION remains NEEDS_REVIEW because token-level effective write permission is unknown; current-context check remains FAIL because unresolved blockers are recorded.",
+    "No independent canonical review/acceptance exists for AC-001..AC-007; execution results remain classified as executed/reported, not independently accepted.",
+    "CA-008-08 still requires an independent architect disposition.",
+    "No original canonical S001 events were found; do not reconstruct historical transitions.",
+    "main/default-branch change, merge, v0.1.0 tag/release, and npm publication remain deferred and unauthorized."
+  ],
+  "completed": [
+    "Applied DEF-REDIS-001 and DEF-REDIS-002 under the Product Owner authorization.",
+    "TypeScript build and focused regression suite passed; consolidated MCP/Redis/ACL evidence is recorded.",
+    "Validated canonical planning, acceptance and execution evidence records without creating acceptance decisions or past transitions.",
+    "G2 global remains BLOCKED; the exact development branch operation returned AUTHORIZED_TO_ATTEMPT.",
+    "Pushed and verified codex/sprint-001-mcp-implementation at 759947425a2bd7272f5e6a05112f1cbf973b4db0. Checkpoint and handoff now follow as additional branch commits."
+  ],
+  "constraints": [
+    "Do not change SpecForge or MCP functional code; do not repeat successful functional tests.",
+    "No merge, release, production, force push, destructive action, branch-base creation or other repository target.",
+    "No signature/authenticity claim; CA-008-08 remains for independent architectural decision.",
+    "Budget remains USD 0."
+  ],
+  "created_at": "2026-12-07T08:08:04Z",
+  "evidence": [
+    {
+      "reference": ".specforge/evidence/typescript-build-2026-12-07.log",
+      "summary": "Strict TypeScript compilation passed."
+    },
+    {
+      "reference": ".specforge/evidence/focused-regressions-2026-12-07.log",
+      "summary": "11 focused regressions passed."
+    },
+    {
+      "reference": ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+      "summary": "20 tools discovered; representative affected tools, Redis health and ACL denial exercised."
+    },
+    {
+      "reference": ".specforge/evidence/docker-acceptance-session-2026-12-07.json",
+      "summary": "Redis 8.12.0 ARM64, healthy; initializer exit 0."
+    },
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g2-sprint-002-final-corrections.json",
+      "summary": "Current G2 report: global BLOCKED; scoped attempt AUTHORIZED_TO_ATTEMPT."
+    },
+    {
+      "reference": ".specforge/evidence/github-branch-publication-2026-12-07.json",
+      "summary": "Successful authorized push and remote SHA verification."
+    },
+    {
+      "reference": ".specforge/context/checkpoints/chk-102b4b06e2ae.json",
+      "summary": "Latest recoverable checkpoint; independent acceptance remains pending."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "cda480f86e3502e7a3c07b95fb075cec166451ee"
+  },
+  "handoff_id": "hof-bd09ecac501d",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "9af9496549e2c8ec491ff2945529568d0442d4c5c8621c0474b4635be6a1bf3f"
+  },
+  "next_action": "Independent reviewer should inspect the published branch at its latest remote HEAD, verify the implementation and recorded evidence, then append real criterion-specific review and CA-008-08 decision records. Do not merge, create main, tag or release.",
+  "pending": [
+    "Independent reviewer: review exact code, docs and canonical evidence for AC-001..AC-007; record actual criterion decisions.",
+    "Independent reviewer: record actual CA-008-08 comparative empirical disposition.",
+    "Retain S001 historical gap; make only current/future canonical records.",
+    "Defer release operations until acceptance and separate authorization."
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-102b4b06e2ae",
+    "sha256": "27d2dc75d41f4d22872e3224232998e93df95d7717a80c0ccaf56c89ef5b1144"
+  },
+  "task": "Independently review the corrected MCP Redis MVP and its published evidence; record actual acceptance decisions and CA-008-08 disposition without creating historical events."
+}
