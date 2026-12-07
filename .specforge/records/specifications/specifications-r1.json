@@ -1,0 +1,166 @@
+{
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "record_revision": 1,
+  "requirements": [
+    {
+      "constraints": [
+        "Preserve deduplication and configured key, iteration, and duration limits."
+      ],
+      "decision_refs": [],
+      "description": "Bounded SCAN sampling must report truncation whenever the configured key cap stops traversal while a cursor remains.",
+      "id": "REQ-REDIS-001",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/approvals/sprint-002-corrections-authorization.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "MCP Redis read-only sampling"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "Use stable error codes and safe diagnostics without exposing error text, keys, credentials, or connection details."
+      ],
+      "decision_refs": [],
+      "description": "Redis driver error details must not be exposed in MCP responses or stderr.",
+      "id": "REQ-REDIS-002",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/approvals/sprint-002-corrections-authorization.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "MCP responses",
+        "process stderr",
+        "demo initialization stderr"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "Do not fabricate reviews, decisions, or historical transitions."
+      ],
+      "decision_refs": [],
+      "description": "Prepare the existing MVP and evidence for actual per-criterion decisions by an explicitly designated independent architect.",
+      "id": "REQ-REDIS-003",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/approvals/sprint-002-corrections-authorization.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "AC-001 through AC-007"
+      ],
+      "status": "approved"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "specifications": [
+    {
+      "acceptance_refs": [
+        "AC-002"
+      ],
+      "cases": [
+        "Exact key cap with pending cursor",
+        "Exact key cap with final cursor",
+        "Cross-batch duplicates",
+        "Configured iteration limit",
+        "Configured duration limit"
+      ],
+      "expected_behavior": [
+        "When the distinct-key cap is reached and SCAN returns a nonzero cursor, the sample reports truncated=true.",
+        "When the same cap is reached and SCAN returns cursor 0, the sample reports truncated=false."
+      ],
+      "functional_constraints": [
+        "SCAN-only incremental sampling",
+        "Deduplicate keys",
+        "Preserve existing key/iteration/time bounds"
+      ],
+      "id": "SPEC-REDIS-001",
+      "nonfunctional_constraints": [
+        "No exhaustive traversal",
+        "No added Redis commands"
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-REDIS-001",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "AC-003"
+      ],
+      "cases": [
+        "Synthetic errors containing key, password, URL and IP address",
+        "ACL denied key access through MCP",
+        "Driver connection error log sanitization"
+      ],
+      "expected_behavior": [
+        "Driver error text is replaced with stable safe messages in MCP limitations.",
+        "stderr contains only safe error categories for driver/startup failures."
+      ],
+      "functional_constraints": [
+        "Preserve useful stable error categorization",
+        "Do not change read-only Redis command set"
+      ],
+      "id": "SPEC-REDIS-002",
+      "nonfunctional_constraints": [
+        "Do not expose keys, credentials, addresses, hostnames, or raw error strings"
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-REDIS-002",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007"
+      ],
+      "cases": [
+        "Reviewer assignment in canonical sprint plan",
+        "Acceptance remains pending until actual reviews"
+      ],
+      "expected_behavior": [
+        "Current evidence is bound to exact artifacts and commit.",
+        "A named independent architect is explicitly designated for actual acceptance decisions."
+      ],
+      "functional_constraints": [
+        "No historical S001 transitions are reconstructed"
+      ],
+      "id": "SPEC-REDIS-003",
+      "nonfunctional_constraints": [
+        "Keep reported and execution-recorded evidence classes distinct"
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-REDIS-003",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    }
+  ]
+}

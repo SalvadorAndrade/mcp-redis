@@ -5,6 +5,6 @@
   "resource": "SalvadorAndrade/mcp-redis",
   "branch": "codex/sprint-001-mcp-implementation",
   "expected_identity": "SalvadorAndrade",
-  "project_id": "mcp-redis-mvp-001",
+  "project_id": "mcp-redis",
   "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
 }

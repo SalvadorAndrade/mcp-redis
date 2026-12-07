@@ -1,0 +1,65 @@
+{
+  "actor": {
+    "identity": "codex-implementer",
+    "role": "implementer"
+  },
+  "artifacts": [
+    {
+      "path": "tests/sampling.test.ts",
+      "purpose": "SCAN regression cases",
+      "sha256": "d32ee03b62a668fc7844e77bf6067f86bd91e9634ca8a8fbe51263ad48871463",
+      "source_commit": "a59838dfb60f845b3763ba285b69527238f4e31b"
+    },
+    {
+      "path": ".specforge/evidence/focused-regressions-2026-12-07.log",
+      "purpose": "Vitest execution result",
+      "sha256": "a650e0ced3e9b4885e9c0510ac9efb897194ca625bbbc7579bf14efae7d15b3e",
+      "source_commit": "a59838dfb60f845b3763ba285b69527238f4e31b"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "AC-002",
+      "revision": 1
+    }
+  ],
+  "evidence_class": "execution_recorded",
+  "id": "EVD-REDIS-SCAN-001",
+  "limitations": [
+    "Executed by the implementer; independent architect review and criterion decisions remain pending."
+  ],
+  "outcome": "passed",
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recorded_at": "2026-12-07T07:52:50Z",
+  "requirement_refs": [
+    {
+      "id": "REQ-REDIS-001",
+      "revision": 1
+    }
+  ],
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "source_commit": "a59838dfb60f845b3763ba285b69527238f4e31b",
+  "specification_refs": [
+    {
+      "id": "SPEC-REDIS-001",
+      "revision": 1
+    }
+  ],
+  "task_ref": {
+    "id": "TASK-REDIS-001",
+    "revision": 1
+  },
+  "test_refs": [
+    {
+      "id": "TEST-REDIS-SCAN",
+      "revision": 1
+    }
+  ],
+  "tool": "Codex local validation session",
+  "tool_version": "SpecForge candidate c2cb5fe; Vitest 5.1.2",
+  "validation_method": "automated"
+}

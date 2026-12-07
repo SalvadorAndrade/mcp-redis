@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "approval-mcp-redis-sprint-002-publish-development-branch",
+  "declared_by": {
+    "actor": "Salvador Mart\u00ednez Andrade",
+    "role": "product_owner"
+  },
+  "action": "git.push",
+  "scope": [
+    "project:mcp-redis",
+    "activity:publish",
+    "operation:git.push",
+    "repository:salvadorandrade/mcp-redis",
+    "branch:codex/sprint-001-mcp-implementation",
+    "executor:github:SalvadorAndrade",
+    "assurance:core-proportional-v1"
+  ],
+  "destination": "github:salvadorandrade/mcp-redis#refs/heads/codex/sprint-001-mcp-implementation",
+  "budget": {
+    "currency": "USD",
+    "amount": 0
+  },
+  "source_reference": "docs/approvals/sprint-002-corrections-authorization.md",
+  "valid_from": "2026-12-07T07:47:53Z",
+  "authenticity": "not_verified",
+  "effective_permission": "not_verified"
+}

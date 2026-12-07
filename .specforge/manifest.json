@@ -5,8 +5,8 @@
     "source_commit": "c2cb5fe63118ba3288159cb62acf6571e6b9a23d"
   },
   "project": {
-    "id": "mcp-redis-mvp-001",
-    "name": "MCP Redis — Accelerated Lightweight MVP",
+    "id": "mcp-redis",
+    "name": "MCP Redis \u2014 Accelerated Lightweight MVP",
     "slug": "mcp-redis",
     "type": "cli",
     "maturity": "mvp",
@@ -20,7 +20,7 @@
     "language": "TypeScript strict / Node.js 24",
     "framework": "Official MCP TypeScript SDK, Zod, node-redis, stdio",
     "database": "Redis 8.12.0 standalone demo",
-    "approval_reference": ".specforge/approvals/sprint-008-stack.json"
+    "approval_reference": ".specforge/approvals/sprint-002-stack-reconciliation.json"
   },
   "deployment": {
     "status": "proposed",

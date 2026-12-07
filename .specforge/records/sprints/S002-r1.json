@@ -1,0 +1,186 @@
+{
+  "approval_reference": ".specforge/approvals/sprint-002-corrections.json",
+  "global_scope_reference": null,
+  "integration_policy": "git_commit",
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "schema_version": "1.0.0",
+  "scope_revision": "SCOPE-r1",
+  "sprint": {
+    "id": "S002",
+    "revision": 1,
+    "title": "MVP defect corrections and canonical acceptance review"
+  },
+  "tasks": [
+    {
+      "acceptance_refs": [
+        "AC-002"
+      ],
+      "assigned_actor": "codex-implementer",
+      "assigned_role": "implementer",
+      "dependencies": [],
+      "effort_weight": 25,
+      "id": "TASK-REDIS-001",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-REDIS-001",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-REDIS-001",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-REDIS-SCAN",
+          "revision": 1
+        }
+      ],
+      "title": "Correct bounded SCAN truncation reporting",
+      "validation_methods": [
+        "automated",
+        "integration"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "AC-003"
+      ],
+      "assigned_actor": "codex-implementer",
+      "assigned_role": "implementer",
+      "dependencies": [],
+      "effort_weight": 25,
+      "id": "TASK-REDIS-002",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-REDIS-002",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-REDIS-002",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-REDIS-SAFE-ERROR",
+          "revision": 1
+        }
+      ],
+      "title": "Sanitize Redis driver errors and stderr",
+      "validation_methods": [
+        "automated",
+        "security"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-007"
+      ],
+      "assigned_actor": "codex-implementer",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-REDIS-001",
+        "TASK-REDIS-002"
+      ],
+      "effort_weight": 25,
+      "id": "TASK-REDIS-003",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-REDIS-001",
+          "revision": 1
+        },
+        {
+          "id": "REQ-REDIS-002",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-REDIS-001",
+          "revision": 1
+        },
+        {
+          "id": "SPEC-REDIS-002",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-REDIS-CONSOLIDATED",
+          "revision": 1
+        }
+      ],
+      "title": "Compile and run consolidated MCP Redis validation",
+      "validation_methods": [
+        "automated",
+        "functional",
+        "integration",
+        "security"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007"
+      ],
+      "assigned_actor": "codex-implementer",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-REDIS-003"
+      ],
+      "effort_weight": 25,
+      "id": "TASK-REDIS-004",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-REDIS-003",
+          "revision": 1
+        }
+      ],
+      "reviewer_actors": [
+        "independent-reviewer"
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-REDIS-003",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-REDIS-INDEPENDENT-REVIEW",
+          "revision": 1
+        }
+      ],
+      "title": "Prepare independent MVP review and criterion-specific acceptance decisions",
+      "validation_methods": [
+        "manual",
+        "documentary",
+        "inspection"
+      ]
+    }
+  ]
+}

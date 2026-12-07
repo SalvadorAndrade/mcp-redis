@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    "tests/sampling.test.ts",
+    ".specforge/evidence/focused-regressions-2026-12-07.log"
+  ],
+  "command": "npm test -- tests/sampling.test.ts",
+  "criterion_refs": [
+    {
+      "id": "AC-002",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-REDIS-SCAN",
+  "method": "automated",
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "Run the exact-cap cursor, final-cursor, duplicate, iteration-limit, and duration-limit sampling regressions."
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "approval-mcp-redis-sprint-002-stack-identity-reconciliation",
+  "declared_by": {
+    "actor": "Salvador Mart\u00ednez Andrade",
+    "role": "product_owner"
+  },
+  "action": "manifest.stack.approve",
+  "scope": [
+    "project:mcp-redis",
+    "selection:stack",
+    "assurance:core-proportional-v1"
+  ],
+  "destination": "project:mcp-redis",
+  "budget": {
+    "currency": "USD",
+    "amount": 0
+  },
+  "source_reference": "docs/approvals/sprint-002-corrections-authorization.md",
+  "valid_from": "2026-12-07T07:47:53Z",
+  "authenticity": "not_verified",
+  "effective_permission": "not_verified"
+}

@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    ".specforge/evidence/typescript-build-2026-12-07.log",
+    ".specforge/evidence/focused-regressions-2026-12-07.log",
+    ".specforge/evidence/redis-acceptance-session-2026-12-07.json",
+    ".specforge/evidence/docker-acceptance-session-2026-12-07.json"
+  ],
+  "command": "npm run build; npm test; consolidated MCP/Redis session recorded in evidence JSON",
+  "criterion_refs": [
+    {
+      "id": "AC-001",
+      "revision": 1
+    },
+    {
+      "id": "AC-002",
+      "revision": 1
+    },
+    {
+      "id": "AC-003",
+      "revision": 1
+    },
+    {
+      "id": "AC-007",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-REDIS-CONSOLIDATED",
+  "method": "integration",
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "Compile TypeScript, discover tools over stdio, run affected sampling tools against Redis, verify safe error output and a read-only ACL denial."
+}

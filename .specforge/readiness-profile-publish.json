@@ -6,13 +6,25 @@
   "risk_classification": "high",
   "activity": "publish",
   "minimum_python": "3.12",
-  "required_discovery_fields": ["requirements.non_functional", "scope.exclusions", "budget.additional_usd"],
+  "required_discovery_fields": [
+    "requirements.non_functional",
+    "scope.exclusions",
+    "budget.additional_usd"
+  ],
   "require_stack": true,
   "require_deployment": false,
   "require_starter": false,
   "require_context": true,
   "require_evidence": true,
-  "authorization_reference": ".specforge/approvals/sprint-008-publish-branch.json",
+  "authorization_reference": ".specforge/approvals/sprint-002-publish-branch.json",
   "operation_destination": "github:salvadorandrade/mcp-redis#refs/heads/codex/sprint-001-mcp-implementation",
-  "required_acceptance_refs": ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005", "AC-006", "AC-007"]
+  "required_acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007"
+  ]
 }

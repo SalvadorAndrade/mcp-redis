@@ -1,0 +1,13 @@
+
+> mcp-redis@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Applications/MAMP/htdocs/project portafolio/mcp-redis
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  01:43:41
+   Duration  143ms (import 42%, transform 24%, tests 17%, worker 17%)
+
