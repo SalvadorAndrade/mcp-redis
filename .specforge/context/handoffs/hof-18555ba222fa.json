@@ -1,0 +1,90 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT."
+  ],
+  "blockers": [
+    "G2-EFFECTIVE-PERMISSION NEEDS_REVIEW: candidate returned UNKNOWN because gh is not in a protected OS-owned, non-writable installation.",
+    "G2-OPERATION-AUTHORIZATION FAIL: unobserved executor scope is incomplete; attempt status is NOT_AUTHORIZED.",
+    "No remote branch/base exists for Draft PR; repository is empty."
+  ],
+  "completed": [
+    "Recovered and verified CACCP context; historical checkpoint chk-f67d9ea7a515 and handoff hof-2931548e10e1 remain preserved as history.",
+    "Installed and verified the exact SpecForge source commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python 3.12 environment; no global installation or source checkout changes.",
+    "Migrated approval/profile/manifest references with DC-046 declarations; original v1 approval records remain intact and no signatures were created.",
+    "Candidate G0 READY and G1 READY; candidate G2 local implementation READY with observed allowed filesystem access.",
+    "Candidate G2 publish BLOCKED: GitHub permission UNKNOWN, operation authorization FAIL, development attempt NOT_AUTHORIZED.",
+    "Persisted full JSON reports and comparison evidence; existing MCP/Redis/Docker/ACL functional validations were reused, not rerun."
+  ],
+  "constraints": [
+    "No functional MCP code changes or repeated successful functional tests.",
+    "No signature generation or authenticity claim.",
+    "No force push, merge, release, production, destructive operation, or other repository target.",
+    "No creation of a base branch."
+  ],
+  "created_at": "2026-12-07T05:38:36Z",
+  "evidence": [
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g0.json",
+      "summary": "Candidate G0 READY at commit 6cfec9a."
+    },
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g1-publish.json",
+      "summary": "Candidate G1 READY; DC-046 declaration eligible, authenticity unverified."
+    },
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g2-local.json",
+      "summary": "Candidate local G2 READY at commit c73e1f9 with filesystem permission observed allowed."
+    },
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g2-publish.json",
+      "summary": "Candidate publish G2 BLOCKED; no attempt was authorized or performed."
+    },
+    {
+      "reference": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "summary": "Comparative CA-008-08 evidence and Fallback Transfer status."
+    },
+    {
+      "reference": ".specforge/context/checkpoints/chk-345c114bfc2d.json",
+      "summary": "Current Context Engine checkpoint with exact G2 blockers and report hashes."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "4e006861677d907b0aed165e4259b3b566a2145b"
+  },
+  "handoff_id": "hof-18555ba222fa",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "4e03e95036f59bb44014561e48327a2737670613c1fdd98ec51669f03dce5b94"
+  },
+  "next_action": "Resume only after the candidate can observe the authenticated GitHub principal and exact resource permission; re-evaluate G2 and publish only if AUTHORIZED_TO_ATTEMPT.",
+  "pending": [
+    "Provide a GitHub CLI executable/observation path accepted by the candidate OS-protected executable check, then obtain a fresh exact-resource permission observation.",
+    "Rerun publish G2 and attempt the exact branch push only if it reports AUTHORIZED_TO_ATTEMPT.",
+    "No Draft PR until a valid existing base branch is available; do not create one.",
+    "Independent architect must review and accept CA-008-08; implementer has not accepted it."
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-345c114bfc2d",
+    "sha256": "7452a0bf87ac6b997ac8fc5ed5dc510062549204d119e29b30c4df15a36cf86f"
+  },
+  "task": "Empirical validation of MCP Redis under the SpecForge candidate at c2cb5fe63118ba3288159cb62acf6571e6b9a23d."
+}

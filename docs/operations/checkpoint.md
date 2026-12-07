@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-ddbf7ca56887` (schema 1.0).
-- Created (UTC): `2026-12-07T05:33:25Z`.
+- Checkpoint: `chk-345c114bfc2d` (schema 1.0).
+- Created (UTC): `2026-12-07T05:38:17Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `4517ad5f089ca3bdb1674aa7197da03e76842234`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `4e006861677d907b0aed165e4259b3b566a2145b`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `mcp-redis-specforge-008-empirical`; role: `implementer`.
 - Sprint/task: `S001` / `S001-02`.
-- Objective: Prepare the MCP Redis publish-specific candidate context and produce point-in-time empirical SpecForge G0/G1/G2 results for the exact authorized development branch.
+- Objective: Persist the completed SpecForge candidate migration and empirical CA-008-08 evidence, retaining the exact G2 publication blocker without altering historical v0.1.0 results.
 
 ## Authorized scope and references
 
@@ -29,42 +29,42 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/command] Candidate manifest validated; DC-046 stack declaration is policy-eligible while authenticity and permission remain unverified. (`.specforge/manifest.json`)
-- [passed/command] Candidate filesystem adapter observed effective local implementation.write access as allowed for uid 501. (`.specforge/permission-requests/sprint-008-local-implementation.json`)
-- [failed/command] Candidate GitHub adapter returned UNKNOWN because gh is not protected by an OS-owned, non-writable installation. (`.specforge/permission-requests/sprint-008-github-push.json`)
-- [informational/artifact] Existing functional validation is reused; no functional tests were repeated. (`docs/operations/validation-status.md`)
+- [passed/command] Candidate G0 READY; authorization_granted remains false. (`.specforge/evaluations/sprint-008-candidate/g0.json`)
+- [passed/command] Candidate G1 READY under explicit DC-046 declaration; authenticity remains not_verified. (`.specforge/evaluations/sprint-008-candidate/g1-publish.json`)
+- [passed/command] Candidate G2 local implementation READY with filesystem permission observed allowed; authorization_granted remains false. (`.specforge/evaluations/sprint-008-candidate/g2-local.json`)
+- [failed/command] Candidate G2 publish BLOCKED; GitHub permission UNKNOWN, operation authorization scope fails, attempt NOT_AUTHORIZED. (`.specforge/evaluations/sprint-008-candidate/g2-publish.json`)
+- [informational/artifact] Original MCP, Redis, Docker ARM64 and ACL validation reused without rerun. (`docs/operations/validation-status.md`)
 
 ## Changes and unpersisted information
 
-- `.specforge/manifest.json` — Created candidate canonical manifest bound to the exact SpecForge source commit.
-- `.specforge/project-manifest.json` — Updated stack approval reference; original stack selection remains unchanged.
-- `.specforge/readiness-profile.json` — Pointed local implementation scope to the new DC-046 declaration.
-- `.specforge/approvals/sprint-008-local-implementation.json` — Added scope-limited consolidated local declaration with authenticity and permission not verified.
-- `.specforge/approvals/sprint-008-stack.json` — Added policy-opted declaration preserving the original stack decision.
-- `.specforge/approvals/sprint-008-publish-branch.json` — Recorded exact authorized development-branch push scope without claiming verified permission.
-- `docs/operations/external-publication-review-2026-12-04.md` — Incorporated the prior supplementary review unchanged to resolve its untracked status.
-- `.specforge/manifest.json` — Selected the publish-specific readiness profile for evaluating the authorized branch operation.
-- `.specforge/project-manifest.json` — Kept the legacy manifest readiness-profile reference aligned with the publish evaluation.
+- `.specforge/manifest.json` — Added candidate canonical manifest and publish readiness reference bound to the authorized source commit.
+- `.specforge/approvals/sprint-008-local-implementation.json` — Added DC-046 local implementation declaration; originals preserved.
+- `.specforge/approvals/sprint-008-stack.json` — Added eligible declarative stack approval; authenticity remains unverified.
+- `.specforge/approvals/sprint-008-publish-branch.json` — Recorded exact branch-push scope without generating signatures.
+- `.specforge/evaluations/sprint-008-candidate/g0.json` — Persisted G0, G1, local G2 and publish G2 candidate JSON reports.
+- `docs/operations/sprint-008-candidate-empirical-validation.md` — Recorded prior-vs-candidate readiness, CA-008-08 evidence and blocked publication outcome.
+- `docs/operations/external-publication-review-2026-12-04.md` — Incorporated unchanged from the previously untracked supplemental evidence.
 
 ## Blockers and pending work
 
-- No active implementation blockers recorded.
-- Run G0, G1 and G2 with the exact isolated candidate commit and the publish-specific profile. (owner: Implementer; phase: Current candidate evaluation)
-- Require candidate G2 operation status AUTHORIZED_TO_ATTEMPT; unknown GitHub identity or effective permission blocks the attempt. (owner: Host/platform; phase: Before branch publication)
-- Create a Draft PR only if GitHub exposes a valid base branch; do not create one on the empty remote. (owner: Product Owner / implementer; phase: After branch publication only)
+- G2-GITHUB-EFFECTIVE-PERMISSION — Candidate could not observe authenticated GitHub identity or effective permission: gh is not protected by an OS-owned, non-writable installation. G2-EFFECTIVE-PERMISSION is NEEDS_REVIEW and operation attempt is NOT_AUTHORIZED. (owner: host/platform; recovery: Provide a gh executable and parent path that satisfy the candidate OS-protected executable trust check, then capture a fresh permission observation and reevaluate G2. Do not infer permission from the direct CLI role response.)
+- G2-OPERATION-AUTHORIZATION — G2-OPERATION-AUTHORIZATION is FAIL because the unobserved principal requires executor:unverified, which the exact declaration does not assert. (owner: Product Owner / independent reviewer; recovery: After an accepted identity observation exists, reevaluate exact executor scope; do not broaden or rewrite the declaration to bypass missing identity.)
+- Provide a candidate-trusted GitHub CLI executable or other canonical observation path, then rerun the exact publish G2. (owner: Host/platform; phase: Before another branch push attempt)
+- A Draft PR requires a valid existing base branch; remote is empty and no base branch may be created under this authorization. (owner: Product Owner / implementer; phase: After successful branch push only)
+- Review the persisted comparative evidence; implementer does not accept CA-008-08. (owner: Independent architect; phase: CA-008-08 acceptance)
 
 ## Constraints
 
 - Additional budget USD 0.
-- No functional MCP code changes and no repeated successful functional tests.
-- No signatures; authenticity and effective permission remain explicitly unverified unless independently observed by the candidate.
-- No force push, merge, release, production, destructive action, or other repository operation.
-- Do not create a branch base on the empty remote.
-- Historical SpecForge v0.1.0 readiness outcomes remain unchanged.
+- Functional MCP code unchanged; previously successful MCP, Redis, Docker and ACL validations were not repeated.
+- Approval v1 records remain preserved; no signature was generated and no declaration is labeled authentic.
+- No push, Draft PR, merge, release, production, force push, destructive action or other repository target was performed.
+- Historical v0.1.0 readiness results remain unchanged.
+- CA-008-08 remains pending independent architectural acceptance.
 
 ## Next action
 
-Evaluate G0/G1/G2 on the publish-specific profile; publish only if the canonical operation-attempt check reports AUTHORIZED_TO_ATTEMPT.
+Continue only after a candidate-trusted GitHub permission observation path is available; rerun G2 and attempt the named branch push only if the report returns AUTHORIZED_TO_ATTEMPT.
 
 ## Integrity and recovery
 

@@ -1,0 +1,265 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007"
+  ],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT."
+  ],
+  "blockers": [
+    {
+      "id": "G2-GITHUB-EFFECTIVE-PERMISSION",
+      "owner": "host/platform",
+      "recovery": "Provide a gh executable and parent path that satisfy the candidate OS-protected executable trust check, then capture a fresh permission observation and reevaluate G2. Do not infer permission from the direct CLI role response.",
+      "summary": "Candidate could not observe authenticated GitHub identity or effective permission: gh is not protected by an OS-owned, non-writable installation. G2-EFFECTIVE-PERMISSION is NEEDS_REVIEW and operation attempt is NOT_AUTHORIZED."
+    },
+    {
+      "id": "G2-OPERATION-AUTHORIZATION",
+      "owner": "Product Owner / independent reviewer",
+      "recovery": "After an accepted identity observation exists, reevaluate exact executor scope; do not broaden or rewrite the declaration to bypass missing identity.",
+      "summary": "G2-OPERATION-AUTHORIZATION is FAIL because the unobserved principal requires executor:unverified, which the exact declaration does not assert."
+    }
+  ],
+  "changes": [
+    {
+      "path": ".specforge/manifest.json",
+      "summary": "Added candidate canonical manifest and publish readiness reference bound to the authorized source commit."
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-local-implementation.json",
+      "summary": "Added DC-046 local implementation declaration; originals preserved."
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-stack.json",
+      "summary": "Added eligible declarative stack approval; authenticity remains unverified."
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-publish-branch.json",
+      "summary": "Recorded exact branch-push scope without generating signatures."
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g0.json",
+      "summary": "Persisted G0, G1, local G2 and publish G2 candidate JSON reports."
+    },
+    {
+      "path": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "summary": "Recorded prior-vs-candidate readiness, CA-008-08 evidence and blocked publication outcome."
+    },
+    {
+      "path": "docs/operations/external-publication-review-2026-12-04.md",
+      "summary": "Incorporated unchanged from the previously untracked supplemental evidence."
+    }
+  ],
+  "checkpoint_id": "chk-345c114bfc2d",
+  "constraints": [
+    "Additional budget USD 0.",
+    "Functional MCP code unchanged; previously successful MCP, Redis, Docker and ACL validations were not repeated.",
+    "Approval v1 records remain preserved; no signature was generated and no declaration is labeled authentic.",
+    "No push, Draft PR, merge, release, production, force push, destructive action or other repository target was performed.",
+    "Historical v0.1.0 readiness results remain unchanged.",
+    "CA-008-08 remains pending independent architectural acceptance."
+  ],
+  "created_at": "2026-12-07T05:38:17Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-046"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g0.json",
+      "result": "passed",
+      "summary": "Candidate G0 READY; authorization_granted remains false."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g1-publish.json",
+      "result": "passed",
+      "summary": "Candidate G1 READY under explicit DC-046 declaration; authenticity remains not_verified."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-local.json",
+      "result": "passed",
+      "summary": "Candidate G2 local implementation READY with filesystem permission observed allowed; authorization_granted remains false."
+    },
+    {
+      "kind": "command",
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-publish.json",
+      "result": "failed",
+      "summary": "Candidate G2 publish BLOCKED; GitHub permission UNKNOWN, operation authorization scope fails, attempt NOT_AUTHORIZED."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/validation-status.md",
+      "result": "informational",
+      "summary": "Original MCP, Redis, Docker ARM64 and ACL validation reused without rerun."
+    }
+  ],
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "4e006861677d907b0aed165e4259b3b566a2145b",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Continue only after a candidate-trusted GitHub permission observation path is available; rerun G2 and attempt the named branch push only if the report returns AUTHORIZED_TO_ATTEMPT.",
+  "non_persisted_information": [],
+  "objective": "Persist the completed SpecForge candidate migration and empirical CA-008-08 evidence, retaining the exact G2 publication blocker without altering historical v0.1.0 results.",
+  "pending": [
+    {
+      "owner": "Host/platform",
+      "phase": "Before another branch push attempt",
+      "summary": "Provide a candidate-trusted GitHub CLI executable or other canonical observation path, then rerun the exact publish G2."
+    },
+    {
+      "owner": "Product Owner / implementer",
+      "phase": "After successful branch push only",
+      "summary": "A Draft PR requires a valid existing base branch; remote is empty and no base branch may be created under this authorization."
+    },
+    {
+      "owner": "Independent architect",
+      "phase": "CA-008-08 acceptance",
+      "summary": "Review the persisted comparative evidence; implementer does not accept CA-008-08."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "references": [
+    {
+      "path": ".specforge/manifest.json",
+      "purpose": "Candidate manifest with publish activity reference",
+      "sha256": "c672d53c5f6dc42bfb30f96bd98516e1b0b94ffa9d7db8febbe1a5f1aec4d236"
+    },
+    {
+      "path": ".specforge/project-manifest.json",
+      "purpose": "Legacy manifest retained with migrated stack approval reference",
+      "sha256": "98b797a3007bef4e088074e810adcd115fa8a815de72ba41ba76ce658905f4b8"
+    },
+    {
+      "path": ".specforge/readiness-profile.json",
+      "purpose": "Local implementation profile and candidate authorization reference",
+      "sha256": "b2f9422bf995333c3727c2c1e2c30bfd45c9972c111c3ff058e6a82bf88a8113"
+    },
+    {
+      "path": ".specforge/readiness-profile-publish.json",
+      "purpose": "Exact authorized publish profile",
+      "sha256": "7a1edecd58c04160f9f1fe2ccd4667ba02f7ed934b56c78d8da194744906d9ce"
+    },
+    {
+      "path": ".specforge/approvals/sprint-001-implementation.json",
+      "purpose": "Historical Core v0.1.0 implementation declaration",
+      "sha256": "7597f28617b3c41680d54ee6b7ffc3e8ddb49dbbc54b9ac590f094b748aecc3e"
+    },
+    {
+      "path": ".specforge/approvals/sprint-001-stack.json",
+      "purpose": "Historical Core v0.1.0 stack declaration",
+      "sha256": "7ed29d1b6b2d7247962dbac3b886a8657c00df2c685b852492ce45e85a6a192f"
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-local-implementation.json",
+      "purpose": "DC-046 scoped local implementation declaration",
+      "sha256": "ed448f5ce88ffd0f06c66d8192f4e6b8ce995a2fc71268e4020946d3a27daccb"
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-stack.json",
+      "purpose": "DC-046 opt-in stack decision declaration",
+      "sha256": "6417471308d2a18060d7cee2fb6c947bbd746f062f8896564c8a7592970739ed"
+    },
+    {
+      "path": ".specforge/approvals/sprint-008-publish-branch.json",
+      "purpose": "Declarative branch authorization with unverified authenticity",
+      "sha256": "1616f0b771bb6d1310f73f492ad5620a74af96f48cfa840eee6353ef5536d087"
+    },
+    {
+      "path": ".specforge/permission-requests/sprint-008-local-implementation.json",
+      "purpose": "Read-only filesystem permission request",
+      "sha256": "107fd683fec544bb3837fe313f6690ad8d4bbfe3d1b22b5f7c7e45874ef72004"
+    },
+    {
+      "path": ".specforge/permission-requests/sprint-008-github-push.json",
+      "purpose": "Exact GitHub branch permission observation request",
+      "sha256": "f0c4e830184a2665cd1fc1033da585db07f588f08c2a613e54cbd056f9f44687"
+    },
+    {
+      "path": "docs/approvals/sprint-008-product-owner-authorization.md",
+      "purpose": "Traceable declarative record of the current PO authorization",
+      "sha256": "4d1ee154864a8c91e64286f61f41fd08193bc70c359c4af3bb471df2cfcefbb8"
+    },
+    {
+      "path": "docs/operations/readiness-status.md",
+      "purpose": "Unmodified historical Core v0.1.0 readiness results",
+      "sha256": "aec73c0781af6427ff1bb7e660666ab044043b0fc63dcea28262b612e78998cf"
+    },
+    {
+      "path": "docs/operations/validation-status.md",
+      "purpose": "Previously executed functional validation evidence",
+      "sha256": "426dda102fb782601f0eb38a279d272f3820cf412fca3479fe236b41a7ce2c3a"
+    },
+    {
+      "path": "docs/operations/external-publication-review-2026-12-04.md",
+      "purpose": "Supplementary external publication review retained unchanged",
+      "sha256": "e60359b5499242488acca4e025abd1ad6933f24f8c8949fffcbfef0659876d6f"
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g0.json",
+      "purpose": "Candidate G0 report at commit 6cfec9a",
+      "sha256": "a8e50a1587ddc81c91362b8cc1ba644de5f2c82149a6b81da7cdec8d5165c237"
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g1-publish.json",
+      "purpose": "Candidate G1 publish-profile report at commit 6cfec9a",
+      "sha256": "7b9986bd070164950eff43c1ac1c9008ed5e64ceb02fef4b5ccafc68aa5a0bb2"
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-local.json",
+      "purpose": "Earlier candidate G2 local implementation report at commit c73e1f9",
+      "sha256": "7c92245d422b57f39467e8b12a1f4ce0023ce0db04f02edc1b8b012c7f42d2b8"
+    },
+    {
+      "path": ".specforge/evaluations/sprint-008-candidate/g2-publish.json",
+      "purpose": "Candidate G2 exact branch-push report at commit 6cfec9a",
+      "sha256": "e49319b6b000cfbf579877b9eedf336d4eb6b546c9c8a2b6954798ec88e41edb"
+    },
+    {
+      "path": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "purpose": "CA-008-08 comparison and exact publication disposition",
+      "sha256": "d454432bdd48f96df7049b6427f8a398b96819da47a459ae53ce8208ed2fcece"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Spanish README; unchanged",
+      "sha256": "9d4c17cb134bb5e149e14ef4d66de8de86823abe03934b59e82bc9bc3376c616"
+    },
+    {
+      "path": "README.en.md",
+      "purpose": "English README; unchanged",
+      "sha256": "1b50bdf1205430c9517495b72cc9297f904c9404f76ff7aa355b047c95ef20ba"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "mcp-redis-specforge-008-empirical"
+  },
+  "sprint": {
+    "id": "S001",
+    "task_id": "S001-02"
+  }
+}
