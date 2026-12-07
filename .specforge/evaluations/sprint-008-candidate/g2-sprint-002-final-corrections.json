@@ -410,15 +410,15 @@
     "risk_classification": "high"
   },
   "effective_permissions": "not_checked",
-  "evaluated_at": "2026-12-07T08:04:17Z",
+  "evaluated_at": "2026-12-07T08:05:19Z",
   "evaluation_identity": {
     "authorization_granted": false,
     "branch": "codex/sprint-001-mcp-implementation",
-    "context_commit": "ec71bd8e4f4e8532c9254f5127ec4e664d1059a7",
+    "context_commit": "6e39dd783624499d1689b8fb636e0230414fcc55",
     "declared_input_fingerprint": "bd749e649f7fc3fcae174ffb6a667bda791cecf6da8f1a41bd0a785de0497d59",
-    "effective_evaluation_id": "e8002714299aca686f4d39f65c2b7cf728b6e4b2d89f6e552102f56ec09c2189",
-    "evaluated_at": "2026-12-07T08:04:17Z",
-    "evaluation_id": "e8002714299aca686f4d39f65c2b7cf728b6e4b2d89f6e552102f56ec09c2189",
+    "effective_evaluation_id": "9010027f6e40ef55d169b478748a28ce070df621ad56c63a965c7c808a5a9fcb",
+    "evaluated_at": "2026-12-07T08:05:19Z",
+    "evaluation_id": "9010027f6e40ef55d169b478748a28ce070df621ad56c63a965c7c808a5a9fcb",
     "evaluation_status": "BLOCKED",
     "evidence_observations": {
       "acceptance_criteria": {
@@ -705,7 +705,7 @@
         "status": "BLOCKED"
       },
       "declared_references": {
-        "commit": "ec71bd8e4f4e8532c9254f5127ec4e664d1059a7",
+        "commit": "6e39dd783624499d1689b8fb636e0230414fcc55",
         "references": [
           {
             "declared_sha256": "ddaf3b5a625c1b081ccbae85b12933c320e505eb5337f4ba8bc202ac0c7fb297",
@@ -797,14 +797,14 @@
         "branch_rules_observation": "observed",
         "effective_permission": "unknown",
         "evidence_stage": "PRE_EXECUTION",
-        "fresh_until": "2026-12-07T08:04:47Z",
+        "fresh_until": "2026-12-07T08:05:50Z",
         "general_permission": "admin",
         "limitations": [
           "repository role is an observation, not proof of token scopes for the requested write",
           "branch rules may be unavailable or may change after this point-in-time observation",
           "GitHub remains the authority at operation time; no action was attempted"
         ],
-        "observed_at": "2026-12-07T08:04:17Z",
+        "observed_at": "2026-12-07T08:05:20Z",
         "operation": "git.push",
         "operation_outcome": "NOT_ATTEMPTED",
         "permission_granted": false,
@@ -1378,7 +1378,7 @@
       "status": "BLOCKED"
     },
     "declared_references": {
-      "commit": "ec71bd8e4f4e8532c9254f5127ec4e664d1059a7",
+      "commit": "6e39dd783624499d1689b8fb636e0230414fcc55",
       "references": [
         {
           "declared_sha256": "ddaf3b5a625c1b081ccbae85b12933c320e505eb5337f4ba8bc202ac0c7fb297",
@@ -1470,14 +1470,14 @@
       "branch_rules_observation": "observed",
       "effective_permission": "unknown",
       "evidence_stage": "PRE_EXECUTION",
-      "fresh_until": "2026-12-07T08:04:47Z",
+      "fresh_until": "2026-12-07T08:05:50Z",
       "general_permission": "admin",
       "limitations": [
         "repository role is an observation, not proof of token scopes for the requested write",
         "branch rules may be unavailable or may change after this point-in-time observation",
         "GitHub remains the authority at operation time; no action was attempted"
       ],
-      "observed_at": "2026-12-07T08:04:17Z",
+      "observed_at": "2026-12-07T08:05:20Z",
       "operation": "git.push",
       "operation_outcome": "NOT_ATTEMPTED",
       "permission_granted": false,
