@@ -10,9 +10,8 @@ La valoración arquitectónica externa de CA-008-08 se registra en [`sprint-008-
 
 ## DEF-001 y transiciones S001
 
-- La candidata SpecForge Sprint 008 (`c2cb5fe63118ba3288159cb62acf6571e6b9a23d`) no se presenta como corrección de DEF-001. El [PR #10 de SpecForge](https://github.com/SalvadorAndrade/SpecForge/pull/10) registra DEF-001 como defecto de transiciones multi-sprint: durante `apply`, comparar el historial canónico global contra el conjunto de eventos recibido puede rechazar un bundle parcial de S001.
-- En este repositorio MCP no existen `.specforge/records/transitions/`, `.specforge/records/sprints/` ni un plan canónico `.specforge/sprint-001.json`; los checkpoints solo identifican `S001` / `S001-02`. Por ello no hay eventos canónicos locales contra los cuales determinar si transiciones concretas de MCP Redis están afectadas o son válidas.
-- No se ejecutó `apply`, no se inventaron eventos, no se forzaron transiciones y no se editaron historiales. La reconciliación administrativa de S001 queda pendiente de que exista el historial canónico y de una versión oficial de SpecForge que aborde DEF-001.
+- El análisis ampliado, la ausencia de un importador histórico y la ruta legítima están en [`canonical-acceptance-reconciliation.md`](canonical-acceptance-reconciliation.md). En resumen, el [PR #10 de SpecForge](https://github.com/SalvadorAndrade/SpecForge/pull/10) documenta DEF-001 como posible inconsistencia al aplicar un bundle parcial contra el historial global multi-sprint; el candidato Sprint 008 no declara resolverlo.
+- Este repositorio no contiene plan ni eventos canónicos S001. No hay historia de transiciones MCP Redis que DEF-001 pueda haber dañado, ni se encontró ese defecto como causa de la ausencia. No se ejecutó `apply`, no se inventaron eventos, no se forzaron transiciones y no se editó el historial.
 
 ## Documentación y metadatos
 
