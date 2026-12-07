@@ -1,0 +1,78 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT."
+  ],
+  "blockers": [
+    "G2-EFFECTIVE-PERMISSION remains NEEDS_REVIEW / unknown because observed repository admin role does not prove token-level write scopes; the exact operation nevertheless received AUTHORIZED_TO_ATTEMPT and succeeded.",
+    "CA-008-08 awaits independent architect acceptance."
+  ],
+  "completed": [
+    "Recovered CACCP and preserved historical checkpoint/handoff records.",
+    "Installed verified GitHub CLI v2.87.3 arm64 at /usr/local/bin/gh; SpecForge trusted its root-owned executable and parent chain.",
+    "Fresh G2 publish observation identified SalvadorAndrade with repository role admin; operation authorization PASS and operation_attempt AUTHORIZED_TO_ATTEMPT.",
+    "Published exact branch codex/sprint-001-mcp-implementation without force and verified remote HEAD.",
+    "Persisted comparative CA-008-08 evidence and prior-vs-candidate G2 records; did not rerun functional tests or change MCP source."
+  ],
+  "constraints": [
+    "Do not change SpecForge or MCP functional code; do not repeat successful functional tests.",
+    "No merge, release, production, force push, destructive action, branch-base creation or other repository target.",
+    "No signature/authenticity claim; CA-008-08 remains for independent architectural decision.",
+    "Budget remains USD 0."
+  ],
+  "created_at": "2026-12-07T06:58:24Z",
+  "evidence": [
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g2-publish.json",
+      "summary": "Original pre-install G2 BLOCKED report preserved as historical evidence."
+    },
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g2-publish-trusted-gh.json",
+      "summary": "Fresh publication G2 report; exact development attempt AUTHORIZED_TO_ATTEMPT."
+    },
+    {
+      "reference": "docs/operations/github-cli-trust-unblock-2026-12-07.md",
+      "summary": "Verified executable provenance, effective identity/role observation, and remote branch HEAD."
+    },
+    {
+      "reference": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "summary": "Comparative CA-008-08 evidence with prior and candidate outcomes."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "5a656f475682c47531cdeef27ff3891e8d7695bd"
+  },
+  "handoff_id": "hof-c85d57a7517e",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "e3341269708d29197a1ce6585b5ac9dcb8fa5a9ddb7a61c2ab03d0ffbcdd01f3"
+  },
+  "next_action": "Review the persisted CA-008-08 evidence independently; retain the residual G2 permission check as NEEDS_REVIEW unless new admissible evidence resolves it.",
+  "pending": [
+    "Independent architect review and decision for CA-008-08.",
+    "No merge, release, base branch creation or further GitHub write is authorized by this handoff."
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-092ab611c8a2",
+    "sha256": "030543d746b49e523e4ea437b7c3222383a54859e733b83b04d2c9335a39123c"
+  },
+  "task": "Independent review of MCP Redis CA-008-08 after authorized development-branch publication under the SpecForge v0.1.1 candidate."
+}

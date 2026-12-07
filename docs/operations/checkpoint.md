@@ -4,11 +4,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-345c114bfc2d` (schema 1.0).
-- Created (UTC): `2026-12-07T05:38:17Z`.
+- Checkpoint: `chk-092ab611c8a2` (schema 1.0).
+- Created (UTC): `2026-12-07T06:58:19Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `4e006861677d907b0aed165e4259b3b566a2145b`.
-- Working tree at capture: `clean`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `5a656f475682c47531cdeef27ff3891e8d7695bd`.
+- Working tree at capture: `dirty`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `mcp-redis-specforge-008-empirical`; role: `implementer`.
 - Sprint/task: `S001` / `S001-02`.
-- Objective: Persist the completed SpecForge candidate migration and empirical CA-008-08 evidence, retaining the exact G2 publication blocker without altering historical v0.1.0 results.
+- Objective: Persist the SpecForge v0.1.1 candidate empirical evidence and exact authorized MCP Redis development-branch publication outcome; retain residual G2 permission review and pending independent CA-008-08 acceptance.
 
 ## Authorized scope and references
 
@@ -32,8 +32,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/command] Candidate G0 READY; authorization_granted remains false. (`.specforge/evaluations/sprint-008-candidate/g0.json`)
 - [passed/command] Candidate G1 READY under explicit DC-046 declaration; authenticity remains not_verified. (`.specforge/evaluations/sprint-008-candidate/g1-publish.json`)
 - [passed/command] Candidate G2 local implementation READY with filesystem permission observed allowed; authorization_granted remains false. (`.specforge/evaluations/sprint-008-candidate/g2-local.json`)
-- [failed/command] Candidate G2 publish BLOCKED; GitHub permission UNKNOWN, operation authorization scope fails, attempt NOT_AUTHORIZED. (`.specforge/evaluations/sprint-008-candidate/g2-publish.json`)
 - [informational/artifact] Original MCP, Redis, Docker ARM64 and ACL validation reused without rerun. (`docs/operations/validation-status.md`)
+- [failed/command] Preserved original candidate evaluation before protected GitHub CLI installation. (`.specforge/evaluations/sprint-008-candidate/g2-publish.json`)
+- [informational/command] Fresh G2 publication evaluation observed SalvadorAndrade/admin; operation authorization PASS; development attempt AUTHORIZED_TO_ATTEMPT; effective permission remains NEEDS_REVIEW. (`.specforge/evaluations/sprint-008-candidate/g2-publish-trusted-gh.json`)
+- [passed/artifact] Official archive digest verified, protected executable recognized, and remote exact branch HEAD verified. (`docs/operations/github-cli-trust-unblock-2026-12-07.md`)
 
 ## Changes and unpersisted information
 
@@ -44,27 +46,29 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `.specforge/evaluations/sprint-008-candidate/g0.json` — Persisted G0, G1, local G2 and publish G2 candidate JSON reports.
 - `docs/operations/sprint-008-candidate-empirical-validation.md` — Recorded prior-vs-candidate readiness, CA-008-08 evidence and blocked publication outcome.
 - `docs/operations/external-publication-review-2026-12-04.md` — Incorporated unchanged from the previously untracked supplemental evidence.
+- `docs/operations/github-cli-trust-unblock-2026-12-07.md` — Recorded verified root-owned official gh v2.87.3 install, trusted identity/role observation and actual exact-branch push.
+- `.specforge/evaluations/sprint-008-candidate/g2-publish-trusted-gh.json` — Fresh candidate G2 publication evaluation; identity SalvadorAndrade, observed admin role, operation authorization PASS and AUTHORIZED_TO_ATTEMPT.
+- `docs/operations/sprint-008-candidate-empirical-validation.md` — Appended the trust-unblock and publication outcome to CA-008-08 comparative evidence.
+- At capture, unpersisted paths: `.specforge/evaluations/sprint-008-candidate/g2-publish-trusted-gh.json`, `docs/operations/github-cli-trust-unblock-2026-12-07.md`, `docs/operations/sprint-008-candidate-empirical-validation.md`.
 
 ## Blockers and pending work
 
-- G2-GITHUB-EFFECTIVE-PERMISSION — Candidate could not observe authenticated GitHub identity or effective permission: gh is not protected by an OS-owned, non-writable installation. G2-EFFECTIVE-PERMISSION is NEEDS_REVIEW and operation attempt is NOT_AUTHORIZED. (owner: host/platform; recovery: Provide a gh executable and parent path that satisfy the candidate OS-protected executable trust check, then capture a fresh permission observation and reevaluate G2. Do not infer permission from the direct CLI role response.)
-- G2-OPERATION-AUTHORIZATION — G2-OPERATION-AUTHORIZATION is FAIL because the unobserved principal requires executor:unverified, which the exact declaration does not assert. (owner: Product Owner / independent reviewer; recovery: After an accepted identity observation exists, reevaluate exact executor scope; do not broaden or rewrite the declaration to bypass missing identity.)
-- Provide a candidate-trusted GitHub CLI executable or other canonical observation path, then rerun the exact publish G2. (owner: Host/platform; phase: Before another branch push attempt)
-- A Draft PR requires a valid existing base branch; remote is empty and no base branch may be created under this authorization. (owner: Product Owner / implementer; phase: After successful branch push only)
-- Review the persisted comparative evidence; implementer does not accept CA-008-08. (owner: Independent architect; phase: CA-008-08 acceptance)
+- G2-GITHUB-EFFECTIVE-PERMISSION — G2-EFFECTIVE-PERMISSION remains NEEDS_REVIEW / effective_permission unknown because the observed admin repository role does not prove token scopes. G2 operation authorization and development attempt passed. (owner: platform / independent reviewer; recovery: Review token-level write permission independently if closure of the residual readiness check is required; the exact branch push already succeeded under AUTHORIZED_TO_ATTEMPT.)
+- Review the persisted v0.1.0 versus candidate evidence and decide acceptance; implementer has not accepted it. (owner: Independent architect; phase: CA-008-08 acceptance)
+- G2-EFFECTIVE-PERMISSION remains NEEDS_REVIEW because the repository role observation does not prove token scopes; the exact authorized branch push succeeded. (owner: Platform / independent reviewer; phase: Residual readiness evidence)
 
 ## Constraints
 
 - Additional budget USD 0.
-- Functional MCP code unchanged; previously successful MCP, Redis, Docker and ACL validations were not repeated.
-- Approval v1 records remain preserved; no signature was generated and no declaration is labeled authentic.
-- No push, Draft PR, merge, release, production, force push, destructive action or other repository target was performed.
-- Historical v0.1.0 readiness results remain unchanged.
-- CA-008-08 remains pending independent architectural acceptance.
+- Functional MCP code unchanged; previous successful MCP, Redis, Docker ARM64 and ACL validations were not repeated.
+- Original Core v0.1.0 readiness and pre-install candidate G2 report remain unchanged as historical evidence.
+- No signature was generated and no authenticity claim was made.
+- No force push, merge, release, production deployment, destructive action, branch-base creation or other repository target.
+- CA-008-08 awaits independent architectural acceptance.
 
 ## Next action
 
-Continue only after a candidate-trusted GitHub permission observation path is available; rerun G2 and attempt the named branch push only if the report returns AUTHORIZED_TO_ATTEMPT.
+Independent architect reviews CA-008-08; preserve G2-EFFECTIVE-PERMISSION as NEEDS_REVIEW unless token-level permission evidence is independently established. No merge or release.
 
 ## Integrity and recovery
 
