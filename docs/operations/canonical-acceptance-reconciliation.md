@@ -66,6 +66,8 @@ La primera validación de registros detectó además que los logs `.log` estaban
 
 La divergencia del identificador activo se resolvió para la configuración candidata alineando `.specforge/manifest.json` y el catálogo al nombre de paquete `mcp-redis`, requerido por RecordStore; el manifiesto legacy `.specforge/project-manifest.json` y las declaraciones/artefactos previos continúan intactos. La aprobación declarativa vigente del stack valida sin afirmar autenticidad ni permiso efectivo.
 
+Para la evaluación de Sprint 002 se creó `.specforge/discovery/brief-sprint-002.json` a partir del brief conservado, alineando solo el identificador del proyecto con el manifiesto y `package.json`. El Discovery original permanece intacto. El perfil Sprint 002 conserva el mismo `profile_id` que el manifiesto activo y usa las nuevas autorizaciones y la petición de permiso exacta de la rama.
+
 ## Propuesta única de primera publicación oficial v0.1.0
 
 El remoto actualmente contiene únicamente `codex/sprint-001-mcp-implementation`, y esa rama sigue como predeterminada; `main` no existe. No hay tag `v0.1.0` ni release de GitHub. `package.json` declara `version: 0.1.0` y `private: true`.

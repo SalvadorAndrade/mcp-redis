@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "profile_id": "mcp-redis-mvp-publish-branch-sprint-002",
+  "profile_id": "mcp-redis-mvp-publish-branch",
   "project_type": "cli",
   "maturity": "mvp",
   "risk_classification": "high",

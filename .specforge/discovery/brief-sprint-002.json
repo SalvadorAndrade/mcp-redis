@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "id": "mcp-redis",
+    "name": "MCP Redis \u2014 Accelerated Lightweight MVP",
+    "objective": "Build an independent read-only MCP server for Redis observability, memory optimization, cache diagnostics, latency analysis, and performance review.",
+    "problem": "AI agents need a bounded, least-privilege interface to inspect Redis health and performance without arbitrary commands or data exposure.",
+    "target_users": [
+      "Redis operators",
+      "backend engineers",
+      "AI agents using MCP clients"
+    ],
+    "type": "cli",
+    "maturity": "mvp",
+    "risk_classification": "high",
+    "visibility": "public"
+  },
+  "requirements": {
+    "functional": [
+      "Register 20 real MCP tools across discovery, memory, performance/latency, cache, and diagnostics.",
+      "Use fixed Redis diagnostic commands, bounded SCAN sampling, and structured limitations when features or permissions are unavailable.",
+      "Keep the service read-only and never return stored values or accept arbitrary Redis commands."
+    ],
+    "non_functional": [
+      "TypeScript strict on Node.js 24 with the official MCP SDK, Zod, node-redis, stdio, Docker Compose, and reproducible dependency lock.",
+      "Use a dedicated least-privilege Redis ACL user, redact sensitive metadata by default, bound results/time/concurrency, and log only to stderr.",
+      "Additional budget USD 0; one standalone Redis instance per process; no permanent infrastructure."
+    ]
+  },
+  "scope": {
+    "mvp": [
+      "Implement 20 discovery, memory optimization, performance/latency, cache optimization, and diagnostics tools.",
+      "Create an ARM64-compatible Redis 8.x local demo with synthetic data and a dedicated read-only ACL identity.",
+      "Provide Spanish and English documentation, an original SVG banner, architecture, validation evidence, checkpoint, and handoff."
+    ],
+    "exclusions": [
+      "Redis Cluster, Sentinel, multiple instances, HTTP transport, dashboards, frontend, custom history collectors, alerts, external AI services, exhaustive tests, benchmarks, paid infrastructure, shared libraries, merge, and release."
+    ]
+  },
+  "constraints": [
+    "Do not modify SpecForge or mcp-sqlserver.",
+    "Do not publish before the required SpecForge gates are evaluated and any mandatory review resolves.",
+    "Never run destructive commands against external Redis instances; no merge or release in this sprint."
+  ],
+  "budget": {
+    "additional_usd": 0
+  },
+  "assumptions": [
+    "The public SalvadorAndrade/mcp-redis repository is the canonical destination.",
+    "Redis 8.12.0 is the target demo image; actual compatibility claims depend on the local Docker validation."
+  ],
+  "open_questions": [],
+  "decision_register": [
+    {
+      "id": "DC-001",
+      "subject_ref": "stack",
+      "status": "approved",
+      "evidence_reference": "docs/planning/sprints/sprint-000-discovery.md",
+      "rationale": "Product Owner preapproved the Node.js 24 / TypeScript / official MCP SDK / Redis 8.x implementation stack."
+    },
+    {
+      "id": "DC-002",
+      "subject_ref": "security.read_only",
+      "status": "approved",
+      "evidence_reference": "docs/architecture/permissions.md",
+      "rationale": "Dedicated ACL identity, no arbitrary commands, no writes, and default metadata redaction."
+    },
+    {
+      "id": "DC-003",
+      "subject_ref": "analysis.bounds",
+      "status": "approved",
+      "evidence_reference": ".env.example",
+      "rationale": "Maximums are set for SCAN iterations, sampled keys, analysis duration, timeouts, and result counts."
+    }
+  ],
+  "success_criteria": [
+    "Twenty fixed read-only MCP tools compile and are discoverable over stdio.",
+    "Docker demo connects through a dedicated ACL user, returns server info and representative sample/cache data, and denies SET and DEL.",
+    "The bilingual README distinguishes implemented, registered, executed, and pending evidence.",
+    "SpecForge checkpoint and handoff recover the verified branch state without misreporting readiness."
+  ],
+  "explicit_contradictions": []
+}
