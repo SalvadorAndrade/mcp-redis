@@ -131,6 +131,8 @@ Set `~app:*` to the authorized keyspace. Verify the user's effective ACL command
 
 The server does not use `KEYS`, write/delete, `CONFIG SET`, `ACL SETUSER` from MCP tools, `FLUSH*`, `SHUTDOWN`, `MONITOR`, `DEBUG`, arbitrary scripts, or `RESET` commands. Key values are never returned.
 
+Redis driver failures use stable codes and safe messages. Original error text—which may contain keys, credentials, or addresses—is not returned to MCP or written to stderr; logs retain only a diagnostic category.
+
 ## Metric semantics and limits
 
 - Hits, misses, evictions, and command statistics are cumulative since startup or a reset performed outside this server.

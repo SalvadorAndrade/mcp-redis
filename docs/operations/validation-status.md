@@ -19,3 +19,19 @@ Ejecución local Sprint 001. Distingue implementación, registro MCP y acciones 
 | Publicación de rama | Publicada | `codex/sprint-001-mcp-implementation`, HEAD `b0213b8c59469b51b37872d3f4c6ccfc35baf388`. G0/G1 `READY`; G2 global permanece `BLOCKED` por `G2-EFFECTIVE-PERMISSION = NEEDS_REVIEW`, mientras `G2-DEVELOPMENT-ATTEMPT` otorgó `AUTHORIZED_TO_ATTEMPT`. GitHub verificó el HEAD remoto. No se creó PR, merge ni release. |
 
 No se corrieron benchmarks ni pruebas exhaustivas por herramienta. No se ejecutaron SET/DEL con privilegios administrativos ni contra instancias externas. Las cuatro herramientas MCP ejecutadas no representan la ejecución individual de las otras 16.
+
+## Validación de correcciones — 2026-12-07
+
+Esta sesión incorpora registros primarios en `.specforge/evidence/`; los resultados históricos sin transcript se mantienen reportados.
+
+| Control | Estado | Evidencia primaria |
+|---|---|---|
+| Compilación TypeScript | Pasó, ejecutada en esta sesión | [`typescript-build-2026-12-07.log`](../../.specforge/evidence/typescript-build-2026-12-07.log) |
+| DEF-REDIS-001 / DEF-REDIS-002 | 11 regresiones pasaron | [`focused-regressions-2026-12-07.log`](../../.specforge/evidence/focused-regressions-2026-12-07.log); [`sampling.test.ts`](../../tests/sampling.test.ts); [`safe-errors.test.ts`](../../tests/safe-errors.test.ts) |
+| Redis/MCP stdio | Pasó; 20 herramientas únicas descubiertas; Redis 8.12.0 standalone; salud correcta | [`redis-acceptance-session-2026-12-07.json`](../../.specforge/evidence/redis-acceptance-session-2026-12-07.json) |
+| Análisis SCAN real | Pasó; las tres herramientas de muestra examinaron cinco claves y reportaron `truncated=false` | Mismo registro de sesión Redis/MCP |
+| Error de acceso fuera de patrón | MCP devolvió código/mensaje seguro sin la clave ni `NOPERM` | Mismo registro de sesión Redis/MCP |
+| ACL de solo lectura | `SET` con `mcp_observer` fue denegado con `NOPERM`; `init` salió con código 0 y Redis quedó healthy | [`redis-acceptance-session-2026-12-07.json`](../../.specforge/evidence/redis-acceptance-session-2026-12-07.json); [`docker-acceptance-session-2026-12-07.json`](../../.specforge/evidence/docker-acceptance-session-2026-12-07.json) |
+| stderr de MCP | Solo mensaje de conexión y cantidad de herramientas; patrones sensibles ausentes | Campo `stderr` del registro de sesión Redis/MCP |
+
+La evidencia de esta tabla es `execution_recorded`; fue ejecutada por Codex en el entorno local, no revisada independientemente. La instalación y dependencias existentes se reutilizaron. La demo Docker local se detuvo después de capturar la evidencia. Las 20 herramientas se descubrieron, pero solo las listadas en el registro tuvieron invocación individual en esta sesión.

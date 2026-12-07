@@ -1,5 +1,6 @@
 import { createClient } from 'redis';
 import { config } from './config.js';
+import { safeErrorSummary } from './safe-errors.js';
 
 export const redis = createClient({
   ...(config.REDIS_USERNAME ? { username: config.REDIS_USERNAME } : {}),
@@ -13,7 +14,7 @@ export const redis = createClient({
     ...(config.REDIS_TLS ? { tls: true as const } : {})
   }
 });
-redis.on('error', (error) => console.error(`[redis] ${error.message}`));
+redis.on('error', (error) => console.error(`[redis] ${safeErrorSummary(error)}`));
 
 export async function command(args: string[], timeoutMs = config.REDIS_OPERATION_TIMEOUT_MS): Promise<unknown> {
   const work = redis.sendCommand(args);

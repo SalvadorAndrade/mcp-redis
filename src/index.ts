@@ -4,6 +4,8 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprot
 import { z } from 'zod';
 import { config } from './config.js';
 import { command, connect, redis } from './redis.js';
+import { sampleKeys as collectSample, type ScanSample } from './sampling.js';
+import { safeErrorMessage, safeErrorCode, safeLimitation } from './safe-errors.js';
 
 const server = new Server({ name: 'mcp-redis', version: '0.1.0' }, { capabilities: { tools: {} } });
 const tools = new Map<string, { description: string; schema: z.ZodObject; run: (input: Record<string, unknown>) => Promise<unknown> }>();
@@ -15,7 +17,6 @@ const noArgs = z.object({});
 const limited = z.object({ limit: z.coerce.number().int().min(1).max(config.REDIS_MAX_LIMIT).default(config.REDIS_DEFAULT_LIMIT) });
 const keyInput = z.object({ key: z.string().min(1).max(512) });
 const eventInput = z.object({ event: z.string().min(1).max(128) });
-const trunc = (value: unknown, max = 1500): string => String(value ?? '').slice(0, max);
 const pairs = (value: unknown): Record<string, unknown> => {
   if (!Array.isArray(value)) return {};
   const out: Record<string, unknown> = {};
@@ -39,7 +40,6 @@ function safeRole(value: unknown): unknown {
   if (value[0] === 'slave' && typeof value[1] === 'string') return [value[0], '<redacted>', ...value.slice(2)];
   return value;
 }
-function limitation(message: string, code = 'feature_unavailable') { return { available: false, limitation: { code, message } }; }
 function register(name: string, description: string, schema: z.ZodObject, run: (input: Record<string, unknown>) => Promise<unknown>) { tools.set(name, { description, schema, run }); }
 async function withToolSlot<T>(run: () => Promise<T>): Promise<T> {
   if (activeTools >= MAX_ACTIVE_TOOLS) {
@@ -56,25 +56,11 @@ async function withToolSlot<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
-interface ScanSample { keys: string[]; examined: number; iterations: number; truncated: boolean; durationMs: number; }
-async function sampleKeys(): Promise<ScanSample> {
-  const started = Date.now();
-  const seen = new Set<string>();
-  let cursor = '0'; let iterations = 0; let truncated = false;
-  do {
-    if (iterations >= config.REDIS_SCAN_MAX_ITERATIONS || seen.size >= config.REDIS_SCAN_MAX_KEYS || Date.now() - started >= config.REDIS_ANALYSIS_MAX_MS) { truncated = true; break; }
-    const remainingMs = config.REDIS_ANALYSIS_MAX_MS - (Date.now() - started);
-    const reply = await command(['SCAN', cursor, 'MATCH', config.REDIS_KEY_PATTERN, 'COUNT', '100'], remainingMs);
-    if (!Array.isArray(reply) || reply.length < 2) break;
-    cursor = String(reply[0]); iterations++;
-    const batch = Array.isArray(reply[1]) ? reply[1] : [];
-    for (const key of batch) {
-      if (seen.size >= config.REDIS_SCAN_MAX_KEYS) { truncated = true; break; }
-      seen.add(String(key));
-    }
-    if (cursor !== '0' && (iterations >= config.REDIS_SCAN_MAX_ITERATIONS || Date.now() - started >= config.REDIS_ANALYSIS_MAX_MS)) truncated = true;
-  } while (cursor !== '0' && seen.size < config.REDIS_SCAN_MAX_KEYS);
-  return { keys: [...seen], examined: seen.size, iterations, truncated, durationMs: Date.now() - started };
+async function sampleKeys() {
+  return collectSample(
+    (cursor, timeoutMs) => command(['SCAN', cursor, 'MATCH', config.REDIS_KEY_PATTERN, 'COUNT', '100'], timeoutMs),
+    { maxIterations: config.REDIS_SCAN_MAX_ITERATIONS, maxKeys: config.REDIS_SCAN_MAX_KEYS, maxMs: config.REDIS_ANALYSIS_MAX_MS }
+  );
 }
 function sampleMeta(sample: ScanSample) { return { sample: true, exhaustive: false, keysExamined: sample.examined, scanIterations: sample.iterations, truncated: sample.truncated, durationMs: sample.durationMs, keyPattern: config.REDIS_KEY_PATTERN }; }
 async function processSample<T>(sample: ScanSample, fn: (key: string, timeoutMs: number) => Promise<T>): Promise<{ results: T[]; keysAnalyzed: number; analysisTruncated: boolean; analysisDurationMs: number }> {
@@ -127,7 +113,7 @@ register('get_largest_keys', 'Top memory consumers within a bounded incremental 
 });
 register('get_key_details', 'Type, TTL and memory estimate for one ACL-authorized key; never returns its value.', keyInput, async ({ key }) => {
   try { return { source: 'TYPE + TTL + PTTL + MEMORY USAGE', observedAt: new Date().toISOString(), ...(await keyData(String(key))) }; }
-  catch (error) { return limitation(trunc(error), 'command_denied_or_key_unavailable'); }
+  catch (error) { return safeLimitation(error, 'command_denied_or_key_unavailable'); }
 });
 register('analyze_key_patterns', 'Summarize types and name prefixes from a bounded SCAN sample.', noArgs, async () => {
   const sample = await sampleKeys(); const types: Record<string, number> = {}; const prefixes: Record<string, number> = {};
@@ -150,7 +136,7 @@ register('get_slow_commands', 'Recent bounded Redis Slow Log entries; arguments 
       const e = Array.isArray(row) ? row : []; const cmd = Array.isArray(e[3]) ? e[3].map(String) : [];
       return { id: e[0], unixTime: e[1], durationMicroseconds: e[2], command: config.REDIS_REDACT_SLOWLOG_ARGUMENTS ? cmd.slice(0,1) : cmd, argumentsRedacted: config.REDIS_REDACT_SLOWLOG_ARGUMENTS, client: config.REDIS_EXPOSE_CLIENT_ADDRESSES ? e[4] : '<redacted>', clientName: config.REDIS_EXPOSE_CLIENT_ADDRESSES ? e[5] : '<redacted>' };
     }), caveat: 'Slow Log is a bounded server-side list of commands exceeding its configured threshold; it is not all-request history or end-to-end latency.' };
-  } catch (error) { return limitation(trunc(error), 'slowlog_unavailable_or_denied'); }
+  } catch (error) { return safeLimitation(error, 'slowlog_unavailable_or_denied'); }
 });
 register('get_command_statistics', 'Cumulative command call and CPU-time counters from INFO commandstats.', noArgs, async () => {
   const d = parseInfo(await info('commandstats')); const stats = Object.fromEntries(Object.entries(d).map(([k,v]) => [k, Object.fromEntries(v.split(',').map((x) => { const p=x.split('='); return [p[0] ?? '', Number(p[1])]; }))]));
@@ -158,11 +144,11 @@ register('get_command_statistics', 'Cumulative command call and CPU-time counter
 });
 register('get_latency_stats', 'Latest observed latency events from LATENCY LATEST.', noArgs, async () => {
   try { return { source: 'LATENCY LATEST', observedAt: new Date().toISOString(), events: await command(['LATENCY', 'LATEST']), note: 'Events depend on latency monitoring configuration; values are event maxima, not percentiles.' }; }
-  catch (error) { return limitation(trunc(error), 'latency_monitoring_disabled_or_denied'); }
+  catch (error) { return safeLimitation(error, 'latency_monitoring_disabled_or_denied'); }
 });
 register('get_latency_history', 'Bounded event history for one LATENCY event name.', eventInput, async ({ event }) => {
   try { return { source: 'LATENCY HISTORY', event, history: await command(['LATENCY', 'HISTORY', String(event)]), note: 'Redis retains a limited event history only when latency monitoring is enabled; no custom history is collected.' }; }
-  catch (error) { return limitation(trunc(error), 'latency_monitoring_disabled_or_denied'); }
+  catch (error) { return safeLimitation(error, 'latency_monitoring_disabled_or_denied'); }
 });
 register('get_cache_hit_ratio', 'Cache hit/miss ratio from instantaneous cumulative INFO stats.', noArgs, async () => {
   const d = parseInfo(await info('stats')); const hits = Number(d.keyspace_hits ?? 0); const misses = Number(d.keyspace_misses ?? 0); const total = hits + misses;
@@ -180,11 +166,11 @@ register('get_connected_clients', 'Connection counts and privacy-redacted client
       if (!config.REDIS_EXPOSE_CLIENT_ADDRESSES) for (const field of ['addr','laddr','name','user','cmd','lib-name','lib-ver','mname']) fields[field] = '<redacted>';
       return fields;
     }).slice(0, Number(limit)), returned: Math.min(rows.length, Number(limit)), truncated: rows.length > Number(limit) };
-  } catch (error) { return limitation(trunc(error), 'client_list_denied'); }
+  } catch (error) { return safeLimitation(error, 'client_list_denied'); }
 });
 register('get_blocked_clients', 'Count clients currently blocked according to CLIENT LIST.', limited, async ({ limit }) => {
   try { const rows=String(await command(['CLIENT','LIST'])).trim().split(/\r?\n/).filter(Boolean); const blocked=rows.filter((r)=>/\bflags=[^ ]*b/.test(r)); const output=blocked.slice(0,Number(limit)).map((row)=>config.REDIS_EXPOSE_CLIENT_ADDRESSES?row:'<redacted>'); return { source:'CLIENT LIST', observedAt:new Date().toISOString(), blockedCount:blocked.length, blockedClients:output, truncated:blocked.length>Number(limit) }; }
-  catch (error) { return limitation(trunc(error), 'client_list_denied'); }
+  catch (error) { return safeLimitation(error, 'client_list_denied'); }
 });
 register('get_replication_status', 'Replication role and INFO replication state.', noArgs, async () => { const d=parseInfo(await info('replication')); return { source:'INFO replication + ROLE', observedAt:new Date().toISOString(), role:d.role, connectedSlaves:d.connected_slaves, masterLinkStatus:d.master_link_status, replicationOffset:d.master_repl_offset, roleReply:safeRole(await command(['ROLE'])) }; });
 register('get_persistence_status', 'RDB/AOF persistence state and recent save status.', noArgs, async () => {
@@ -200,13 +186,13 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   if (!parsed.success) return { isError: true, content: [{ type: 'text', text: JSON.stringify({ error: 'invalid_arguments', details: parsed.error.issues }) }] };
   try { const result = await withToolSlot(() => entry.run(parsed.data as Record<string, unknown>)); return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result as Record<string, unknown> }; }
   catch (error) {
-    const message = trunc(error, 500); const lowered = message.toLowerCase();
-    const code = lowered.includes('concurrency_limit') ? 'concurrency_limit' : lowered.includes('noperm') || lowered.includes('permission') ? 'permission_denied' : lowered.includes('unknown command') || lowered.includes('unknown subcommand') ? 'feature_unavailable' : lowered.includes('operation_timeout') ? 'operation_timeout' : 'redis_operation_failed';
-    const result = { available: false, limitation: { code, message: code === 'redis_operation_failed' ? 'Redis diagnostic command failed.' : code === 'permission_denied' ? 'The dedicated Redis ACL user lacks a required permission or key scope.' : code === 'feature_unavailable' ? 'This Redis command or subcommand is unavailable on the target server.' : code === 'concurrency_limit' ? 'The bounded MCP tool queue is full or timed out.' : 'The Redis operation exceeded its configured timeout.' } };
+    const code = error instanceof Error && error.message.toLowerCase().includes('concurrency_limit') ? 'concurrency_limit' : safeErrorCode(error);
+    const message = code === 'concurrency_limit' ? 'The bounded MCP tool queue is full or timed out.' : safeErrorMessage(code);
+    const result = { available: false, limitation: { code, message } };
     return { content: [{ type: 'text', text: JSON.stringify(result) }], structuredContent: result };
   }
 });
 
 const transport = new StdioServerTransport();
-try { await connect(); await server.connect(transport); console.error(`[mcp-redis] connected to Redis ${config.REDIS_HOST}:${config.REDIS_PORT}; ${tools.size} tools available`); }
-  catch (error) { console.error(`[mcp-redis] startup failed: ${trunc(error)}`); process.exitCode = 1; redis.destroy(); }
+try { await connect(); await server.connect(transport); console.error(`[mcp-redis] connected; ${tools.size} tools available`); }
+  catch (error) { console.error(`[mcp-redis] startup failed (${safeErrorCode(error)})`); process.exitCode = 1; redis.destroy(); }

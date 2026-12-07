@@ -15,7 +15,10 @@ Todos los cambios importantes de MCP Redis se documentan aquí. Esta preparació
 ### Seguridad y límites
 
 - Valores de claves no se devuelven; nombres, direcciones de clientes y argumentos Slow Log se redactan por defecto.
+- Errores del driver Redis ahora usan códigos estables y mensajes seguros; el texto original y datos sensibles no se devuelven a MCP ni a stderr.
+- El límite de `SCAN` informa truncamiento cuando se alcanza el máximo de claves con un cursor pendiente; no marca truncamiento cuando el cursor finaliza en el mismo límite.
 - El timeout de operación limita la espera del servidor mediante `Promise.race`, pero no cancela una operación `redis.sendCommand()` ya iniciada.
+- Regresiones focalizadas para cursor/límites de `SCAN` y sanitización; validación local consolidada de stdio, Redis 8.12.0 y ACL de solo lectura.
 - Cuatro de las 20 herramientas registradas fueron invocadas individualmente contra Redis real; las otras 16 no tienen ejecución individual reportada.
 - Redis Cluster, Sentinel, recorridos exhaustivos de claves y benchmarks quedan fuera de esta versión.
 

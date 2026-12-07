@@ -42,21 +42,23 @@ DEF-001 no explica la ausencia de registros MCP Redis ni afecta una transición 
 
 ## Observaciones AC-002 y AC-003
 
-### AC-002 — límite exacto de truncamiento
+### AC-002 / DEF-REDIS-001 — límite exacto de truncamiento
 
-`sampleKeys()` deduplica con `Set` y limita iteraciones, claves y duración. Hay un borde estático: si un batch agrega exactamente las claves restantes hasta `REDIS_SCAN_MAX_KEYS`, el cursor devuelto sigue distinto de `0` y el batch termina justo en el límite, el `do/while` termina por `seen.size < max` sin que el código marque necesariamente `truncated=true`. Si el batch trae una clave adicional, esa siguiente entrada sí activa la bandera. La respuesta puede, por tanto, ocultar que quedó cursor sin consumir en el borde exacto. No se ejecutó prueba ni se cambió código. Para resolverlo, el cambio focalizado y una prueba del límite exacto requerirían autorización posterior.
+Corregido en `src/sampling.ts`: el muestreador conserva deduplicación y los límites existentes; cuando el límite de claves se alcanza con cursor pendiente ahora devuelve `truncated=true`, y deja `false` si el mismo batch devuelve cursor final. [`sampling.test.ts`](../../tests/sampling.test.ts) verifica ambos casos, duplicados y límites de iteraciones/tiempo. Las tres herramientas de muestra también se ejecutaron contra Redis real. Los logs y el resumen estructurado están en `.specforge/evidence/`.
 
-### AC-003 — errores, privacidad y timeout
+### AC-003 / DEF-REDIS-002 — errores, privacidad y timeout
 
-- `trunc()` en `src/index.ts:18` solo limita caracteres. Varios `catch` locales —incluido `get_key_details` en 128–130 y los handlers Slow Log, latencia y clientes— retornan ese texto al cliente sin redacción. Es un riesgo potencial si el error del cliente Redis contiene nombres de clave u otros detalles; no se observó una filtración durante esta revisión estática. El manejador general en 202–206 sí transforma fallos no capturados a mensajes genéricos.
+- Corregido en `src/safe-errors.ts`, `src/index.ts`, `src/redis.ts` y `src/demo/init.ts`: los errores se convierten en códigos y mensajes seguros; stderr conserva solo la categoría. [`safe-errors.test.ts`](../../tests/safe-errors.test.ts) usa errores sintéticos con claves, credenciales y direcciones. En la sesión MCP contra Redis, una clave fuera del patrón ACL produjo respuesta genérica sin clave ni texto `NOPERM`; stderr capturado tampoco contiene los patrones sensibles comprobados.
 - Los defaults ocultan nombres de claves, direcciones/nombres de clientes y argumentos Slow Log. Sin embargo `CLIENT LIST` conserva campos operativos restantes (por ejemplo ID, DB, flags, edad/idle y buffers); la redacción protege identificadores seleccionados, no elimina todo metadato de cliente. La exposición opcional de nombres/argumentos está documentada como configuración explícita.
 - `command()` usa `Promise.race` con `redis.sendCommand()`. Limita cuánto espera el servidor, pero no cancela el comando ya enviado; este puede continuar ejecutándose en Redis. Esta limitación ya está documentada en los README ES/EN y arquitectura.
 
-Las observaciones permanecen abiertas para decisión. No se alteró el código funcional ni se declaró AC-002/AC-003 aceptado.
+Las dos correcciones están ejecutadas y tienen evidencia nueva, pero no se declara AC-002/AC-003 aceptado: las decisiones formales siguen perteneciendo al arquitecto independiente y al Product Owner según el proceso canónico.
 
 ## Estado de aceptación y evidencia reportada
 
-La [`matriz AC-001..AC-007`](acceptance-matrix.md) conserva el dictamen preliminar comunicado por el Product Owner y las pruebas funcionales de Codex como reportadas. AC-001, AC-004, AC-005, AC-006 y AC-007 tienen evidencia favorable o favorable reportada; AC-002 y AC-003 requieren resolución/disposición de sus observaciones. No hay reviews canónicas ni aceptación final por criterio en el estado actual.
+La [`matriz AC-001..AC-007`](acceptance-matrix.md) conserva el dictamen preliminar comunicado por el Product Owner y distingue evidencia nueva `execution_recorded` de validaciones anteriores `reported`. En esta sesión se compilaron los cambios, pasaron 11 regresiones, se descubrieron 20 herramientas por stdio y se ejecutaron la salud, información del servidor, tres herramientas de muestreo, un acceso a clave fuera del patrón ACL y una denegación de escritura. No hay reviews canónicas ni aceptación final por criterio en el estado actual.
+
+Para la revisión del MVP existente se registrará una planificación nueva con fecha actual (`S002`), tareas que referencian los artefactos históricos y esta evidencia nueva, y una tarea de aceptación asignada explícitamente a `independent-reviewer` con rol `architect`. Esa identidad ya figura como destinatario arquitecto del handoff anterior. La asignación no representa una review ni una decisión previa; el arquitecto aún debe revisar y registrar decisiones reales. Solo se crearán transiciones para eventos que ocurran desde la fecha real de registro.
 
 ## Propuesta única de primera publicación oficial v0.1.0
 

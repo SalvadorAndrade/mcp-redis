@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "session": "2026-12-07 consolidated local Redis/MCP acceptance",
+  "redis": {
+    "version": "8.12.0",
+    "container": "mcp-redis-redis-1",
+    "health": "healthy",
+    "dockerImagePlatform": "linux/arm64",
+    "initializerExitedZero": true,
+    "dockerComposeHealthy": true,
+    "initializerLog": true
+  },
+  "mcp": {
+    "transport": "stdio",
+    "discoveredToolCount": 20,
+    "uniqueToolCount": 20,
+    "toolNames": [
+      "get_server_info",
+      "get_server_health",
+      "get_keyspace_stats",
+      "get_memory_usage",
+      "get_memory_fragmentation",
+      "get_memory_stats",
+      "get_largest_keys",
+      "get_key_details",
+      "analyze_key_patterns",
+      "analyze_ttl_distribution",
+      "get_slow_commands",
+      "get_command_statistics",
+      "get_latency_stats",
+      "get_latency_history",
+      "get_cache_hit_ratio",
+      "get_eviction_stats",
+      "get_connected_clients",
+      "get_blocked_clients",
+      "get_replication_status",
+      "get_persistence_status"
+    ],
+    "health": "passed",
+    "sampleTools": {
+      "get_largest_keys": {
+        "isError": false,
+        "keysExamined": 5,
+        "truncated": false,
+        "scanIterations": 1
+      },
+      "analyze_key_patterns": {
+        "isError": false,
+        "keysExamined": 5,
+        "truncated": false,
+        "scanIterations": 1
+      },
+      "analyze_ttl_distribution": {
+        "isError": false,
+        "keysExamined": 5,
+        "truncated": false,
+        "scanIterations": 1
+      }
+    },
+    "deniedKeyError": {
+      "safe": true,
+      "limitation": {
+        "code": "command_denied_or_key_unavailable",
+        "message": "The dedicated Redis ACL user lacks a required permission or key scope."
+      }
+    },
+    "serverInfo": {
+      "status": "passed",
+      "redisVersion": "8.12.0",
+      "mode": "standalone"
+    }
+  },
+  "acl": {
+    "identity": "mcp_observer",
+    "setDeniedByNoperm": true
+  },
+  "stderr": {
+    "captured": true,
+    "lines": [
+      ".env not found. Continuing without it.",
+      "[mcp-redis] connected; 20 tools available"
+    ],
+    "sensitivePatternsAbsent": true
+  }
+}

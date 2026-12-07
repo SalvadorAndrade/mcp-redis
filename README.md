@@ -131,6 +131,8 @@ Ajusta el patrón `~app:*` al espacio autorizado. Redis ACL debe confirmar los p
 
 No se usan `KEYS`, escritura, borrado, `CONFIG SET`, `ACL SETUSER` desde herramientas MCP, `FLUSH*`, `SHUTDOWN`, `MONITOR`, `DEBUG`, scripts arbitrarios ni comandos `RESET`. Nunca se devuelve el valor de una clave.
 
+Los errores del driver Redis se presentan con códigos estables y mensajes seguros. El texto original del error —que puede incluir claves, credenciales o direcciones— no se devuelve a MCP ni se escribe en stderr; los logs conservan solo una categoría diagnóstica.
+
 ## Semántica y límites de métricas
 
 - Aciertos, fallos, evicciones y estadísticas de comandos son contadores acumulados desde el arranque o el último reset ajeno a este servidor.
