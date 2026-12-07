@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-e33a01efe4ec` (schema 1.0).
-- Created (UTC): `2026-12-07T05:29:48Z`.
+- Checkpoint: `chk-ddbf7ca56887` (schema 1.0).
+- Created (UTC): `2026-12-07T05:33:25Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `dce242b844126f773192a67b3f063f7b15d9c0ad`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `4517ad5f089ca3bdb1674aa7197da03e76842234`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `mcp-redis-specforge-008-empirical`; role: `implementer`.
 - Sprint/task: `S001` / `S001-02`.
-- Objective: Migrate MCP Redis readiness records to the authorized SpecForge candidate and determine empirical G0/G1/G2 and branch-publication disposition.
+- Objective: Prepare the MCP Redis publish-specific candidate context and produce point-in-time empirical SpecForge G0/G1/G2 results for the exact authorized development branch.
 
 ## Authorized scope and references
 
@@ -43,13 +43,15 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `.specforge/approvals/sprint-008-stack.json` — Added policy-opted declaration preserving the original stack decision.
 - `.specforge/approvals/sprint-008-publish-branch.json` — Recorded exact authorized development-branch push scope without claiming verified permission.
 - `docs/operations/external-publication-review-2026-12-04.md` — Incorporated the prior supplementary review unchanged to resolve its untracked status.
+- `.specforge/manifest.json` — Selected the publish-specific readiness profile for evaluating the authorized branch operation.
+- `.specforge/project-manifest.json` — Kept the legacy manifest readiness-profile reference aligned with the publish evaluation.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Run G0/G1/G2 with the isolated candidate and persist their actual outputs. (owner: Implementer; phase: Current candidate evaluation)
-- Candidate GitHub adapter cannot establish authenticated identity or repository role because gh is not in a protected OS-owned installation; do not push unless the canonical report permits AUTHORIZED_TO_ATTEMPT. (owner: Host/platform; phase: Before branch publication)
-- Create a Draft PR only if GitHub exposes a valid base branch; the remote currently has no refs. (owner: Product Owner / implementer; phase: After branch publication only)
+- Run G0, G1 and G2 with the exact isolated candidate commit and the publish-specific profile. (owner: Implementer; phase: Current candidate evaluation)
+- Require candidate G2 operation status AUTHORIZED_TO_ATTEMPT; unknown GitHub identity or effective permission blocks the attempt. (owner: Host/platform; phase: Before branch publication)
+- Create a Draft PR only if GitHub exposes a valid base branch; do not create one on the empty remote. (owner: Product Owner / implementer; phase: After branch publication only)
 
 ## Constraints
 
@@ -62,7 +64,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Evaluate G0, G1 and G2 read-only using the exact SpecForge candidate commit; attempt the authorized branch push only if the resulting G2 operation status is AUTHORIZED_TO_ATTEMPT.
+Evaluate G0/G1/G2 on the publish-specific profile; publish only if the canonical operation-attempt check reports AUTHORIZED_TO_ATTEMPT.
 
 ## Integrity and recovery
 

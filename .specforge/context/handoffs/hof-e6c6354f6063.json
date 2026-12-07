@@ -1,0 +1,79 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT."
+  ],
+  "blockers": [
+    "Candidate GitHub permission adapter cannot establish authenticated identity or effective repository permission because gh is not protected by an OS-owned, non-writable installation.",
+    "The remote is empty, so no valid base branch is available for a Draft PR."
+  ],
+  "completed": [
+    "CACCP recovered the latest project state from the current checkpoint and handoff; source commit c2cb5fe was verified against Draft PR #10.",
+    "Candidate SpecForge installed in an isolated Python 3.12 environment; package metadata reports 0.1.0 and packaged DC-046 policy 1.0.0 is present.",
+    "Legacy v1 approval files preserved; new DC-046 declarations and publish-specific manifest/profile/request references added without signatures.",
+    "Prior candidate inspection observed local implementation.write as allowed and GitHub operation as UNKNOWN because gh is not protected by an OS-owned, non-writable installation.",
+    "Existing functional MCP, Redis, Docker and ACL validations were reused; none were repeated."
+  ],
+  "constraints": [
+    "No functional MCP code changes or repeated successful functional tests.",
+    "No signature generation or authenticity claim.",
+    "No force push, merge, release, production, destructive operation, or other repository target.",
+    "No creation of a base branch."
+  ],
+  "created_at": "2026-12-07T05:33:37Z",
+  "evidence": [
+    {
+      "reference": ".specforge/manifest.json",
+      "summary": "Candidate canonical manifest bound to source commit c2cb5fe."
+    },
+    {
+      "reference": ".specforge/permission-requests/sprint-008-local-implementation.json",
+      "summary": "Local effective permission observation request and allowed result."
+    },
+    {
+      "reference": ".specforge/permission-requests/sprint-008-github-push.json",
+      "summary": "GitHub permission observation returned UNKNOWN due gh executable trust boundary."
+    },
+    {
+      "reference": "docs/operations/readiness-status.md",
+      "summary": "Historical v0.1.0 G0/G1/G2 results remain unchanged."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "4517ad5f089ca3bdb1674aa7197da03e76842234"
+  },
+  "handoff_id": "hof-e6c6354f6063",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "d231c2c0c672fd3339ebf7ec33e941ce1880b5e961b6efdc1b0ddb9a82f077be"
+  },
+  "next_action": "Run candidate G0/G1/G2 at the current checkpoint; stop remote publication unless the exact branch operation is AUTHORIZED_TO_ATTEMPT.",
+  "pending": [
+    "Evaluate G0/G1/G2 under the publish-specific profile and persist actual reports.",
+    "Attempt the exact branch push only if the candidate returns AUTHORIZED_TO_ATTEMPT.",
+    "Do not create a Draft PR unless a valid base branch exists; origin currently has no refs."
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-ddbf7ca56887",
+    "sha256": "4c8a4a5996dd407a300b13b9301c8ad87c7751c9b939e155e09568957beef5d0"
+  },
+  "task": "Empirical validation of MCP Redis under the SpecForge candidate at c2cb5fe63118ba3288159cb62acf6571e6b9a23d."
+}
