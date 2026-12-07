@@ -56,7 +56,7 @@
   },
   "skills": [],
   "mcp": [],
-  "readiness_profile": "mcp-redis-mvp-implementation",
+  "readiness_profile": "mcp-redis-mvp-publish-branch",
   "documentation": {
     "product": "docs/planning/sprints/sprint-000-discovery.md",
     "architecture": "docs/architecture/overview.md",
