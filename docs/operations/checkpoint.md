@@ -1,13 +1,13 @@
-# Checkpoint — S001 context persisted
+# Checkpoint — S002 context persisted
 
 This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-ce1b7c453d9c` (schema 1.0).
-- Created (UTC): `2026-12-07T07:32:48Z`.
+- Checkpoint: `chk-c1231a00aa6d` (schema 1.0).
+- Created (UTC): `2026-12-07T08:00:47Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `3bda197b9f57744c818bbde626cef495be14f223`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `6600abb5db0ca1c377f7b6ba1603f39c51666fdc`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -15,8 +15,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 ## Session and goal
 
 - Session: `mcp-redis-specforge-008-empirical`; role: `implementer`.
-- Sprint/task: `S001` / `S001-02`.
-- Objective: Reconcile MCP Redis acceptance evidence and prepare the legitimate first-release path without fabricating history or making acceptance decisions.
+- Sprint/task: `S002` / `unspecified`.
+- Objective: Finish the authorized MCP Redis defects, preserve actual validation evidence, and prepare the current MVP for independent criterion review without accepting criteria or releasing v0.1.0.
 
 ## Authorized scope and references
 
@@ -43,6 +43,13 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [informational/artifact] Research-backed route to canonical acceptance; no reviews or historical transitions fabricated. (`docs/operations/canonical-acceptance-reconciliation.md`)
 - [informational/artifact] AC-001..AC-007 evidence map updated with unresolved static observations and reported validation class. (`docs/operations/acceptance-matrix.md`)
 - [informational/command] G0/G1 and scoped operation checks pass; global G2 remains blocked by unknown effective permission, blocked context audit and stale legacy evidence references. Operation attempt status is AUTHORIZED_TO_ATTEMPT for the exact branch. (`.specforge/evaluations/sprint-008-candidate/g2-canonical-acceptance-recon.json`)
+- [passed/command] Strict TypeScript compilation passed. (`.specforge/evidence/typescript-build-2026-12-07.log`)
+- [passed/command] 11 focused regressions passed. (`.specforge/evidence/focused-regressions-2026-12-07.log`)
+- [passed/artifact] 20 stdio tools discovered; affected tools, safe ACL error and Redis health executed. (`.specforge/evidence/redis-acceptance-session-2026-12-07.json`)
+- [passed/artifact] Redis demo ARM64/healthy; initializer exit 0; logs contain no sensitive details. (`.specforge/evidence/docker-acceptance-session-2026-12-07.json`)
+- [passed/command] SpecForge evidence validator returned VALID, execution_recorded. (`.specforge/records/evidence/EVD-REDIS-SCAN-001-r2.json`)
+- [passed/command] SpecForge evidence validator returned VALID, execution_recorded. (`.specforge/records/evidence/EVD-REDIS-SANITIZATION-001-r2.json`)
+- [passed/command] SpecForge evidence validator returned VALID, execution_recorded. (`.specforge/records/evidence/EVD-REDIS-CONSOLIDATED-001-r2.json`)
 
 ## Changes and unpersisted information
 
@@ -70,31 +77,42 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `docs/operations/acceptance-matrix.md` — Clarified AC-002 exact-cap truncation edge, AC-003 error-redaction observation, and reported status of functional validations.
 - `docs/operations/closure-preparation.md` — Aligned closure preparation with current DEF-001 findings and linked the canonical reconciliation report.
 - `.specforge/evaluations/sprint-008-candidate/g2-canonical-acceptance-recon.json` — Recorded the scoped DC-046 G2 publication reevaluation; specific branch attempt is AUTHORIZED_TO_ATTEMPT while global G2 remains BLOCKED.
+- `src/sampling.ts` — Extracted bounded sample collection and corrected exact key-cap truncation with pending cursor.
+- `src/safe-errors.ts` — Added stable safe error categories/messages and category-only diagnostic summaries.
+- `src/index.ts` — MCP handlers no longer return raw driver messages; startup stderr omits endpoint and raw errors.
+- `src/redis.ts` — Redis error-event stderr uses safe categories.
+- `tests/sampling.test.ts` — Five focused SCAN regressions.
+- `tests/safe-errors.test.ts` — Synthetic sensitive error sanitization regressions.
+- `docs/operations/acceptance-matrix.md` — Updated evidence and preserved acceptance decisions as pending.
+- `.specforge/records/sprints/S002-r1.json` — Canonical current plan; no historical S001 transitions were created.
+- `.specforge/records/acceptance/acceptance-r2.json` — Current identity-aligned acceptance catalog with refreshed artifact references.
+- `.specforge/records/evidence/EVD-REDIS-SCAN-001-r2.json` — Validated execution-recorded evidence for DEF-REDIS-001.
+- `.specforge/records/evidence/EVD-REDIS-SANITIZATION-001-r2.json` — Validated execution-recorded evidence for DEF-REDIS-002.
+- `.specforge/records/evidence/EVD-REDIS-CONSOLIDATED-001-r2.json` — Validated execution-recorded evidence for build, regressions, MCP, Redis and ACL session.
 
 ## Blockers and pending work
 
-- CANONICAL-S001-HISTORY — No canonical S001 plan/sprint/transition records or official legacy importer exist in the inspected repository and candidate CLI; do not reconstruct past transitions. (owner: Product Owner / SpecForge maintainer; recovery: Use current-time canonical planning and evidence records for a review of the existing implementation, then append only actual present-time transitions.)
-- AC-002-AC-003-OBSERVATIONS — Static review found exact-cap SCAN truncation flag edge and local errors truncated without redaction; AC-002/003 remain unresolved. (owner: Product Owner / implementer; recovery: Obtain a focused implementation decision and authorized corrective work, then validate affected behavior.)
-- CANONICAL-INDEPENDENT-REVIEWS — AC-001..AC-007 and CA-008-08 have no canonical independent review/acceptance records; functional executions remain reported. (owner: Independent architect/reviewer; recovery: Attach exact existing primary evidence and obtain actual designated reviewer decisions without upgrading reported evidence by assertion.)
-- RELEASE-OPERATIONS-NOT-AUTHORIZED — main creation/default-branch change, tag and GitHub Release remain expressly deferred. (owner: Product Owner; recovery: After canonical acceptance and readiness, obtain the required explicit authorization and execute the single documented release sequence.)
-- Decide and resolve the exact-cap SCAN truncation flag edge and local error-message redaction observation. (owner: Product Owner / implementer; phase: AC-002/AC-003 disposition)
-- Use exact evidence references and record actual criterion-specific canonical decisions; reported validation cannot be relabeled as independently verified. (owner: Independent reviewers / Product Owner; phase: AC-001..AC-007 final acceptance)
-- Review favorable comparative evidence and record the independent decision. (owner: Independent architect; phase: CA-008-08)
-- Use a present-time canonical plan/evidence/review path; do not backfill unobserved historical transitions. (owner: Product Owner / SpecForge maintainer; phase: S001 reconciliation)
-- After acceptance, explicitly authorize the proposed main/default-branch and tag/Release sequence. (owner: Product Owner; phase: First v0.1.0 release)
+- INDEPENDENT-ACCEPTANCE-REVIEW — No canonical independent review or actual criterion-specific decision exists for AC-001..AC-007. TASK-REDIS-004 designates independent-reviewer as architect. (owner: independent-reviewer / Product Owner; recovery: Architect reviews exact evidence and records actual decisions; Product Owner records any required decision separately.)
+- CA-008-08-ARCHITECT-DISPOSITION — Favorable empirical assessment remains reported and has no canonical independent disposition. (owner: independent-reviewer; recovery: Architect reviews the comparative evidence and records an actual decision.)
+- S001-HISTORY-ABSENT — No canonical S001 plan/events existed in repository/history; no official legacy importer. This does not establish that SpecForge DEF-001 caused the absence. (owner: Product Owner / SpecForge maintainer; recovery: Retain S001 as source history and record only present-time S002 events; do not backfill S001 transitions.)
+- G2-EFFECTIVE-PERMISSION — GitHub token effective write permission remains unverified; exact branch attempt requires fresh scoped G2 disposition. (owner: platform / independent reviewer; recovery: Record the exact operation observation and provider result; retain NEEDS_REVIEW if permission cannot be verified.)
+- RELEASE-OPERATIONS-DEFERRED — main creation/default-branch change, v0.1.0 tag and GitHub Release are prohibited by current request. (owner: Product Owner; recovery: Defer until independent acceptance and explicit release authorization.)
+- Review current implementation and exact evidence; record real criterion decisions. (owner: independent-reviewer; phase: TASK-REDIS-004 / AC-001..AC-007)
+- Record an independent architectural disposition of the empirical evidence. (owner: independent-reviewer; phase: CA-008-08)
+- No historic event reconstruction; use canonical S002 planning and only future transitions. (owner: Product Owner / SpecForge maintainer; phase: S001 historical reconciliation)
+- No release operations until separate acceptance/release decision. (owner: Product Owner; phase: v0.1.0 release)
 
 ## Constraints
 
 - Additional budget USD 0.
-- No functional MCP code changes or repeated functional tests.
-- No SpecForge changes, fabricated reviews, acceptance decisions or forced/rewritten transitions.
-- No merge, creation of main, default-branch change, tags, GitHub Release, npm publish or production operation.
-- The 20-tools count and four individual Redis invocations remain distinct; functional validation results are retained as reported by Codex.
-- No signature/authenticity or effective-permission claim beyond observed evidence.
+- Only DEF-REDIS-001 and DEF-REDIS-002 corrections, their validation, and canonical acceptance reconciliation are in scope.
+- No new MCP tools/features, Cluster, Sentinel, SpecForge changes or other project changes.
+- No fabricated reviews, independent decisions, or historical transitions; authenticity/effective permission remain not_verified unless evidenced.
+- No main, merge, tag, GitHub Release or npm publication.
 
 ## Next action
 
-A scoped attempt to publish only codex/sprint-001-mcp-implementation is authorized by the exact operation status; verify the provider result. Preserve global G2 blockers and all acceptance/release blockers.
+Re-evaluate only G2 publication using the new Sprint 002 profile and exact development branch request. If DC-046 returns AUTHORIZED_TO_ATTEMPT, push this branch and verify remote HEAD. Then hand off TASK-REDIS-004 to independent-reviewer. Do not merge, tag or release.
 
 ## Integrity and recovery
 
