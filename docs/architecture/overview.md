@@ -4,6 +4,8 @@ MCP Redis es un proceso TypeScript/Node.js 24 que conecta a una única instancia
 
 La conexión se reutiliza; las consultas tienen timeout. Se procesan hasta cuatro herramientas concurrentes y se mantiene una cola de hasta 16 llamadas con vencimiento. No existe interfaz de ejecución de comandos para el usuario MCP. `SCAN` es incremental, limitado por iteraciones, cantidad máxima y duración; sus duplicados se eliminan con un `Set`. Los resultados señalan muestra, truncamiento y cantidad examinada. La recolección de memoria consulta `MEMORY USAGE` únicamente sobre las claves del muestreo.
 
+El timeout de `command()` limita la espera del servidor con `Promise.race`; no cancela un `redis.sendCommand()` que ya se inició. Si gana el timeout, la operación subyacente puede continuar en Redis hasta completarse. El timeout informa al cliente del límite de espera y no constituye una garantía de cancelación del comando.
+
 ## Seguridad
 
 - Usuario ACL dedicado y patrón de claves configurado por el operador.

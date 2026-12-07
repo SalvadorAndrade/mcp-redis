@@ -1,0 +1,86 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Recover and verify MCP Redis CACCP context.",
+    "Use SpecForge candidate commit c2cb5fe63118ba3288159cb62acf6571e6b9a23d in an isolated Python environment.",
+    "Migrate approval declarations and evaluate readiness without changing functional MCP code.",
+    "Commit local evidence and attempt only the exact authorized development branch if candidate G2 reports AUTHORIZED_TO_ATTEMPT."
+  ],
+  "blockers": [
+    "G2 publication remains globally BLOCKED at effective permission NEEDS_REVIEW / unknown; exact development branch attempts separately receive AUTHORIZED_TO_ATTEMPT under DC-046.",
+    "DEF-001 reconciliation cannot be verified/applied in MCP Redis because canonical S001 transition/sprint records are absent and the SpecForge Sprint 008 candidate is not an official fix.",
+    "AC-001..AC-007 and CA-008-08 do not have newly fabricated formal acceptance reviews in this preparation."
+  ],
+  "completed": [
+    "Pulled the exact existing development branch with --ff-only; it was already up to date at b0213b8c59469b51b37872d3f4c6ccfc35baf388.",
+    "Recovered valid CACCP checkpoint chk-092ab611c8a2 and handoff hof-c85d57a7517e.",
+    "Prepared exact evidence matrix for AC-001..AC-007 and recorded the distinction between 20 implemented/registered tools and four individually executed Redis tools.",
+    "Reviewed bilingual README assets/examples, MIT license, GitHub repository description/default branch, and prepared v0.1.0 changelog/release notes.",
+    "Documented Promise.race timeout semantics and the known DEF-001 limitation; no canonical S001 transition/sprint records are present in MCP Redis.",
+    "Recorded favorable CA-008-08 evidence as externally reported without assigning a canonical acceptance decision."
+  ],
+  "constraints": [
+    "Do not change SpecForge or MCP functional code; do not repeat successful functional tests.",
+    "No merge, release, production, force push, destructive action, branch-base creation or other repository target.",
+    "No signature/authenticity claim; CA-008-08 remains for independent architectural decision.",
+    "Budget remains USD 0."
+  ],
+  "created_at": "2026-12-07T07:16:54Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/acceptance-matrix.md",
+      "summary": "AC-001..AC-007 evidence links with acceptance decisions left pending."
+    },
+    {
+      "reference": "docs/operations/closure-preparation.md",
+      "summary": "DEF-001 impact/absence of local canonical transitions and safe future release sequence."
+    },
+    {
+      "reference": "docs/releases/v0.1.0.md",
+      "summary": "Unpublished release notes draft."
+    },
+    {
+      "reference": ".specforge/evaluations/sprint-008-candidate/g2-release-prep.json",
+      "summary": "Fresh DC-046 G2 result with exact attempt authorization and residual global permission review."
+    },
+    {
+      "reference": "docs/operations/sprint-008-candidate-empirical-validation.md",
+      "summary": "Favorable external CA-008-08 assessment recorded without formal acceptance."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "codex/sprint-001-mcp-implementation",
+    "context_commit": "b0213b8c59469b51b37872d3f4c6ccfc35baf388"
+  },
+  "handoff_id": "hof-1a3506d19601",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "c1f34a764d8a0f9a2914752de766932b59e2119465f2ad895e504ee2d568f8de"
+  },
+  "next_action": "Independent reviewers decide the criteria and CA-008-08 from the persisted evidence. Preserve transition history; do not merge, create main, change default branch, tag or release.",
+  "pending": [
+    "Record formal independent reviews and actual acceptance decisions for AC-001..AC-007.",
+    "Record formal independent architect disposition of CA-008-08.",
+    "Wait for official DEF-001 correction and recover canonical S001 records before any transition reconciliation.",
+    "No main branch, default-branch change, merge, tag, GitHub Release or npm publication until separate explicit authorization."
+  ],
+  "project": {
+    "id": "mcp-redis",
+    "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-62fb079b87d6",
+    "sha256": "06fdc741bcaa767417535f3e64a10d55b7f63398a731240e31c2bdae43b6a084"
+  },
+  "task": "MCP Redis final acceptance and release preparation; review evidence, do not merge or release."
+}

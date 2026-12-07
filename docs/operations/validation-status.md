@@ -15,7 +15,7 @@ Ejecución local Sprint 001. Distingue implementación, registro MCP y acciones 
 | Cuenta administrativa | Pasó | Bootstrap deshabilitó `demo_admin`; un intento posterior de autenticación falló con WRONGPASS/usuario deshabilitado. |
 | Auditoría npm | 0 vulnerabilidades | Resultado de `npm audit` después de actualizar el SDK MCP y fijar `@hono/node-server`. |
 | Limpieza temporal | Pasó | `docker compose down` detuvo y eliminó contenedores/red; no se retuvieron datos. |
-| Sanitización previa a publicación | Revisada localmente | `git diff --check`, patrones de secretos y rutas privadas, `.env` ignorado, email Git noreply personal; no se encontró contenido privado. Ningún push autorizado por los gates pendientes. |
-| Publicación de rama / PR | Bloqueada por readiness | G0 `READY`; G1 `NEEDS_REVIEW`; G2 `BLOCKED` por autenticidad/permisos sin verificar y Context Engine con blocker activo. No se publicó. |
+| Sanitización previa a publicación | Revisada localmente | `git diff --check`, patrones de secretos y rutas privadas, `.env` ignorado, email Git noreply personal; no se encontró contenido privado. La operación de rama se intentó solo tras obtener `AUTHORIZED_TO_ATTEMPT`; la evidencia de publicación está en `docs/operations/github-cli-trust-unblock-2026-12-07.md`. |
+| Publicación de rama | Publicada | `codex/sprint-001-mcp-implementation`, HEAD `b0213b8c59469b51b37872d3f4c6ccfc35baf388`. G0/G1 `READY`; G2 global permanece `BLOCKED` por `G2-EFFECTIVE-PERMISSION = NEEDS_REVIEW`, mientras `G2-DEVELOPMENT-ATTEMPT` otorgó `AUTHORIZED_TO_ATTEMPT`. GitHub verificó el HEAD remoto. No se creó PR, merge ni release. |
 
 No se corrieron benchmarks ni pruebas exhaustivas por herramienta. No se ejecutaron SET/DEL con privilegios administrativos ni contra instancias externas. Las cuatro herramientas MCP ejecutadas no representan la ejecución individual de las otras 16.

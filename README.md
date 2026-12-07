@@ -135,6 +135,7 @@ No se usan `KEYS`, escritura, borrado, `CONFIG SET`, `ACL SETUSER` desde herrami
 
 - Aciertos, fallos, evicciones y estadísticas de comandos son contadores acumulados desde el arranque o el último reset ajeno a este servidor.
 - La salud, memoria y conexiones son observaciones instantáneas.
+- El timeout limita cuánto espera el servidor a `redis.sendCommand()` mediante `Promise.race`; no cancela un comando Redis ya enviado. Si vence la espera, el comando subyacente puede seguir ejecutándose hasta terminar.
 - El hit ratio es indefinido (`null`) cuando no hay accesos registrados.
 - Slow Log es una lista limitada de comandos lentos según configuración Redis; no representa todas las solicitudes ni latencia end-to-end.
 - `LATENCY HISTORY` y `LATENCY LATEST` dependen del monitoreo de latencia configurado en Redis. No se crean históricos propios ni se calculan percentiles no disponibles.
@@ -144,6 +145,8 @@ No se usan `KEYS`, escritura, borrado, `CONFIG SET`, `ACL SETUSER` desde herrami
 ## Validación
 
 Consulta [estado de validación](docs/operations/validation-status.md) para distinguir lo implementado, registrado y ejecutado. No se ejecutan benchmarks.
+
+Consulta el [changelog](CHANGELOG.md) y las [notas de versión v0.1.0](docs/releases/v0.1.0.md); esa versión aún es un borrador y no se ha publicado.
 
 ## Metodología y autoría
 

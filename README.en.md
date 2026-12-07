@@ -135,6 +135,7 @@ The server does not use `KEYS`, write/delete, `CONFIG SET`, `ACL SETUSER` from M
 
 - Hits, misses, evictions, and command statistics are cumulative since startup or a reset performed outside this server.
 - Health, memory, and connections are instantaneous observations.
+- The timeout bounds how long the server awaits `redis.sendCommand()` through `Promise.race`; it does not cancel a Redis command that has already been sent. If the wait times out, the underlying command may continue until it completes.
 - Hit ratio is undefined (`null`) when no accesses are recorded.
 - Slow Log is a bounded list of commands exceeding Redis's configured threshold; it is not all-request history or end-to-end latency.
 - `LATENCY HISTORY` and `LATENCY LATEST` depend on Redis latency monitoring. No custom history is collected and unavailable percentiles are not invented.
@@ -144,6 +145,8 @@ The server does not use `KEYS`, write/delete, `CONFIG SET`, `ACL SETUSER` from M
 ## Validation
 
 See [validation status](docs/operations/validation-status.md) for what is implemented, registered, and executed. No benchmarks are run.
+
+See the [changelog](CHANGELOG.md) and [v0.1.0 release notes](docs/releases/v0.1.0.md); that version is still a draft and has not been published.
 
 ## Methodology and author
 
