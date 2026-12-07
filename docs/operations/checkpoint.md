@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-b7037fbc3b0e` (schema 1.0).
-- Created (UTC): `2026-12-07T07:29:25Z`.
+- Checkpoint: `chk-ce1b7c453d9c` (schema 1.0).
+- Created (UTC): `2026-12-07T07:32:48Z`.
 - Project: `mcp-redis`; repository: `https://github.com/SalvadorAndrade/mcp-redis.git`.
-- Branch: `codex/sprint-001-mcp-implementation`; context commit: `92623d6c6209aef82209166cd80b4dd9fa6a1fa0`.
+- Branch: `codex/sprint-001-mcp-implementation`; context commit: `3bda197b9f57744c818bbde626cef495be14f223`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -42,6 +42,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [informational/command] Exact existing branch attempt AUTHORIZED_TO_ATTEMPT; G2-EFFECTIVE-PERMISSION remains NEEDS_REVIEW and overall G2 remains BLOCKED. (`.specforge/evaluations/sprint-008-candidate/g2-release-prep.json`)
 - [informational/artifact] Research-backed route to canonical acceptance; no reviews or historical transitions fabricated. (`docs/operations/canonical-acceptance-reconciliation.md`)
 - [informational/artifact] AC-001..AC-007 evidence map updated with unresolved static observations and reported validation class. (`docs/operations/acceptance-matrix.md`)
+- [informational/command] G0/G1 and scoped operation checks pass; global G2 remains blocked by unknown effective permission, blocked context audit and stale legacy evidence references. Operation attempt status is AUTHORIZED_TO_ATTEMPT for the exact branch. (`.specforge/evaluations/sprint-008-candidate/g2-canonical-acceptance-recon.json`)
 
 ## Changes and unpersisted information
 
@@ -68,6 +69,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `docs/operations/canonical-acceptance-reconciliation.md` — Recorded the missing canonical Sprint 001 history, SpecForge legacy-import limitation, current acceptance observations, DEF-001 scope, and single future v0.1.0 closure proposal.
 - `docs/operations/acceptance-matrix.md` — Clarified AC-002 exact-cap truncation edge, AC-003 error-redaction observation, and reported status of functional validations.
 - `docs/operations/closure-preparation.md` — Aligned closure preparation with current DEF-001 findings and linked the canonical reconciliation report.
+- `.specforge/evaluations/sprint-008-candidate/g2-canonical-acceptance-recon.json` — Recorded the scoped DC-046 G2 publication reevaluation; specific branch attempt is AUTHORIZED_TO_ATTEMPT while global G2 remains BLOCKED.
 
 ## Blockers and pending work
 
@@ -92,7 +94,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Resolve AC-002/AC-003 observations through authorized focused work, gather already-existing primary evidence, then obtain real independent canonical reviews; do not reconstruct historical S001 transitions. Consider main/default-branch/tag/release only after acceptance and separate authorization.
+A scoped attempt to publish only codex/sprint-001-mcp-implementation is authorized by the exact operation status; verify the provider result. Preserve global G2 blockers and all acceptance/release blockers.
 
 ## Integrity and recovery
 
