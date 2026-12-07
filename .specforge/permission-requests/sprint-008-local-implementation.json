@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "adapter": "filesystem",
+  "operation": "implementation.write",
+  "resource": ".",
+  "project_id": "mcp-redis-mvp-001",
+  "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+}

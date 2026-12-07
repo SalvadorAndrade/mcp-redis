@@ -4,7 +4,7 @@
   "project":{
     "id":"mcp-redis-mvp-001","name":"MCP Redis — Accelerated Lightweight MVP","slug":"mcp-redis","type":"cli","maturity":"mvp","objective":"Read-only MCP server for Redis observability, memory optimization, cache diagnostics, latency analysis, and performance review.","state":"active","risk_classification":"high","visibility":"public"
   },
-  "stack":{"status":"approved","language":"TypeScript strict / Node.js 24","framework":"Official MCP TypeScript SDK, Zod, node-redis, stdio","database":"Redis 8.12.0 standalone demo","approval_reference":".specforge/approvals/sprint-001-stack.json"},
+  "stack":{"status":"approved","language":"TypeScript strict / Node.js 24","framework":"Official MCP TypeScript SDK, Zod, node-redis, stdio","database":"Redis 8.12.0 standalone demo","approval_reference":".specforge/approvals/sprint-008-stack.json"},
   "deployment":{"status":"proposed","target":"local","provider":"Docker Compose"},
   "starter":{"status":"undecided"},
   "agents":{"implementer":{"role":"implementer"},"architect":{"role":"architect"},"reviewer":{"role":"reviewer"}},

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "adapter": "github",
+  "operation": "git.push",
+  "resource": "SalvadorAndrade/mcp-redis",
+  "branch": "codex/sprint-001-mcp-implementation",
+  "expected_identity": "SalvadorAndrade",
+  "project_id": "mcp-redis-mvp-001",
+  "repository_identity": "https://github.com/SalvadorAndrade/mcp-redis.git"
+}
